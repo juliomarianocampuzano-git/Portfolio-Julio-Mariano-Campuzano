@@ -19,11 +19,11 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Obercell, tienda online completa | [Ver](https://obercell.com.ar) | Tienda online de celulares y electrónica para un local de Oberá, Misiones. Catálogo con filtros, carrito con pago por Mercado Pago o transferencia, envíos a todo el país, asistente virtual con IA y un panel para que el dueño maneje todo desde el celular. |
 | EntreVoz, intérprete en vivo para entrevistas | - | App de Windows para hacer entrevistas laborales en inglés hablando en español. Mientras hablás, tus respuestas salen en inglés con tu propia voz clonada, y las preguntas del entrevistador aparecen como subtítulos en español. |
 | M3DINA Impresiones · web con panel de administración | [Ver](https://med3d.netlify.app) | Sitio web para un emprendimiento de impresión 3D multicolor, con galería de trabajos, pedidos por WhatsApp y un panel para que la dueña cargue y edite sus productos sin tocar código. |
 | Bot Amin, asistente de ventas por chat | [Ver](https://www.amin.com.py) | Asistente de chat para la web de Electrónica Amin, una tienda de tecnología de Encarnación (Paraguay). Atiende al cliente al instante, le recomienda productos reales del catálogo con precio y cuotas, y lo pasa a WhatsApp con el pedido ya escrito. |
 | AI CyberGuard Pro | [Ver](https://github.com/juliomarianocampuzano-git/ai-cyberguard-pro) | Un detector de actividad rara en servidores y equipos. Aprende cómo es un día normal en la red y avisa cuando algo se sale de lo común y se sostiene en el tiempo, sin llenarte de falsas alarmas. |
-| Obercell, tienda online completa | [Ver](https://obercell.com.ar) | Tienda online de celulares y electrónica para un local de Oberá, Misiones. Catálogo con filtros, carrito con pago por Mercado Pago o transferencia, envíos a todo el país, asistente virtual con IA y un panel para que el dueño maneje todo desde el celular. |
 <!--/TUNEL-IA-README-->
 
 ## Qué vas a encontrar
