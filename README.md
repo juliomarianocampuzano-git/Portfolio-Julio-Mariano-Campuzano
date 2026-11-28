@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| OberMates, tienda de mates y grabado láser | - | Sitio web para un emprendimiento de mates de Oberá, Misiones. Muestra el catálogo completo con fotos reales y precio final, y arma el pedido listo para mandar por WhatsApp. |
 | Obercell, tienda online completa | [Ver](https://obercell.com.ar) | Tienda online de celulares y electrónica para un local de Oberá, Misiones. Catálogo con filtros, carrito con pago por Mercado Pago o transferencia, envíos a todo el país, asistente virtual con IA y un panel para que el dueño maneje todo desde el celular. |
 | EntreVoz, intérprete en vivo para entrevistas | - | App de Windows para hacer entrevistas laborales en inglés hablando en español. Mientras hablás, tus respuestas salen en inglés con tu propia voz clonada, y las preguntas del entrevistador aparecen como subtítulos en español. |
 | M3DINA Impresiones · web con panel de administración | [Ver](https://med3d.netlify.app) | Sitio web para un emprendimiento de impresión 3D multicolor, con galería de trabajos, pedidos por WhatsApp y un panel para que la dueña cargue y edite sus productos sin tocar código. |

@@ -1,5 +1,20 @@
 [
   {
+    "slug": "obermates",
+    "titulo": "OberMates, tienda de mates y grabado láser",
+    "tag": "Proyecto para cliente",
+    "lead": "Sitio web para un emprendimiento de mates de Oberá, Misiones. Muestra el catálogo completo con fotos reales y precio final, y arma el pedido listo para mandar por WhatsApp.",
+    "desafio": "Que el cliente pudiera ver los más de 120 modelos con su precio, combinar mate, bombilla y grabado láser, y pedir sin llamadas ni idas y vueltas.",
+    "incluye": "Portada animada con la escena del cebado, tienda con buscador, filtros por categoría y orden por precio, ficha de cada producto con opciones y grabado láser, armador de equipo con total en vivo, pedido con totales que sale armado por WhatsApp y una guía para elegir, curar y cebar el mate.",
+    "herramientas": "HTML, CSS, JavaScript, GSAP, ScrollTrigger y Lenis.",
+    "estado": "Terminado, en revisión con el dueño antes de publicarlo con dominio propio.",
+    "url": null,
+    "texto_boton": "Ver el proyecto",
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/obermates-web",
+    "fecha": "2026-11-28"
+  },
+  {
     "slug": "obercell",
     "titulo": "Obercell, tienda online completa",
     "tag": "Proyecto para cliente",
