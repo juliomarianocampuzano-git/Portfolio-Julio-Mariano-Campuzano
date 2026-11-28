@@ -7,12 +7,14 @@
     "desafio": "Que el cliente pudiera ver los más de 120 modelos con su precio, combinar mate, bombilla y grabado láser, y pedir sin llamadas ni idas y vueltas.",
     "incluye": "Portada animada con la escena del cebado, tienda con buscador, filtros por categoría y orden por precio, ficha de cada producto con opciones y grabado láser, armador de equipo con total en vivo, pedido con totales que sale armado por WhatsApp y una guía para elegir, curar y cebar el mate.",
     "herramientas": "HTML, CSS, JavaScript, GSAP, ScrollTrigger y Lenis.",
-    "estado": "Terminado, en revisión con el dueño antes de publicarlo con dominio propio.",
-    "url": null,
-    "texto_boton": "Ver el proyecto",
+    "estado": "Publicado en Cloudflare, en revisión con el dueño.",
+    "url": "https://obermates.pages.dev",
+    "texto_boton": "Ver el sitio publicado",
     "visibilidad": "private",
     "repo_url": "https://github.com/juliomarianocampuzano-git/obermates-web",
-    "fecha": "2026-11-28"
+    "fecha": "2026-11-28",
+    "img_web": "assets/img/proyectos/obermates-web.jpg",
+    "img_movil": "assets/img/proyectos/obermates-movil.jpg"
   },
   {
     "slug": "obercell",
