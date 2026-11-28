@@ -1,5 +1,22 @@
 [
   {
+    "slug": "llego",
+    "titulo": "Llegó — Confirmación instantánea de transferencias",
+    "tag": "Proyecto propio",
+    "lead": "Le dice a un pequeño comercio en dos segundos si una transferencia o pago digital realmente entró, desde cualquier banco o billetera y sin tocar jamás sus claves bancarias. No adivinamos si el comprobante es falso: te mostramos si la plata entró.",
+    "desafio": "Verificar dinero real sin acceso bancario, en múltiples países y monedas (incluyendo formatos ambiguos como $1.500 y agrupación india), corriendo OCR y cruce determinístico 100% en el dispositivo con paridad exacta entre TypeScript y Kotlin, mientras los empleados ven cobros en vivo cifrados de punta a punta con costo operativo de USD 0/mes.",
+    "incluye": "Motor compartido en TypeScript y Kotlin con 286 vectores de prueba; 40 packs en 14 países con firma Ed25519; demo web en vivo con OCR offline en Web Worker (6 escenarios sintéticos); app Android (Compose, SQLCipher, ML Kit OCR, anuncios por voz TTS, cierre CSV/PDF, modo Enseñar y modo Demo); pantalla PWA cifrada de punta a punta (/staff con libsodium); API en Cloudflare Workers + D1 + Durable Objects SQLite; checkout enrutado por país (Mercado Pago AR / Merchant of Record internacional) y documentación trilingüe (ES/IT/EN).",
+    "herramientas": "TypeScript, Kotlin, Jetpack Compose, Room + SQLCipher, ML Kit, Astro, React, Tailwind CSS v4, Tesseract.js, libsodium, Cloudflare Workers, Hono, Zod, D1, Durable Objects, Vitest, Playwright, Lighthouse CI, GitHub Actions",
+    "estado": "MVP funcionando: motor TS/Kotlin con 286 vectores, demo web en vivo (Playwright + Lighthouse >= 95), API + relay E2E probados en Miniflare/Wrangler y app Android lista para compilación en CI y pruebas con billeteras reales",
+    "url": "https://llego-7zo.pages.dev/es/",
+    "texto_boton": "Probar la demo",
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/llego",
+    "fecha": "2026-11-28",
+    "img_web": "assets/img/proyectos/llego-web.jpg",
+    "img_movil": "assets/img/proyectos/llego-movil.jpg"
+  },
+  {
     "slug": "obermates",
     "titulo": "OberMates, tienda de mates y grabado láser",
     "tag": "Proyecto para cliente",
