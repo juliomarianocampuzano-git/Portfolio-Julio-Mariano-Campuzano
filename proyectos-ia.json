@@ -1,5 +1,20 @@
 [
   {
+    "slug": "entrevoz",
+    "titulo": "EntreVoz, intérprete en vivo para entrevistas",
+    "tag": "Proyecto propio",
+    "lead": "App de Windows para hacer entrevistas laborales en inglés hablando en español. Mientras hablás, tus respuestas salen en inglés con tu propia voz clonada, y las preguntas del entrevistador aparecen como subtítulos en español.",
+    "desafio": "Poder rendir una entrevista en inglés sin dominar el idioma, sin pagar servicios en la nube y sin que tu voz suene a robot: todo tenía que funcionar en la propia PC, en tiempo real y sin cambiar el sentido de lo que decís.",
+    "incluye": "Traducción de voz a voz español → inglés con tu voz clonada, subtítulos en español de lo que dice la otra persona, ventana flotante sobre la videollamada, modo manos libres con cancelación de eco, detección automática de pausas, reconexión si Windows corta el audio, ensayo integrado y una batería de pruebas automáticas.",
+    "herramientas": "C# y WinForms (.NET Framework), NAudio, whisper.cpp, Ollama (HY-MT), sherpa-onnx Pocket TTS y VB-Cable. Funciona 100 % sin internet.",
+    "estado": "Funcionando en mi PC, en etapa de pruebas finales.",
+    "url": null,
+    "texto_boton": "Ver el proyecto",
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/entrevoz",
+    "fecha": "2026-11-28"
+  },
+  {
     "slug": "m3dina-impresiones-web-con-panel-de-administracion",
     "titulo": "M3DINA Impresiones · web con panel de administración",
     "tag": "Proyecto para cliente",
