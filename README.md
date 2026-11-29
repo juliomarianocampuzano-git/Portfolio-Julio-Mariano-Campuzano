@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Calificación de Prospectos | - | Ordena la base de contactos comerciales, saca los repetidos y te dice a quién llamar primero, respetando a quienes pidieron no ser contactados. |
 | Conciliación de Cuentas | - | Cruza el extracto del banco con facturas y órdenes de pago para encontrar rápido qué falta o no coincide. |
 | Control de Stock | - | Inventario para comercios y distribuidores con varios depósitos: sabés qué hay, dónde está y qué tenés que reponer. |
 | Documentación Normativa | - | Armá la lista de papeles y obligaciones de tu empresa según dónde opera (Argentina, Italia/UE o ambos) y controlá qué vence y cuándo. |
