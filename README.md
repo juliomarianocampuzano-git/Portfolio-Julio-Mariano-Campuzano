@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Atendia · atención al cliente con derivación a personas | - | Un asistente que responde las consultas repetidas con la información de tu negocio, consulta el estado del pedido y pasa con una persona, con un resumen, cuando no está seguro o el cliente lo pide. |
 | Reportero · informes ejecutivos que se escriben solos | - | Cargás la planilla de ventas o gastos y obtenés el informe listo: qué cambió, quién lo explica, qué semana fue rara y qué se espera para el mes próximo, con gráfico y texto en castellano. |
 | DocuLector · comprobantes leídos y controlados | - | Lee facturas (texto o PDF), extrae los datos, controla CUIT, IVA, totales, CAE y duplicados, sugiere el rubro y arma el libro IVA compras para revisar. |
 | Vigía · calidad de datos con alertas | - | Controla cada lote de datos que llega (duplicados, vacíos, importes absurdos, referencias rotas), le pone un puntaje y avisa cuando un lote se ve distinto a los anteriores aunque las reglas pasen. |
