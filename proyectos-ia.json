@@ -1,5 +1,25 @@
 [
   {
+    "slug": "cimbra",
+    "titulo": "Cimbra",
+    "tag": "Proyecto propio",
+    "lead": "Del material crudo al entregable: pegás notas, un chat o una lista de precios y obtenés un informe, presupuesto, pipeline o matriz para revisar, copiar o imprimir.",
+    "desafio": "Ordenar apuntes sueltos en un documento prolijo sin perder lo que escribiste ni inventar datos.",
+    "incluye": "Cuatro tipos de documento, modo local sin costo de IA, redacción asistida opcional con consentimiento, edición, exportación a Markdown y CSV, historial y copia de seguridad.",
+    "herramientas": "Aplicación web; guarda todo en el propio navegador.",
+    "estado": "Funciona en el navegador con datos locales. La redacción con IA queda apagada hasta que se configure un proveedor. No está publicado en línea.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": null,
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/cimbra-web.jpg",
+    "img_movil": "assets/img/proyectos/cimbra-movil.jpg",
+    "img_video": "assets/img/proyectos/cimbra-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · cimbra"
+  },
+  {
     "slug": "ai-goldrush-builder",
     "titulo": "AI GoldRush Builder",
     "tag": "Proyecto propio",

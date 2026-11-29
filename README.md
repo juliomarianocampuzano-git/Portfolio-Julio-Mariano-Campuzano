@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Cimbra | - | Del material crudo al entregable: pegás notas, un chat o una lista de precios y obtenés un informe, presupuesto, pipeline o matriz para revisar, copiar o imprimir. |
 | AI GoldRush Builder | - | Elegís un rubro y un problema, y te arma la propuesta comercial completa: instrucciones para la IA, el prototipo de la herramienta, la tabla de precios y el flujo de automatización. |
 | Agenda de Pacientes | - | Agenda de turnos para consultorios y centros de salud, pensada para cuidar la privacidad de los pacientes: el mostrador ve lo justo y los recordatorios nunca nombran una patología. |
 | Alta de Empleados | - | Sistema para dar de alta personal nuevo sin olvidarse de nada: ficha del empleado, checklist legal y tareas de ingreso en un solo lugar. |
