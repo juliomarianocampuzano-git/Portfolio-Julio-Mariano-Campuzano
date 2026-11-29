@@ -1,5 +1,25 @@
 [
   {
+    "slug": "ai-goldrush-builder",
+    "titulo": "AI GoldRush Builder",
+    "tag": "Proyecto propio",
+    "lead": "Elegís un rubro y un problema, y te arma la propuesta comercial completa: instrucciones para la IA, el prototipo de la herramienta, la tabla de precios y el flujo de automatización.",
+    "desafio": "Pasar de una idea de negocio a una propuesta lista para mostrar a un cliente sin empezar de cero.",
+    "incluye": "Rubros listos para probar en un clic, sugerencia de problemas, cuatro resultados por pestaña, regenerar una sección y descargar todo en un documento.",
+    "herramientas": "Aplicación web; funciona en Modo Demo sin configurar nada.",
+    "estado": "Funciona en Modo Demo con ejemplos. La generación con IA se activa con una clave propia y todavía no está publicado en línea.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/ai-goldrush-builder",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/ai-goldrush-builder-web.jpg",
+    "img_movil": "assets/img/proyectos/ai-goldrush-builder-movil.jpg",
+    "img_video": "assets/img/proyectos/ai-goldrush-builder-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · ai goldrush builder"
+  },
+  {
     "slug": "agenda-de-pacientes",
     "titulo": "Agenda de Pacientes",
     "tag": "Proyecto propio",
