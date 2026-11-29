@@ -1,5 +1,25 @@
 [
   {
+    "slug": "gestion-de-importaciones",
+    "titulo": "Gestión de Importaciones",
+    "tag": "Proyecto propio",
+    "lead": "Seguimiento de importaciones desde Paraguay hacia Argentina o Italia/UE: documentos exigidos, costos reales y margen de cada operación.",
+    "desafio": "Saber cuánto cuesta realmente cada importación y no llegar a la aduana con papeles faltantes.",
+    "incluye": "Alta de operaciones, checklist de documentos según el destino, alertas de documentación faltante, cálculo de costo puesto en destino y margen, gastos reales adicionales, estados de la operación y reportes.",
+    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
+    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/gestion-de-importaciones",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/gestion-de-importaciones-web.jpg",
+    "img_movil": "assets/img/proyectos/gestion-de-importaciones-movil.jpg",
+    "img_video": "assets/img/proyectos/gestion-de-importaciones-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · gestión de importaciones"
+  },
+  {
     "slug": "mesa-de-ayuda",
     "titulo": "Mesa de Ayuda",
     "tag": "Proyecto propio",
@@ -172,25 +192,6 @@
     "img_movil": "assets/img/proyectos/documentacion-normativa-movil.jpg",
     "img_video": "assets/img/proyectos/documentacion-normativa-demo.mp4",
     "barra": "demo · documentación normativa"
-  },
-  {
-    "slug": "gestion-de-importaciones",
-    "titulo": "Gestión de Importaciones",
-    "tag": "Proyecto propio",
-    "lead": "Seguimiento de importaciones desde Paraguay hacia Argentina o Italia/UE: documentos exigidos, costos reales y margen de cada operación.",
-    "desafio": "Saber cuánto cuesta realmente cada importación y no llegar a la aduana con papeles faltantes.",
-    "incluye": "Alta de operaciones, checklist de documentos según el destino, alertas de documentación faltante, cálculo de costo puesto en destino y margen, gastos reales adicionales, estados de la operación y reportes.",
-    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
-    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
-    "url": null,
-    "texto_boton": null,
-    "visibilidad": "private",
-    "repo_url": "https://github.com/juliomarianocampuzano-git/gestion-de-importaciones",
-    "fecha": "2026-11-29",
-    "img_web": "assets/img/proyectos/gestion-de-importaciones-web.jpg",
-    "img_movil": "assets/img/proyectos/gestion-de-importaciones-movil.jpg",
-    "img_video": "assets/img/proyectos/gestion-de-importaciones-demo.mp4",
-    "barra": "demo · gestión de importaciones"
   },
   {
     "slug": "llego",
