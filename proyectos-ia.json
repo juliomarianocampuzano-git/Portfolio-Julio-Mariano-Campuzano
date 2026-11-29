@@ -1,5 +1,25 @@
 [
   {
+    "slug": "sala-de-prensa-hotelera",
+    "titulo": "Sala de aprobación de contenido para hoteles",
+    "tag": "Demo",
+    "lead": "Las agencias cargan los posteos, un semáforo de marca los revisa y el director de cada hotel aprueba con un clic desde su email.",
+    "desafio": "Ordenar la aprobación de contenido de varios hoteles sin planillas ni licencias para cada aprobador.",
+    "incluye": "Tablero por estado y por hotel, semáforo que frena posteos con problemas antes de molestar al director, vista previa del posteo y aprobación por email.",
+    "herramientas": "Demo web sin conexión a servicios externos.",
+    "estado": "Demo funcional con hoteles y posteos de ejemplo; no publica nada. La conexión con las redes se arma con las cuentas de cada cliente.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": null,
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/sala-de-prensa-hotelera-web.jpg",
+    "img_movil": "assets/img/proyectos/sala-de-prensa-hotelera-movil.jpg",
+    "img_video": "assets/img/proyectos/sala-de-prensa-hotelera-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · sala de aprobación"
+  },
+  {
     "slug": "embudo-comentario-cita",
     "titulo": "Embudo de comentario a consulta para centros de estética",
     "tag": "Demo",
