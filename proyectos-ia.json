@@ -1,5 +1,25 @@
 [
   {
+    "slug": "seguimiento-de-operaciones",
+    "titulo": "Seguimiento de Operaciones",
+    "tag": "Proyecto propio",
+    "lead": "Control de carpetas de venta y alquiler para inmobiliarias y escribanías, desde la reserva hasta la firma.",
+    "desafio": "Evitar firmas reprogramadas por informes vencidos o documentos perdidos en chats.",
+    "incluye": "Alta de operaciones con checklist propio para venta o alquiler, estados y vigencias de cada documento, agenda de fechas clave con alertas, operaciones activas y cerradas con avance por carpeta y exportación.",
+    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
+    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/seguimiento-de-operaciones",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/seguimiento-de-operaciones-web.jpg",
+    "img_movil": "assets/img/proyectos/seguimiento-de-operaciones-movil.jpg",
+    "img_video": "assets/img/proyectos/seguimiento-de-operaciones-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · seguimiento de operaciones"
+  },
+  {
     "slug": "agenda-de-pacientes",
     "titulo": "Agenda de Pacientes",
     "tag": "Proyecto propio",
@@ -169,25 +189,6 @@
     "img_movil": "assets/img/proyectos/planificacion-de-labores-movil.jpg",
     "img_video": "assets/img/proyectos/planificacion-de-labores-demo.mp4",
     "barra": "demo · planificación de labores"
-  },
-  {
-    "slug": "seguimiento-de-operaciones",
-    "titulo": "Seguimiento de Operaciones",
-    "tag": "Proyecto propio",
-    "lead": "Control de carpetas de venta y alquiler para inmobiliarias y escribanías, desde la reserva hasta la firma.",
-    "desafio": "Evitar firmas reprogramadas por informes vencidos o documentos perdidos en chats.",
-    "incluye": "Alta de operaciones con checklist propio para venta o alquiler, estados y vigencias de cada documento, agenda de fechas clave con alertas, operaciones activas y cerradas con avance por carpeta y exportación.",
-    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
-    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
-    "url": null,
-    "texto_boton": null,
-    "visibilidad": "private",
-    "repo_url": "https://github.com/juliomarianocampuzano-git/seguimiento-de-operaciones",
-    "fecha": "2026-11-29",
-    "img_web": "assets/img/proyectos/seguimiento-de-operaciones-web.jpg",
-    "img_movil": "assets/img/proyectos/seguimiento-de-operaciones-movil.jpg",
-    "img_video": "assets/img/proyectos/seguimiento-de-operaciones-demo.mp4",
-    "barra": "demo · seguimiento de operaciones"
   },
   {
     "slug": "llego",
