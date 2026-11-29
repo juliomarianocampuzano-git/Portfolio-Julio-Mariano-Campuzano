@@ -1,5 +1,25 @@
 [
   {
+    "slug": "calificacion-de-prospectos",
+    "titulo": "Calificación de Prospectos",
+    "tag": "Proyecto propio",
+    "lead": "Ordena la base de contactos comerciales, saca los repetidos y te dice a quién llamar primero, respetando a quienes pidieron no ser contactados.",
+    "desafio": "No perder ventas por bases sucias ni arriesgarse a contactar a quien no corresponde.",
+    "incluye": "Importación desde CSV, detección de duplicados, puntaje de 0 a 100 por prospecto (caliente, tibio o frío), filtros rápidos y una exportación que deja afuera a quienes no dieron consentimiento.",
+    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
+    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/calificacion-de-prospectos",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/calificacion-de-prospectos-web.jpg",
+    "img_movil": "assets/img/proyectos/calificacion-de-prospectos-movil.jpg",
+    "img_video": "assets/img/proyectos/calificacion-de-prospectos-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · calificación de prospectos"
+  },
+  {
     "slug": "conciliacion-de-cuentas",
     "titulo": "Conciliación de Cuentas",
     "tag": "Proyecto propio",
@@ -176,25 +196,6 @@
     "img_movil": "assets/img/proyectos/alta-de-empleados-movil.jpg",
     "img_video": "assets/img/proyectos/alta-de-empleados-demo.mp4",
     "barra": "demo · alta de empleados"
-  },
-  {
-    "slug": "calificacion-de-prospectos",
-    "titulo": "Calificación de Prospectos",
-    "tag": "Proyecto propio",
-    "lead": "Ordena la base de contactos comerciales, saca los repetidos y te dice a quién llamar primero, respetando a quienes pidieron no ser contactados.",
-    "desafio": "No perder ventas por bases sucias ni arriesgarse a contactar a quien no corresponde.",
-    "incluye": "Importación desde CSV, detección de duplicados, puntaje de 0 a 100 por prospecto (caliente, tibio o frío), filtros rápidos y una exportación que deja afuera a quienes no dieron consentimiento.",
-    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
-    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
-    "url": null,
-    "texto_boton": null,
-    "visibilidad": "private",
-    "repo_url": "https://github.com/juliomarianocampuzano-git/calificacion-de-prospectos",
-    "fecha": "2026-11-29",
-    "img_web": "assets/img/proyectos/calificacion-de-prospectos-web.jpg",
-    "img_movil": "assets/img/proyectos/calificacion-de-prospectos-movil.jpg",
-    "img_video": "assets/img/proyectos/calificacion-de-prospectos-demo.mp4",
-    "barra": "demo · calificación de prospectos"
   },
   {
     "slug": "llego",
