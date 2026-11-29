@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| ZEIN · el asistente integral del contador público | - | Una sola idea: ayudar al contador público en casi todo su trabajo. Lee los extractos del banco, prepara los asientos, concilia, lleva el IVA, ajusta por inflación, controla el cierre y arma los papeles de trabajo y los informes, siempre en borrador para que el profesional revise. |
 | FlowForge · automatizaciones con control | - | Armás flujos que conectan tus sistemas (validar datos, clasificar mensajes, calcular, registrar en el ERP, avisar al equipo) y mirás cada ejecución paso a paso: qué pasó, cuánto tardó y dónde se cortó. |
 | Atendia · atención al cliente con derivación a personas | - | Un asistente que responde las consultas repetidas con la información de tu negocio, consulta el estado del pedido y pasa con una persona, con un resumen, cuando no está seguro o el cliente lo pide. |
 | Reportero · informes ejecutivos que se escriben solos | - | Cargás la planilla de ventas o gastos y obtenés el informe listo: qué cambió, quién lo explica, qué semana fue rara y qué se espera para el mes próximo, con gráfico y texto en castellano. |

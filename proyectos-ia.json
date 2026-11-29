@@ -1,5 +1,25 @@
 [
   {
+    "slug": "zein",
+    "titulo": "ZEIN · el asistente integral del contador público",
+    "tag": "Proyecto estrella",
+    "lead": "Una sola idea: ayudar al contador público en casi todo su trabajo. Lee los extractos del banco, prepara los asientos, concilia, lleva el IVA, ajusta por inflación, controla el cierre y arma los papeles de trabajo y los informes, siempre en borrador para que el profesional revise.",
+    "desafio": "Un estudio contable pierde horas en tareas repetidas: tipear extractos, cruzar libros, rehacer planillas y rearmar el balance cada año.",
+    "incluye": "Extractos bancarios en PDF, Excel o CSV, asientos y diario, conciliación, libros de IVA, ajuste por inflación (RT 6), Ley 25.413, controles de cierre, balance e informes en Excel, PDF y Word, y un ayudante con IA que prepara borradores. Disponible como app para el navegador, como programa que se instala en una notebook y funciona sin Internet, y como versión web con acceso protegido por correo.",
+    "herramientas": "Python, JavaScript y base de datos propia; la versión web corre sobre infraestructura gratuita.",
+    "estado": "En uso de prueba. El video muestra la versión web con una empresa ficticia; no se muestra ningún dato de clientes reales.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": null,
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/zein-web.jpg",
+    "img_movil": "assets/img/proyectos/zein-movil.jpg",
+    "img_video": "assets/img/proyectos/zein-demo.mp4",
+    "con_webm": true,
+    "barra": "ZEIN · versión web (empresa ficticia)"
+  },
+  {
     "slug": "flowforge",
     "titulo": "FlowForge · automatizaciones con control",
     "tag": "Proyecto estrella",
