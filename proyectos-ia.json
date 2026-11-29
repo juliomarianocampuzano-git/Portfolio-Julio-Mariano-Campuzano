@@ -1,5 +1,25 @@
 [
   {
+    "slug": "embudo-comentario-cita",
+    "titulo": "Embudo de comentario a consulta para centros de estética",
+    "tag": "Demo",
+    "lead": "Quien comenta una palabra clave en un reel recibe una guía por mensaje directo, queda en una lista de email y se lo invita a reservar una consulta.",
+    "desafio": "Convertir comentarios en consultas reservadas sin responder uno por uno.",
+    "incluye": "Simulador de la conversación por mensaje directo y una calculadora del embudo con supuestos editables para conversar con cada cliente.",
+    "herramientas": "Demo web sin conexión a servicios externos.",
+    "estado": "Demo funcional con datos de ejemplo; las cifras de la calculadora son supuestos para conversar, no promesas. La conexión con Instagram y email se arma con las cuentas de cada cliente.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": null,
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/embudo-comentario-cita-web.jpg",
+    "img_movil": "assets/img/proyectos/embudo-comentario-cita-movil.jpg",
+    "img_video": "assets/img/proyectos/embudo-comentario-cita-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · embudo comentario a cita"
+  },
+  {
     "slug": "glosario-clinica",
     "titulo": "Glosario de IA para clínicas",
     "tag": "Demo",
