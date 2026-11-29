@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Conciliación de Cuentas | - | Cruza el extracto del banco con facturas y órdenes de pago para encontrar rápido qué falta o no coincide. |
 | Control de Stock | - | Inventario para comercios y distribuidores con varios depósitos: sabés qué hay, dónde está y qué tenés que reponer. |
 | Documentación Normativa | - | Armá la lista de papeles y obligaciones de tu empresa según dónde opera (Argentina, Italia/UE o ambos) y controlá qué vence y cuándo. |
 | Gestión de Importaciones | - | Seguimiento de importaciones desde Paraguay hacia Argentina o Italia/UE: documentos exigidos, costos reales y margen de cada operación. |
