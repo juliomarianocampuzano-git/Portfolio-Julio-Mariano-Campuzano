@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Mesa de Ayuda | - | Gestión de pedidos de soporte con seguimiento y tiempos de respuesta, para que ningún reclamo se pierda en un chat. |
 | Planificación de Labores | - | Cuaderno de campo digital para planificar las tareas de cada lote y saber cuánto cuesta por hectárea. |
 | Seguimiento de Operaciones | - | Control de carpetas de venta y alquiler para inmobiliarias y escribanías, desde la reserva hasta la firma. |
 | Llegó — Confirmación instantánea de transferencias | [Ver](https://llego-7zo.pages.dev/es/) | Le dice a un pequeño comercio en dos segundos si una transferencia o pago digital realmente entró, desde cualquier banco o billetera y sin tocar jamás sus claves bancarias. No adivinamos si el comprobante es falso: te mostramos si la plata entró. |
