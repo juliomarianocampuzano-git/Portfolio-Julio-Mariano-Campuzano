@@ -1,5 +1,25 @@
 [
   {
+    "slug": "vigia",
+    "titulo": "Vigía · calidad de datos con alertas",
+    "tag": "Proyecto estrella",
+    "lead": "Controla cada lote de datos que llega (duplicados, vacíos, importes absurdos, referencias rotas), le pone un puntaje y avisa cuando un lote se ve distinto a los anteriores aunque las reglas pasen.",
+    "desafio": "Tomar decisiones con datos rotos sin enterarse.",
+    "incluye": "Reglas de calidad editables, puntaje por lote, filas con problema a la vista, historial, detección de lotes anómalos y de cambios en la distribución de importes.",
+    "herramientas": "Python e IA local; los datos no salen de la computadora.",
+    "estado": "Demo funcional con lotes ficticios de pedidos. Las reglas se adaptan a los datos de cada empresa.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/vigia",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/vigia-web.jpg",
+    "img_movil": "assets/img/proyectos/vigia-movil.jpg",
+    "img_video": "assets/img/proyectos/vigia-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · vigia"
+  },
+  {
     "slug": "calificador-de-leads",
     "titulo": "Calificador de leads para academias y coaches",
     "tag": "Demo",
