@@ -1,5 +1,25 @@
 [
   {
+    "slug": "conciliacion-de-cuentas",
+    "titulo": "Conciliación de Cuentas",
+    "tag": "Proyecto propio",
+    "lead": "Cruza el extracto del banco con facturas y órdenes de pago para encontrar rápido qué falta o no coincide.",
+    "desafio": "Reemplazar planillas frágiles en las que se pierden partidas todos los meses.",
+    "incluye": "Importación de movimientos desde CSV, registro de comprobantes, conciliación automática por monto y fechas más conciliación manual con notas, categorías contables y reporte de diferencias exportable.",
+    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
+    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/conciliacion-de-cuentas",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/conciliacion-de-cuentas-web.jpg",
+    "img_movil": "assets/img/proyectos/conciliacion-de-cuentas-movil.jpg",
+    "img_video": "assets/img/proyectos/conciliacion-de-cuentas-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · conciliación de cuentas"
+  },
+  {
     "slug": "control-de-stock",
     "titulo": "Control de Stock",
     "tag": "Proyecto propio",
@@ -175,25 +195,6 @@
     "img_movil": "assets/img/proyectos/calificacion-de-prospectos-movil.jpg",
     "img_video": "assets/img/proyectos/calificacion-de-prospectos-demo.mp4",
     "barra": "demo · calificación de prospectos"
-  },
-  {
-    "slug": "conciliacion-de-cuentas",
-    "titulo": "Conciliación de Cuentas",
-    "tag": "Proyecto propio",
-    "lead": "Cruza el extracto del banco con facturas y órdenes de pago para encontrar rápido qué falta o no coincide.",
-    "desafio": "Reemplazar planillas frágiles en las que se pierden partidas todos los meses.",
-    "incluye": "Importación de movimientos desde CSV, registro de comprobantes, conciliación automática por monto y fechas más conciliación manual con notas, categorías contables y reporte de diferencias exportable.",
-    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
-    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
-    "url": null,
-    "texto_boton": null,
-    "visibilidad": "private",
-    "repo_url": "https://github.com/juliomarianocampuzano-git/conciliacion-de-cuentas",
-    "fecha": "2026-11-29",
-    "img_web": "assets/img/proyectos/conciliacion-de-cuentas-web.jpg",
-    "img_movil": "assets/img/proyectos/conciliacion-de-cuentas-movil.jpg",
-    "img_video": "assets/img/proyectos/conciliacion-de-cuentas-demo.mp4",
-    "barra": "demo · conciliación de cuentas"
   },
   {
     "slug": "llego",
