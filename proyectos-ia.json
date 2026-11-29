@@ -1,5 +1,25 @@
 [
   {
+    "slug": "mesa-de-ayuda",
+    "titulo": "Mesa de Ayuda",
+    "tag": "Proyecto propio",
+    "lead": "Gestión de pedidos de soporte con seguimiento y tiempos de respuesta, para que ningún reclamo se pierda en un chat.",
+    "desafio": "Terminar con el soporte perdido entre WhatsApp y correos sin seguimiento.",
+    "incluye": "Tickets numerados con plazo según prioridad, filtros, hilo de respuestas y notas internas, base de conocimiento editable con sugerencias, calificación de satisfacción y tablero de métricas.",
+    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
+    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/mesa-de-ayuda",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/mesa-de-ayuda-web.jpg",
+    "img_movil": "assets/img/proyectos/mesa-de-ayuda-movil.jpg",
+    "img_video": "assets/img/proyectos/mesa-de-ayuda-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · mesa de ayuda"
+  },
+  {
     "slug": "planificacion-de-labores",
     "titulo": "Planificación de Labores",
     "tag": "Proyecto propio",
@@ -171,25 +191,6 @@
     "img_movil": "assets/img/proyectos/gestion-de-importaciones-movil.jpg",
     "img_video": "assets/img/proyectos/gestion-de-importaciones-demo.mp4",
     "barra": "demo · gestión de importaciones"
-  },
-  {
-    "slug": "mesa-de-ayuda",
-    "titulo": "Mesa de Ayuda",
-    "tag": "Proyecto propio",
-    "lead": "Gestión de pedidos de soporte con seguimiento y tiempos de respuesta, para que ningún reclamo se pierda en un chat.",
-    "desafio": "Terminar con el soporte perdido entre WhatsApp y correos sin seguimiento.",
-    "incluye": "Tickets numerados con plazo según prioridad, filtros, hilo de respuestas y notas internas, base de conocimiento editable con sugerencias, calificación de satisfacción y tablero de métricas.",
-    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
-    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
-    "url": null,
-    "texto_boton": null,
-    "visibilidad": "private",
-    "repo_url": "https://github.com/juliomarianocampuzano-git/mesa-de-ayuda",
-    "fecha": "2026-11-29",
-    "img_web": "assets/img/proyectos/mesa-de-ayuda-web.jpg",
-    "img_movil": "assets/img/proyectos/mesa-de-ayuda-movil.jpg",
-    "img_video": "assets/img/proyectos/mesa-de-ayuda-demo.mp4",
-    "barra": "demo · mesa de ayuda"
   },
   {
     "slug": "llego",
