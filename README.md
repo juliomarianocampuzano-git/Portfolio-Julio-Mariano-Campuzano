@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Documentación Normativa | - | Armá la lista de papeles y obligaciones de tu empresa según dónde opera (Argentina, Italia/UE o ambos) y controlá qué vence y cuándo. |
 | Gestión de Importaciones | - | Seguimiento de importaciones desde Paraguay hacia Argentina o Italia/UE: documentos exigidos, costos reales y margen de cada operación. |
 | Mesa de Ayuda | - | Gestión de pedidos de soporte con seguimiento y tiempos de respuesta, para que ningún reclamo se pierda en un chat. |
 | Planificación de Labores | - | Cuaderno de campo digital para planificar las tareas de cada lote y saber cuánto cuesta por hectárea. |

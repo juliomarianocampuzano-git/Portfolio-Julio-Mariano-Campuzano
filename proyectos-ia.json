@@ -1,5 +1,24 @@
 [
   {
+    "slug": "documentacion-normativa",
+    "titulo": "Documentación Normativa",
+    "tag": "Proyecto propio",
+    "lead": "Armá la lista de papeles y obligaciones de tu empresa según dónde opera (Argentina, Italia/UE o ambos) y controlá qué vence y cuándo.",
+    "desafio": "No dejar pasar vencimientos ni sanciones al trabajar con más de una jurisdicción.",
+    "incluye": "Checklist generado según el perfil de la empresa, semáforo de vencimientos, plantillas legales base editables y exportación a CSV y Markdown para presentar a auditores o clientes.",
+    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
+    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/documentacion-normativa",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/documentacion-normativa-web.jpg",
+    "img_movil": "assets/img/proyectos/documentacion-normativa-movil.jpg",
+    "img_video": "assets/img/proyectos/documentacion-normativa-demo.mp4",
+    "barra": "demo · documentación normativa"
+  },
+  {
     "slug": "gestion-de-importaciones",
     "titulo": "Gestión de Importaciones",
     "tag": "Proyecto propio",
