@@ -1,5 +1,25 @@
 [
   {
+    "slug": "agenda-de-pacientes",
+    "titulo": "Agenda de Pacientes",
+    "tag": "Proyecto propio",
+    "lead": "Agenda de turnos para consultorios y centros de salud, pensada para cuidar la privacidad de los pacientes: el mostrador ve lo justo y los recordatorios nunca nombran una patología.",
+    "desafio": "Ordenar turnos y bajar el ausentismo sin mezclar la agenda con datos médicos sensibles.",
+    "incluye": "Agenda semanal que no deja superponer turnos por profesional, estados de asistencia, modo privacidad para recepción, recordatorios con consentimiento del paciente y métricas de ocupación con exportación anonimizada.",
+    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
+    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/agenda-de-pacientes",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/agenda-de-pacientes-web.jpg",
+    "img_movil": "assets/img/proyectos/agenda-de-pacientes-movil.jpg",
+    "img_video": "assets/img/proyectos/agenda-de-pacientes-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · agenda de pacientes"
+  },
+  {
     "slug": "alta-de-empleados",
     "titulo": "Alta de Empleados",
     "tag": "Proyecto propio",
@@ -178,25 +198,6 @@
     "img_video": "assets/img/proyectos/seguimiento-de-operaciones-demo.mp4",
     "con_webm": true,
     "barra": "demo · seguimiento de operaciones"
-  },
-  {
-    "slug": "agenda-de-pacientes",
-    "titulo": "Agenda de Pacientes",
-    "tag": "Proyecto propio",
-    "lead": "Agenda de turnos para consultorios y centros de salud, pensada para cuidar la privacidad de los pacientes: el mostrador ve lo justo y los recordatorios nunca nombran una patología.",
-    "desafio": "Ordenar turnos y bajar el ausentismo sin mezclar la agenda con datos médicos sensibles.",
-    "incluye": "Agenda semanal que no deja superponer turnos por profesional, estados de asistencia, modo privacidad para recepción, recordatorios con consentimiento del paciente y métricas de ocupación con exportación anonimizada.",
-    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
-    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
-    "url": null,
-    "texto_boton": null,
-    "visibilidad": "private",
-    "repo_url": "https://github.com/juliomarianocampuzano-git/agenda-de-pacientes",
-    "fecha": "2026-11-29",
-    "img_web": "assets/img/proyectos/agenda-de-pacientes-web.jpg",
-    "img_movil": "assets/img/proyectos/agenda-de-pacientes-movil.jpg",
-    "img_video": "assets/img/proyectos/agenda-de-pacientes-demo.mp4",
-    "barra": "demo · agenda de pacientes"
   },
   {
     "slug": "llego",
