@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Calificador de leads para academias y coaches | - | Cada aplicación a un programa de alto valor se puntúa en segundos y se manda sola al camino correcto: agendar llamada, seguimiento por email o una alternativa. |
 | Sala de aprobación de contenido para hoteles | - | Las agencias cargan los posteos, un semáforo de marca los revisa y el director de cada hotel aprueba con un clic desde su email. |
 | Embudo de comentario a consulta para centros de estética | - | Quien comenta una palabra clave en un reel recibe una guía por mensaje directo, queda en una lista de email y se lo invita a reservar una consulta. |
 | Glosario de IA para clínicas | - | Glosario interactivo que traduce los términos de IA y automatización a la realidad de una clínica, con búsqueda. |

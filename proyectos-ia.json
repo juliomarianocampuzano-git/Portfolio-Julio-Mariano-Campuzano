@@ -1,5 +1,25 @@
 [
   {
+    "slug": "calificador-de-leads",
+    "titulo": "Calificador de leads para academias y coaches",
+    "tag": "Demo",
+    "lead": "Cada aplicación a un programa de alto valor se puntúa en segundos y se manda sola al camino correcto: agendar llamada, seguimiento por email o una alternativa.",
+    "desafio": "Que el equipo de ventas hable solo con quienes realmente encajan, sin revisar formularios a mano.",
+    "incluye": "Formulario de aplicación, puntaje con reglas claras y apoyo de IA, panel interno que muestra el detalle del puntaje y las acciones automáticas de cada caso.",
+    "herramientas": "Demo web sin conexión a servicios externos.",
+    "estado": "Demo funcional con datos de ejemplo; no envía nada. La parte conectada (agenda, emails, WhatsApp) se arma con las cuentas de cada cliente.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": null,
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/calificador-de-leads-web.jpg",
+    "img_movil": "assets/img/proyectos/calificador-de-leads-movil.jpg",
+    "img_video": "assets/img/proyectos/calificador-de-leads-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · calificador de leads"
+  },
+  {
     "slug": "sala-de-prensa-hotelera",
     "titulo": "Sala de aprobación de contenido para hoteles",
     "tag": "Demo",
