@@ -100,3 +100,8 @@ if(G&&ST&&!RM){
 /* sin animaciones: lo que dependia de .rv queda visible */
 root.classList.add('ready');
 })();
+
+/* autoplay silencioso de los videos de las fichas cuando entran en pantalla */
+(function(){var vs=document.querySelectorAll('video[data-auto]');if(!vs.length||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:.35});
+vs.forEach(function(v){io.observe(v)})})();

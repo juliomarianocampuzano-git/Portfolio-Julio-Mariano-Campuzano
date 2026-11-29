@@ -354,7 +354,10 @@
     "repo_url": "https://github.com/juliomarianocampuzano-git/llego",
     "fecha": "2026-11-28",
     "img_web": "assets/img/proyectos/llego-web.jpg",
-    "img_movil": "assets/img/proyectos/llego-movil.jpg"
+    "img_movil": "assets/img/proyectos/llego-movil.jpg",
+    "img_video": "assets/img/proyectos/llego-demo.mp4",
+    "con_webm": true,
+    "barra": "llego-7zo.pages.dev/es"
   },
   {
     "slug": "obermates",
@@ -371,7 +374,10 @@
     "repo_url": "https://github.com/juliomarianocampuzano-git/obermates-web",
     "fecha": "2026-11-28",
     "img_web": "assets/img/proyectos/obermates-web.jpg",
-    "img_movil": "assets/img/proyectos/obermates-movil.jpg"
+    "img_movil": "assets/img/proyectos/obermates-movil.jpg",
+    "img_video": "assets/img/proyectos/obermates-demo.mp4",
+    "con_webm": true,
+    "barra": "obermates.pages.dev"
   },
   {
     "slug": "obercell",
@@ -388,7 +394,10 @@
     "repo_url": "https://github.com/juliomarianocampuzano-git/obercell-web",
     "fecha": "2026-11-28",
     "img_web": "assets/img/proyectos/obercell-web.jpg",
-    "img_movil": "assets/img/proyectos/obercell-movil.jpg"
+    "img_movil": "assets/img/proyectos/obercell-movil.jpg",
+    "img_video": "assets/img/proyectos/obercell-demo.mp4",
+    "con_webm": true,
+    "barra": "obercell.com.ar"
   },
   {
     "slug": "entrevoz",
@@ -403,7 +412,11 @@
     "texto_boton": "Ver el proyecto",
     "visibilidad": "private",
     "repo_url": "https://github.com/juliomarianocampuzano-git/entrevoz",
-    "fecha": "2026-11-28"
+    "fecha": "2026-11-28",
+    "img_web": "assets/img/proyectos/entrevoz-web.jpg",
+    "barra": "EntreVoz · app de Windows",
+    "img_video": "assets/img/proyectos/entrevoz-demo.mp4",
+    "con_webm": true
   },
   {
     "slug": "m3dina-impresiones-web-con-panel-de-administracion",
@@ -420,7 +433,10 @@
     "repo_url": "https://github.com/juliomarianocampuzano-git/m3dina-impresiones-web",
     "fecha": "2026-11-27",
     "img_web": "assets/img/proyectos/m3dina-impresiones-web-con-panel-de-administracion-web.jpg",
-    "img_movil": "assets/img/proyectos/m3dina-impresiones-web-con-panel-de-administracion-movil.jpg"
+    "img_movil": "assets/img/proyectos/m3dina-impresiones-web-con-panel-de-administracion-movil.jpg",
+    "img_video": "assets/img/proyectos/m3dina-impresiones-web-con-panel-de-administracion-demo.mp4",
+    "con_webm": true,
+    "barra": "med3d.netlify.app"
   },
   {
     "slug": "bot-amin",
@@ -437,7 +453,10 @@
     "repo_url": "https://github.com/juliomarianocampuzano-git/bot-amin",
     "fecha": "2026-11-25",
     "img_web": "assets/img/proyectos/bot-amin-web.jpg",
-    "img_movil": "assets/img/proyectos/bot-amin-movil.jpg"
+    "img_movil": "assets/img/proyectos/bot-amin-movil.jpg",
+    "img_video": "assets/img/proyectos/bot-amin-demo.mp4",
+    "con_webm": true,
+    "barra": "www.amin.com.py"
   },
   {
     "slug": "ai-cyberguard-pro",
@@ -454,6 +473,9 @@
     "repo_url": "https://github.com/juliomarianocampuzano-git/ai-cyberguard-pro",
     "fecha": "2026-11-23",
     "img_web": "assets/img/proyectos/ai-cyberguard-pro-web.jpg",
-    "img_movil": "assets/img/proyectos/ai-cyberguard-pro-movil.jpg"
+    "img_movil": "assets/img/proyectos/ai-cyberguard-pro-movil.jpg",
+    "barra": "terminal · AI CyberGuard Pro",
+    "img_video": "assets/img/proyectos/ai-cyberguard-pro-demo.mp4",
+    "con_webm": true
   }
 ]
