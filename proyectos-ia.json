@@ -1,5 +1,25 @@
 [
   {
+    "slug": "doculector",
+    "titulo": "DocuLector · comprobantes leídos y controlados",
+    "tag": "Proyecto estrella",
+    "lead": "Lee facturas (texto o PDF), extrae los datos, controla CUIT, IVA, totales, CAE y duplicados, sugiere el rubro y arma el libro IVA compras para revisar.",
+    "desafio": "Cargar a mano decenas de comprobantes y descubrir los errores recién al presentar.",
+    "incluye": "Lectura de comprobantes, controles con explicación de cada observación, rubro sugerido con IA local, libro IVA compras y exportación a Excel.",
+    "herramientas": "Python e IA local; los comprobantes no salen de la computadora.",
+    "estado": "Demo con comprobantes ficticios. Funciona con PDF que tengan texto y no reemplaza la revisión del profesional.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/doculector",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/doculector-web.jpg",
+    "img_movil": "assets/img/proyectos/doculector-movil.jpg",
+    "img_video": "assets/img/proyectos/doculector-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · doculector"
+  },
+  {
     "slug": "vigia",
     "titulo": "Vigía · calidad de datos con alertas",
     "tag": "Proyecto estrella",
