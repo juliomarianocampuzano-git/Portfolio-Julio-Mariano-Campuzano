@@ -1,5 +1,25 @@
 [
   {
+    "slug": "reportero",
+    "titulo": "Reportero · informes ejecutivos que se escriben solos",
+    "tag": "Proyecto estrella",
+    "lead": "Cargás la planilla de ventas o gastos y obtenés el informe listo: qué cambió, quién lo explica, qué semana fue rara y qué se espera para el mes próximo, con gráfico y texto en castellano.",
+    "desafio": "Dejar de armar a mano, todos los meses, el mismo informe para la gerencia.",
+    "incluye": "Detección automática de columnas, comparación contra el mes anterior y el año pasado, semanas fuera de lo normal, proyección con rango, informe en HTML, tablas en Excel y generación programable cada semana o mes.",
+    "herramientas": "Python; los datos se procesan en la computadora del usuario.",
+    "estado": "Demo funcional con datos ficticios de tres sucursales. La proyección es simple y se presenta como tal.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/reportero",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/reportero-web.jpg",
+    "img_movil": "assets/img/proyectos/reportero-movil.jpg",
+    "img_video": "assets/img/proyectos/reportero-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · reportero"
+  },
+  {
     "slug": "doculector",
     "titulo": "DocuLector · comprobantes leídos y controlados",
     "tag": "Proyecto estrella",
