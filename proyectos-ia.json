@@ -1,5 +1,25 @@
 [
   {
+    "slug": "revisor-de-mensajes",
+    "titulo": "Revisor de mensajes antes de enviar",
+    "tag": "Demo",
+    "lead": "Pegás un mensaje de prospección y te dice al instante si suena genérico, promete de más o le falta algo, según el canal.",
+    "desafio": "Mandar mensajes claros y honestos, sin promesas exageradas ni textos genéricos.",
+    "incluye": "Puntaje de 0 a 100, avisos por canal (WhatsApp, email en frío y más), control de promesas y ejemplos para probar. Funciona sin internet y no guarda nada.",
+    "herramientas": "Página web que funciona sin conexión.",
+    "estado": "Herramienta terminada. Revisa lo básico; no reemplaza una revisión humana.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": null,
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/revisor-de-mensajes-web.jpg",
+    "img_movil": "assets/img/proyectos/revisor-de-mensajes-movil.jpg",
+    "img_video": "assets/img/proyectos/revisor-de-mensajes-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · revisor de mensajes"
+  },
+  {
     "slug": "cimbra",
     "titulo": "Cimbra",
     "tag": "Proyecto propio",
