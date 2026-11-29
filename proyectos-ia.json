@@ -1,5 +1,25 @@
 [
   {
+    "slug": "flowforge",
+    "titulo": "FlowForge · automatizaciones con control",
+    "tag": "Proyecto estrella",
+    "lead": "Armás flujos que conectan tus sistemas (validar datos, clasificar mensajes, calcular, registrar en el ERP, avisar al equipo) y mirás cada ejecución paso a paso: qué pasó, cuánto tardó y dónde se cortó.",
+    "desafio": "Automatizaciones que fallan en silencio y nadie sabe por qué.",
+    "incluye": "Flujos editables, reintentos automáticos, condiciones, clasificación de mensajes con IA local, historial de ejecuciones, tablero de resultados y bandeja de mensajes enviados.",
+    "herramientas": "Python, IA local y base de datos propia; los servicios externos de la demo están simulados.",
+    "estado": "Demo funcional con datos de ejemplo. Se conecta a los sistemas reales de cada cliente.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/flowforge",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/flowforge-web.jpg",
+    "img_movil": "assets/img/proyectos/flowforge-movil.jpg",
+    "img_video": "assets/img/proyectos/flowforge-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · flowforge"
+  },
+  {
     "slug": "atendia",
     "titulo": "Atendia · atención al cliente con derivación a personas",
     "tag": "Proyecto estrella",
