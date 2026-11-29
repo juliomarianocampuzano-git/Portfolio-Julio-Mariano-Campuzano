@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Gestión de Importaciones | - | Seguimiento de importaciones desde Paraguay hacia Argentina o Italia/UE: documentos exigidos, costos reales y margen de cada operación. |
 | Mesa de Ayuda | - | Gestión de pedidos de soporte con seguimiento y tiempos de respuesta, para que ningún reclamo se pierda en un chat. |
 | Planificación de Labores | - | Cuaderno de campo digital para planificar las tareas de cada lote y saber cuánto cuesta por hectárea. |
 | Seguimiento de Operaciones | - | Control de carpetas de venta y alquiler para inmobiliarias y escribanías, desde la reserva hasta la firma. |
