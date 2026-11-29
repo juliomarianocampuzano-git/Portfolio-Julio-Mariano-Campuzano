@@ -1,5 +1,25 @@
 [
   {
+    "slug": "glosario-clinica",
+    "titulo": "Glosario de IA para clínicas",
+    "tag": "Demo",
+    "lead": "Glosario interactivo que traduce los términos de IA y automatización a la realidad de una clínica, con búsqueda.",
+    "desafio": "Que dueños y encargados hablen el mismo idioma antes de decidir qué automatizar.",
+    "incluye": "Treinta y cinco términos explicados en simple, con buscador, pensados como material de un taller interno.",
+    "herramientas": "Página web que funciona sin conexión.",
+    "estado": "Material terminado, listo para usar en un taller.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": null,
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/glosario-clinica-web.jpg",
+    "img_movil": "assets/img/proyectos/glosario-clinica-movil.jpg",
+    "img_video": "assets/img/proyectos/glosario-clinica-demo.mp4",
+    "con_webm": true,
+    "barra": "demo · glosario"
+  },
+  {
     "slug": "revisor-de-mensajes",
     "titulo": "Revisor de mensajes antes de enviar",
     "tag": "Demo",
