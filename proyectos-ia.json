@@ -1,5 +1,24 @@
 [
   {
+    "slug": "planificacion-de-labores",
+    "titulo": "Planificación de Labores",
+    "tag": "Proyecto propio",
+    "lead": "Cuaderno de campo digital para planificar las tareas de cada lote y saber cuánto cuesta por hectárea.",
+    "desafio": "Reemplazar cuadernos de papel y planillas sueltas por un registro claro de labores, insumos y costos.",
+    "incluye": "Alta de lotes y cultivos, calendario de labores con estados, registro de insumos y costos en USD por hectárea, alertas de tareas atrasadas o próximas y resumen por lote exportable.",
+    "herramientas": "Python con base de datos local; funciona en la compu, sin servidores ni suscripciones.",
+    "estado": "Demo funcional con datos de ejemplo. Todavía no está publicado en línea.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/planificacion-de-labores",
+    "fecha": "2026-11-29",
+    "img_web": "assets/img/proyectos/planificacion-de-labores-web.jpg",
+    "img_movil": "assets/img/proyectos/planificacion-de-labores-movil.jpg",
+    "img_video": "assets/img/proyectos/planificacion-de-labores-demo.mp4",
+    "barra": "demo · planificación de labores"
+  },
+  {
     "slug": "seguimiento-de-operaciones",
     "titulo": "Seguimiento de Operaciones",
     "tag": "Proyecto propio",

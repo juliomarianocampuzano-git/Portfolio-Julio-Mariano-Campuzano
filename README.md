@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Planificación de Labores | - | Cuaderno de campo digital para planificar las tareas de cada lote y saber cuánto cuesta por hectárea. |
 | Seguimiento de Operaciones | - | Control de carpetas de venta y alquiler para inmobiliarias y escribanías, desde la reserva hasta la firma. |
 | Llegó — Confirmación instantánea de transferencias | [Ver](https://llego-7zo.pages.dev/es/) | Le dice a un pequeño comercio en dos segundos si una transferencia o pago digital realmente entró, desde cualquier banco o billetera y sin tocar jamás sus claves bancarias. No adivinamos si el comprobante es falso: te mostramos si la plata entró. |
 | OberMates, tienda de mates y grabado láser | [Ver](https://obermates.pages.dev) | Sitio web para un emprendimiento de mates de Oberá, Misiones. Muestra el catálogo completo con fotos reales y precio final, y arma el pedido listo para mandar por WhatsApp. |
