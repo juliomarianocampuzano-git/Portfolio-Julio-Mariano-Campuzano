@@ -1,7 +1,6 @@
 /* Topo: fondo vivo en WebGL (lineas de nivel que fluyen, reaccionan al puntero)
    con calidad adaptativa y fallback 2D. Concepto: mapa topografico del territorio (Posadas, Misiones).
-   Regla de origen: taste-skill "shader-driven effects remain first-class media"; impeccable "nonessential
-   loops stop offscreen"; Emil: solo transform/opacity en DOM, el efecto vive en canvas. */
+   Se pausa fuera de pantalla y respeta prefers-reduced-motion. */
 (function(){
   var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   var FS='#ifdef GL_OES_standard_derivatives\n#extension GL_OES_standard_derivatives : enable\n#endif\nprecision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;uniform float pulse;'+

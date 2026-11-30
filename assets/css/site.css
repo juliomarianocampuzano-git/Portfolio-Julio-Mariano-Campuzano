@@ -1,9 +1,6 @@
 /* ==========================================================================
-   Mariano Campuzano · v2 · Graphite + Cobalt
-   Tokens en 3 capas: primitivos -> semanticos -> componentes (ver DESIGN.md)
-   Reglas aplicadas: taste-skill house rules, impeccable craft floor,
-   Emil Kowalski (motion), ui-ux-pro-max (a11y/UX). Sin gradientes, sin sombras
-   en reposo, sin hairlines: las superficies se separan por escalon de tono.
+   Mariano Campuzano · Hoja de estilos principal
+   Tokens en 3 capas: primitivos -> semanticos -> componentes.
    ========================================================================== */
 @font-face{font-family:"Bricolage";src:url(../fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Schibsted";src:url(../fonts/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -751,9 +748,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--grape);box-shadow:var
 .pf-card .go svg{width:1em;height:1em;transition:transform var(--t-ui) var(--out)}
 @media (hover:hover) and (pointer:fine){.pf-card:hover{transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:9px 9px 0 var(--ink)}.pf-card:hover .go svg{transform:translateX(4px)}}
 .pf-stats{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
-.pf-stats div{padding:14px 20px;border:var(--bd);border-radius:var(--r);background:#fff;box-shadow:var(--pop-s)}
+.pf-stats div,.pf-stats li{padding:14px 20px;border:var(--bd);border-radius:var(--r);background:#fff;box-shadow:var(--pop-s)}
 .pf-stats b{display:block;font:800 2.2rem/1 var(--f-d);color:var(--ink)}
-.pf-stats div:nth-child(1) b{color:var(--mango)}.pf-stats div:nth-child(2) b{color:var(--grape)}.pf-stats div:nth-child(3) b{color:#0E9C78}
+.pf-stats div:nth-child(1) b,.pf-stats li:nth-child(1) b{color:var(--mango)}.pf-stats div:nth-child(2) b,.pf-stats li:nth-child(2) b{color:var(--grape)}.pf-stats div:nth-child(3) b,.pf-stats li:nth-child(3) b{color:#0E9C78}
 .pf-stats span{font-size:var(--t-s);color:var(--muted)}
 .pf-cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px}
 @media (max-width:1080px){.pf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -1131,3 +1128,48 @@ html.nofx .hero .bot{opacity:1!important;transform:none!important}
   .hire-btns,.cv-btns{width:100%}
   .hire-btns .btn,.cv-btns .btn{flex:1 1 100%;justify-content:center}
 }
+
+/* ============================================================
+   v19 · BARRA RECLUTADORES, FILTRO DE CASOS Y AJUSTES DE CABECERA
+   ============================================================ */
+.nav .btn--sm{white-space:nowrap;flex:none}
+.nav a.l{padding:9px 11px}
+.nav a.l.nav-rec{background:var(--sun-50);border:2px solid var(--ink);color:var(--ink);font-weight:700;padding:7px 13px}
+.nav a.l.nav-rec[aria-current="true"],.nav a.l.nav-rec:hover{background:var(--sun);color:var(--ink)}
+@media (max-width:1320px){.nav{gap:2px}.nav a.l{padding:8px 9px;font-size:.82rem}.nav .btn--sm{padding:0 14px;font-size:.82rem}}
+
+.facts{gap:12px 26px;margin-top:28px}
+
+/* tarjeta de acceso rapido para reclutadores dentro del hero */
+.rec-bar{margin-top:24px;padding:16px 18px;border:var(--bd);border-radius:var(--r);background:#fff;box-shadow:var(--pop-s);display:grid;gap:12px;max-width:600px}
+.rec-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.rec-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--mint-50);color:var(--ink);font:700 .72rem/1 var(--f-b);letter-spacing:.05em;text-transform:uppercase}
+.rec-pill i{width:8px;height:8px;border-radius:50%;background:#0E9C78;flex:none}
+.rec-sub{font:600 .875rem/1.35 var(--f-b);color:var(--ink)}
+.rec-acts{display:flex;flex-wrap:wrap;gap:8px}
+.rec-acts a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 13px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:700 .8125rem/1 var(--f-b);text-decoration:none;white-space:nowrap;transition:transform var(--t-fast) var(--out),background-color var(--t-ui),box-shadow var(--t-fast) var(--out)}
+.rec-acts a.rec-pri{background:var(--ink);color:#FFF8EF;box-shadow:2px 2px 0 var(--mango)}
+@media (hover:hover) and (pointer:fine){
+  .rec-acts a:hover{background:var(--sun);transform:translate(-1px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .rec-acts a.rec-pri:hover{background:var(--grape);color:#fff}
+}
+@media (max-width:560px){.rec-acts a{min-height:42px;flex:1 1 auto}}
+
+/* filtro interactivo y plegado en #trabajos (sin borrar ningun caso) */
+.case-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:36px;padding:16px 18px;border:var(--bd);border-radius:var(--r);background:#fff;box-shadow:var(--pop-s)}
+.case-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.case-tab{all:unset;box-sizing:border-box;cursor:pointer;min-height:40px;padding:0 15px;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;background:var(--bg);color:var(--ink);font:700 .875rem/1 var(--f-b);white-space:nowrap;transition:background-color var(--t-ui),transform var(--t-fast) var(--out),box-shadow var(--t-fast) var(--out)}
+.case-tab[aria-pressed="true"]{background:var(--ink);color:var(--sun);box-shadow:2px 2px 0 var(--mango)}
+.case-tab:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.case-tab[aria-pressed="false"]:hover{background:var(--sun-50);transform:translateY(-1px)}}
+.case-count{font:600 .875rem/1.2 var(--f-b);color:var(--muted)}
+html.js .case.case--folded{display:none}
+.case.case--first{margin-top:0;padding-top:0;border-top:0}
+.case-more{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.case-more-hint{font:500 .9375rem/1.4 var(--f-b);color:var(--muted)}
+
+/* aire extra en pie para que el boton flotante no tape enlaces */
+.foot{padding-bottom:92px}
+.foot .frow a{text-decoration:underline;text-decoration-color:rgba(255,197,61,.45);text-underline-offset:3px}
+.foot .frow a:hover{color:var(--sun)}
+@media (max-width:760px){.fab{bottom:14px;right:14px;padding:10px 14px;font-size:.875rem}}

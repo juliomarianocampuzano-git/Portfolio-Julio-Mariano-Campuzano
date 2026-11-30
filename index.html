@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=18">
+<link rel="stylesheet" href="assets/css/site.css?v=19">
 <script src="assets/js/boot.js?v=7"></script>
 
 <script type="application/json" id="config">
@@ -59,13 +59,12 @@
       <span><b>Mariano Campuzano</b><small>Automatización con IA</small></span>
     </a>
     <nav class="nav" aria-label="Principal">
-      <a class="l" href="#servicios">Servicios</a>
-      <a class="l" href="#diagnostico">Diagnóstico</a>
-      <a class="l" href="#trabajos">Trabajos</a>
-      <a class="l" href="#sitios">Sitios web</a>
-      <a class="l" href="#portfolio">Portfolio</a>
+      <a class="l nav-rec" href="#perfil">Perfil y CV</a>
       <a class="l" href="#codigo">GitHub</a>
-      <a class="l" href="#perfil">CV</a>
+      <a class="l" href="#trabajos">Trabajos</a>
+      <a class="l" href="#portfolio">Portfolio</a>
+      <a class="l" href="#sitios">Sitios web</a>
+      <a class="l" href="#servicios">Servicios</a>
       <a class="btn btn--sm" href="#diagnostico">Diagnóstico gratis</a>
       <div class="lng" role="group" aria-label="Idioma"><button type="button" data-lang="it" lang="it" aria-pressed="false">IT</button><button type="button" data-lang="en" lang="en" aria-pressed="false">ENG</button><button type="button" data-lang="es" lang="es" aria-pressed="true">ES</button></div>
       <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><i></i></button>
@@ -73,15 +72,15 @@
   </div>
 </header>
 <div class="menu" id="menu" hidden>
+  <a class="l" href="#perfil">Perfil y CV</a>
+  <a class="l" href="#codigo">GitHub</a>
+  <a class="l" href="#trabajos">Trabajos</a>
+  <a class="l" href="#portfolio">Portfolio</a>
+  <a class="l" href="#sitios">Sitios web</a>
   <a class="l" href="#servicios">Servicios</a>
   <a class="l" href="#diagnostico">Diagnóstico</a>
-  <a class="l" href="#trabajos">Trabajos</a>
-  <a class="l" href="#sitios">Sitios web</a>
-  <a class="l" href="#portfolio">Portfolio</a>
-  <a class="l" href="#codigo">GitHub</a>
   <a class="l" href="#propuestas">Propuestas</a>
   <a class="l" href="#faq">Dudas</a>
-  <a class="l" href="#perfil">Perfil y CV</a>
   <a class="btn" href="#diagnostico">Pedir diagnóstico gratis</a>
 </div>
 
@@ -102,7 +101,19 @@
         <div><dt class="sr">Idiomas</dt><dd><b>ES · IT · EN</b><span>Clientes en Argentina y Europa</span></dd></div>
         <div><dt class="sr">Primer paso</dt><dd><b>Diagnóstico sin costo</b><span>Antes de hablar de precios</span></dd></div>
       </dl>
-      <p class="hero-rec"><a href="#perfil">¿Buscás sumar a alguien a tu equipo? Mirá mi perfil y descargá el CV</a></p>
+      <div class="rec-bar" role="region" aria-label="Acceso rápido para reclutadores">
+        <div class="rec-top">
+          <span class="rec-pill"><i aria-hidden="true"></i>Disponible remoto</span>
+          <span class="rec-sub">¿Reclutás para un equipo? Datos, IA y Full-Stack · Ciudadanía AR + IT (UE)</span>
+        </div>
+        <div class="rec-acts">
+          <a class="rec-pri" href="#perfil">Ver perfil y experiencia</a>
+          <a href="portfolio/CV_Julio_Campuzano_ES.pdf" target="_blank" rel="noopener">CV (ES)</a>
+          <a href="portfolio/Resume_Julio_Campuzano_EN.pdf" target="_blank" rel="noopener">Resume (EN)</a>
+          <a href="https://github.com/juliomarianocampuzano-git" target="_blank" rel="noopener me">GitHub</a>
+          <a href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener me">LinkedIn</a>
+        </div>
+      </div>
     </div>
     <div>
       <div class="bot" id="bot" data-mode="comida">
@@ -128,215 +139,82 @@
   <div class="band-row" data-band="1"><span>Automatización con IA</span><span>Diseño</span><span>Código</span><span>Mantenimiento</span></div>
 </div>
 
-<!-- =============== SERVICIOS · capítulos con viñeta fijada =============== -->
-<section class="sec" id="servicios" aria-labelledby="t-serv">
-  <div class="wrap">
-    <div class="sechead">
-      <h2 class="h2" id="t-serv" data-fx="rise">Primero, la automatización.</h2>
-      <p class="lead rv">Arranco por lo que más tiempo te quita: las consultas repetidas y las tareas manuales. La web y la tienda suman cuando el negocio ya trabaja solo.</p>
-    </div>
-    <div class="chapters" id="chapters">
-      <div class="chap-list">
-        <article class="chap act" data-chap="0">
-          <h3>Bots de WhatsApp con IA.</h3>
-          <p>Responden lo repetitivo, toman datos y agendan. Cuando la consulta lo necesita, te pasan la conversación para que sigas vos.</p>
-          <ul class="tags"><li>Respuestas frecuentes</li><li>Turnos y reservas</li><li>Pase a una persona</li></ul>
-          <a class="more" href="#top">Probalo arriba, en vivo <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
-          <a class="more" href="#rubros">Ver cómo queda en tu rubro <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
-          <div class="vig v-bot" aria-hidden="true"><p class="m u">Hola, ¿tienen turno esta semana?</p><p class="m b b1">Hola. Tengo jueves 16:30 o viernes 10:00.</p><p class="m b b2">Listo, te anoté el jueves. Te escribo el día anterior.</p></div>
-        </article>
-        <article class="chap" data-chap="1">
-          <h3>Automatizaciones y paneles con IA.</h3>
-          <p>Tareas que hoy hacés a mano pasan a hacerse solas: planillas que se completan, reportes que llegan armados y paneles de pedidos, turnos o stock hechos para tu forma de trabajar.</p>
-          <ul class="tags"><li>Procesos automáticos</li><li>Reportes solos</li><li>Paneles a medida</li></ul>
-          <div class="vig v-app" aria-hidden="true"><i class="col c1"></i><i class="col c2"></i><i class="col c3"></i><i class="k m"></i><i class="k a"></i><i class="k b"></i><i class="k d"></i></div>
-        </article>
-        <article class="chap" data-chap="2">
-          <h3>Tiendas y landings pensadas para vender.</h3>
-          <p>Catálogo con carrito que arma el pedido y te lo manda por WhatsApp, o tienda con cobro online si tu caso lo necesita.</p>
-          <ul class="tags"><li>Catálogo</li><li>Carrito por WhatsApp</li><li>Cobro online</li></ul>
-          <div class="vig v-shop" aria-hidden="true"><i class="tl t1"></i><i class="tl t2"></i><i class="tl t3"></i><span class="ct"><svg><use href="#i-cart"/></svg></span><span class="ok">Pedido recibido</span></div>
-        </article>
-        <article class="chap" data-chap="3">
-          <h3>Sitios pensados para el celular.</h3>
-          <p>Un sitio claro, rápido de leer y con una acción visible: que te escriban. Textos, diseño, programación y publicación, con el dominio a tu nombre.</p>
-          <ul class="tags"><li>Landing</li><li>Sitio de varias secciones</li><li>Animaciones a medida</li></ul>
-          <div class="vig v-web" aria-hidden="true"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="bt"></i><i class="im"></i><i class="sc"></i></div>
-        </article>
-      </div>
-      <div class="pin" id="pin" aria-hidden="true"></div>
-    </div>
-  </div>
-</section>
-
-<!-- =============== CALCULADORA DE HORAS AHORRADAS =============== -->
-<section class="sec" id="ahorro" aria-labelledby="t-ah">
-  <div class="wrap">
-    <div class="sechead">
-      <h2 class="h2" id="t-ah" data-fx="rise">¿Cuántas horas te devuelve la IA?</h2>
-      <p class="lead rv">Mové los valores según tu negocio y mirá cuánto tiempo por mes podrías dejar de perder en tareas repetitivas.</p>
-    </div>
-    <div class="ah rv" id="ah">
-      <form class="ah-in" id="ah-form" aria-label="Datos de tu negocio">
-        <div class="ah-f">
-          <label for="ah-msg"><span>Mensajes que recibís por día</span><output id="ah-msg-o" for="ah-msg">40</output></label>
-          <input type="range" id="ah-msg" min="0" max="300" value="40" step="5" data-unit="">
-          <small>WhatsApp, Instagram, mail…</small>
-        </div>
-        <div class="ah-f">
-          <label for="ah-min"><span>Minutos que te lleva cada respuesta</span><output id="ah-min-o" for="ah-min">3 min</output></label>
-          <input type="range" id="ah-min" min="1" max="15" value="3" step="1" data-unit=" min">
-          <small>Leer, buscar el dato y contestar.</small>
-        </div>
-        <div class="ah-f">
-          <label for="ah-rep"><span>Preguntas que se repiten</span><output id="ah-rep-o" for="ah-rep">60 %</output></label>
-          <input type="range" id="ah-rep" min="10" max="90" value="60" step="5" data-unit=" %">
-          <small>Precios, horarios, stock, turnos.</small>
-        </div>
-        <div class="ah-f">
-          <label for="ah-man"><span>Horas por semana en tareas manuales</span><output id="ah-man-o" for="ah-man">5 h</output></label>
-          <input type="range" id="ah-man" min="0" max="40" value="5" step="1" data-unit=" h">
-          <small>Pasar datos, armar planillas y reportes.</small>
-        </div>
-        <div class="ah-f ah-val">
-          <label for="ah-hr"><span>¿Cuánto vale tu hora? <em>(opcional, en pesos)</em></span></label>
-          <input type="number" id="ah-hr" min="0" max="10000000" step="500" inputmode="numeric" placeholder="Ej.: 8000">
-        </div>
-      </form>
-      <div class="ah-out" aria-live="polite">
-        <p class="ah-k">Podrías recuperar</p>
-        <p class="ah-big"><b id="ah-h">0</b><span>horas por mes</span></p>
-        <p class="ah-days" id="ah-d">≈ 0 jornadas de 8 horas</p>
-        <div class="ah-bars" aria-hidden="true"><div class="ah-bar b1"><i id="ah-b1"></i></div><div class="ah-bar b2"><i id="ah-b2"></i></div></div>
-        <ul class="ah-leg"><li class="l1"><span id="ah-h1">0 h</span> respondiendo consultas</li><li class="l2"><span id="ah-h2">0 h</span> en tareas manuales</li></ul>
-        <p class="ah-money" id="ah-m" hidden></p>
-        <a class="btn" id="ah-cta" data-mag data-wa data-text="Hola Mariano, quiero el diagnóstico gratis para automatizar mi negocio." href="https://wa.me/5493764148342">Quiero recuperar esas horas <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
-        <p class="ah-note">Estimación orientativa. Supone que el asistente resuelve el 80 % de las preguntas repetidas y que la automatización ahorra el 60 % de las tareas manuales, con 26 días hábiles por mes. El número real sale del diagnóstico.</p>
+<!--=============== PERFIL Y CV (para reclutadores; datos tomados del CV publicado) =============== -->
+<section class="sec deep" id="perfil" aria-labelledby="t-per">
+  <div class="wrap perfil">
+    <div>
+      <h2 class="h2" id="t-per" data-fx="weight">¿Buscás sumar a alguien a tu equipo?</h2>
+      <p class="lead rv">Soy Julio Mariano Campuzano. Trabajo en automatización con IA, análisis de datos y desarrollo web. Estoy disponible para trabajo remoto.</p>
+      <ul class="pf-stats rv" aria-label="Mi trabajo en números">
+        <li><b>62</b><span>proyectos con ficha y demo</span></li>
+        <li><b>5</b><span>entregados a clientes</span></li>
+        <li><b class="t">31</b><span>sitios web de muestra</span></li>
+      </ul>
+      <div class="cv-btns rv">
+        <a class="btn" href="portfolio/CV_Julio_Campuzano_ES.pdf" target="_blank" rel="noopener" data-mag>Descargar CV en español</a>
+        <a class="btn btn--soft" href="portfolio/Resume_Julio_Campuzano_EN.pdf" target="_blank" rel="noopener">Resume in English</a>
+        <a class="btn btn--soft" href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener me">LinkedIn</a>
+        <a class="btn btn--soft" href="https://github.com/juliomarianocampuzano-git" target="_blank" rel="noopener me">GitHub</a>
+        <a class="btn btn--soft" href="mailto:juliomarianocampuzano@gmail.com">Email</a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- =============== DIAGNÓSTICO + RANGO =============== -->
-<section class="sec deep" id="diagnostico" aria-labelledby="t-diag">
-  <div class="wrap diag">
-    <div class="diag-l">
-      <div class="sechead">
-        <h2 class="h2" id="t-diag" data-fx="wipe">Diagnóstico gratis.</h2>
-        <p class="lead rv">Antes de hablar de precios, entiendo cómo funciona tu negocio. Así no pagás por algo que no necesitás.</p>
-      </div>
-      <dl class="promise">
-        <div class="rv-l"><dt>Qué hacemos</dt><dd>Una charla corta por WhatsApp o videollamada. Me contás cómo te escriben tus clientes, qué respondés todo el día y qué se te escapa.</dd></div>
-        <div class="rv-l" data-d="1"><dt>Qué recibís</dt><dd>Un resumen por escrito: qué haría primero, qué dejaría para después y un presupuesto a medida. Sin compromiso.</dd></div>
-        <div class="rv-l" data-d="2"><dt>Qué no hago</dt><dd>No prometo posiciones en Google ni cantidad de ventas. Te digo qué se puede mejorar y cómo lo vamos a medir.</dd></div>
+    <div class="cvcard rv">
+      <dl>
+        <div class="row"><dt>Puestos</dt><dd>Automatización con IA, análisis de datos y desarrollo web.</dd></div>
+        <div class="row"><dt>Datos</dt><dd>Python, pandas, SQL, PostgreSQL, Power BI, DAX, Excel y ETL.</dd></div>
+        <div class="row"><dt>Desarrollo e IA</dt><dd>JavaScript, TypeScript, Next.js, React, Node.js, Flask, FastAPI, WebGL, WebCodecs, ONNX, Supabase, Netlify Functions, Docker, n8n, APIs REST, RAG y Ollama.</dd></div>
+        <div class="row"><dt>Experiencia</dt><dd>
+          <span class="job"><b>Datos y automatización, independiente</b><i>2024 a hoy</i></span>
+          <span class="job"><b>Analista de datos logístico, New Line (Italia)</b><i>2023 a 2024</i></span>
+          <span class="job"><b>Auxiliar del Fiscal, Tribunal de Cuentas de Misiones</b><i>2014 a 2022</i></span>
+        </dd></div>
+        <div class="row"><dt>Formación</dt><dd>Ingeniería en Inteligencia Artificial, en curso. Data Analyst y AI Automation en Coderhouse.</dd></div>
+        <div class="row"><dt>Idiomas</dt><dd>Español nativo, inglés B2 e italiano B1.</dd></div>
+        <div class="row"><dt>Ubicación</dt><dd>Posadas, Argentina. Ciudadanía argentina e italiana.</dd></div>
       </dl>
     </div>
-    <div class="tool rv" id="tool">
-      <h3>Armá tu consulta.</h3>
-      <div class="nojs-note"><p>Con JavaScript activado acá podés armar tu consulta en tres pasos. Sin él, pedime el diagnóstico directo por WhatsApp.</p><p><a href="https://wa.me/5493764148342?text=Hola%20Mariano%2C%20quiero%20el%20diagn%C3%B3stico%20gratis.">Pedir el diagnóstico por WhatsApp</a></p></div>
-      <form class="tool-ui" id="rango" novalidate action="https://wa.me/5493764148342" method="get" target="_blank" aria-describedby="rango-note">
-        <fieldset><legend>1. ¿Cuál es tu rubro?</legend>
-          <div class="opts" data-q="rubro">
-            <label class="opt"><input type="radio" name="rubro" value="Salud"><span>Salud</span></label>
-            <label class="opt"><input type="radio" name="rubro" value="Inmobiliaria"><span>Inmobiliaria</span></label>
-            <label class="opt"><input type="radio" name="rubro" value="Gastronomía"><span>Gastronomía</span></label>
-            <label class="opt"><input type="radio" name="rubro" value="Comercio"><span>Comercio</span></label>
-            <label class="opt"><input type="radio" name="rubro" value="3D / maker"><span>3D / maker</span></label>
-            <label class="opt"><input type="radio" name="rubro" value="Otro"><span>Otro</span></label>
-          </div>
-        </fieldset>
-        <fieldset><legend>2. ¿Qué necesitás primero?</legend>
-          <div class="opts" data-q="need">
-            <label class="opt"><input type="radio" name="need" value="bot"><span>Un asistente de WhatsApp</span></label>
-            <label class="opt"><input type="radio" name="need" value="app"><span>Automatizar procesos o un panel</span></label>
-            <label class="opt"><input type="radio" name="need" value="tienda"><span>Una tienda o catálogo</span></label>
-            <label class="opt"><input type="radio" name="need" value="web2"><span>Un sitio de varias secciones</span></label>
-            <label class="opt"><input type="radio" name="need" value="web1"><span>Una web de una página</span></label>
-            <label class="opt"><input type="radio" name="need" value="nose"><span>No sé todavía</span></label>
-          </div>
-        </fieldset>
-        <fieldset><legend>3. ¿Qué sumamos?</legend>
-          <div class="opts" data-q="extras">
-            <label class="opt"><input type="checkbox" name="x" value="extraBot"><span>Asistente de WhatsApp</span></label>
-            <label class="opt"><input type="checkbox" name="x" value="extraCatalogo"><span>Catálogo con carrito</span></label>
-            <label class="opt"><input type="checkbox" name="x" value="extraAnim"><span>Animaciones a medida</span></label>
-            <label class="opt"><input type="checkbox" name="x" value="mant"><span>Mantenimiento mensual</span></label>
-          </div>
-        </fieldset>
-        <div class="result" id="result" role="status" aria-live="polite" aria-busy="false">
-          <p class="empty">Elegí qué necesitás y armo el resumen para que me lo envíes.</p>
-        </div>
-        <input type="hidden" name="text" id="rango-text" value="Hola Mariano, quiero el diagnóstico gratis.">
-        <button class="btn" type="submit" data-mag><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="rango-cta">Pedir diagnóstico por WhatsApp</span></button>
-        <p class="fnote" id="rango-note">Se abre WhatsApp con tu resumen; acá no se guarda nada. Con esa información preparo tu propuesta a medida.</p>
-      </form>
-    </div>
   </div>
 </section>
 
-<!-- =============== RUBROS =============== -->
-<section class="sec" id="rubros" aria-labelledby="t-rub">
-  <div class="wrap">
+<!-- =============== CÓDIGO ABIERTO · bento oscuro con brillo =============== -->
+<section class="lab" id="codigo" aria-labelledby="t-lab">
+  <div class="lab-aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="lab-net" aria-hidden="true"></div>
+  <div class="wrap sec">
     <div class="sechead">
-      <h2 class="h2" id="t-rub" data-fx="rise">Armado para tu rubro.</h2>
-      <p class="lead rv">Web, asistente y panel pensados para cómo se atiende en cada negocio. Elegí el tuyo.</p>
+      <p class="lab-kick"><span></span>Código abierto en GitHub</p>
+      <h2 class="h2" id="t-lab" data-fx="wipe">El código, a la vista.</h2>
+      <p class="lead rv">Proyectos públicos con instrucciones, datos de ejemplo y pruebas automáticas que corren en Linux y Windows en cada cambio. Se clonan y se prueban en minutos.</p>
     </div>
-    <div class="packs">
-      <div class="tabs" role="tablist" aria-label="Rubros" aria-orientation="vertical">
-        <button class="tab" role="tab" id="tab-1" aria-controls="p-1" aria-selected="true" type="button">Clínicas y consultorios <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
-        <button class="tab" role="tab" id="tab-2" aria-controls="p-2" aria-selected="false" tabindex="-1" type="button">Inmobiliarias <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
-        <button class="tab" role="tab" id="tab-3" aria-controls="p-3" aria-selected="false" tabindex="-1" type="button">Gastronomía <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
-        <button class="tab" role="tab" id="tab-4" aria-controls="p-4" aria-selected="false" tabindex="-1" type="button">Comercios <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
-        <button class="tab" role="tab" id="tab-5" aria-controls="p-5" aria-selected="false" tabindex="-1" type="button">3D y makers <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
-      </div>
-      <div class="panels">
-        <div class="panel" role="tabpanel" id="p-1" aria-labelledby="tab-1">
-          <h3>Salud: clínicas y consultorios</h3>
-          <div class="pcols">
-            <div><h4>Web</h4><ul><li>Servicios, equipo y cómo llegar</li><li>Botón de turno por WhatsApp</li><li>Preguntas frecuentes</li></ul></div>
-            <div><h4>Asistente de WhatsApp</h4><ul><li>Responde horarios, ubicación y cobertura</li><li>Toma el pedido de turno y lo agenda</li><li>Recordatorio el día anterior</li></ul></div>
-            <div><h4>Panel</h4><ul><li>Agenda del día en una pantalla</li><li>Lista de consultas pendientes</li><li>Pasa a una persona cuando hace falta</li></ul></div>
-          </div>
-          <div class="pfoot"><p class="ex">Conversación tipo: <q>Hola, ¿tienen turno para esta semana?</q></p><a class="btn btn--sm" data-wa data-text="Hola Mariano, me interesa el pack para clínicas / consultorios." href="https://wa.me/5493764148342">Pedir este pack <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
-        </div>
-        <div class="panel" role="tabpanel" id="p-2" aria-labelledby="tab-2">
-          <h3>Inmobiliarias</h3>
-          <div class="pcols">
-            <div><h4>Web</h4><ul><li>Fichas de propiedades con fotos y mapa</li><li>Filtros por zona, tipo y precio</li><li>Cargás vos las propiedades, sin tocar código</li></ul></div>
-            <div><h4>Asistente de WhatsApp</h4><ul><li>Pregunta zona, presupuesto y plazo</li><li>Envía las fichas que coinciden</li><li>Deriva al asesor con los datos ya cargados</li></ul></div>
-            <div><h4>Panel</h4><ul><li>Consultas por propiedad</li><li>Responsable y seguimiento</li><li>Recordatorios de visitas</li></ul></div>
-          </div>
-          <div class="pfoot"><p class="ex">Conversación tipo: <q>Busco un departamento de dos ambientes en el centro.</q></p><a class="btn btn--sm" data-wa data-text="Hola Mariano, me interesa el pack para inmobiliarias." href="https://wa.me/5493764148342">Pedir este pack <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
-        </div>
-        <div class="panel" role="tabpanel" id="p-3" aria-labelledby="tab-3">
-          <h3>Gastronomía y deliveries</h3>
-          <div class="pcols">
-            <div><h4>Web</h4><ul><li>Carta digital con QR</li><li>Ubicación, horarios y fotos</li><li>Reserva o pedido por WhatsApp</li></ul></div>
-            <div><h4>Asistente de WhatsApp</h4><ul><li>Responde carta, horarios y promos</li><li>Toma reservas con día, hora y personas</li><li>Arma el pedido y lo confirma</li></ul></div>
-            <div><h4>Panel</h4><ul><li>Reservas del día y por sector</li><li>Listado imprimible</li><li>Bloqueo de fechas y horarios</li></ul></div>
-          </div>
-          <div class="pfoot"><p class="ex">Conversación tipo: <q>¿Tienen mesa para cuatro el sábado a la noche?</q></p><a class="btn btn--sm" data-wa data-text="Hola Mariano, me interesa el pack para gastronomía." href="https://wa.me/5493764148342">Pedir este pack <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
-        </div>
-        <div class="panel" role="tabpanel" id="p-4" aria-labelledby="tab-4">
-          <h3>Comercios y tiendas</h3>
-          <div class="pcols">
-            <div><h4>Web</h4><ul><li>Catálogo con categorías y buscador</li><li>Carrito que arma el pedido por WhatsApp</li><li>Opción de tienda con cobro online</li></ul></div>
-            <div><h4>Asistente de WhatsApp</h4><ul><li>Responde stock, precios y envíos</li><li>Toma el pedido con los datos de entrega</li><li>Avisa cuando vuelve un producto</li></ul></div>
-            <div><h4>Panel</h4><ul><li>Pedidos y estados en un lugar</li><li>Stock con alertas de faltantes</li><li>Reporte simple de ventas</li></ul></div>
-          </div>
-          <div class="pfoot"><p class="ex">Conversación tipo: <q>¿Hacen envíos a Oberá? ¿Cuánto sale?</q></p><a class="btn btn--sm" data-wa data-text="Hola Mariano, me interesa el pack para comercios / tiendas." href="https://wa.me/5493764148342">Pedir este pack <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
-        </div>
-        <div class="panel" role="tabpanel" id="p-5" aria-labelledby="tab-5">
-          <h3>3D, makers y talleres</h3>
-          <div class="pcols">
-            <div><h4>Web</h4><ul><li>Catálogo de piezas con fotos reales</li><li>Calculadora de precio por cantidad</li><li>Animaciones que muestran el oficio</li></ul></div>
-            <div><h4>Asistente de WhatsApp</h4><ul><li>Cotiza por cantidad con tus tramos</li><li>Pide foto o medidas de la pieza</li><li>Pasa el pedido armado a tu WhatsApp</li></ul></div>
-            <div><h4>Panel</h4><ul><li>Pedidos por estado: diseño, impresión, entrega</li><li>Lista de materiales y colores</li><li>Historial por cliente</li></ul></div>
-          </div>
-          <div class="pfoot"><p class="ex">Es el rubro que mejor conozco: <a href="#trabajos">mirá el caso M3DINA</a>.</p><a class="btn btn--sm" data-wa data-text="Hola Mariano, me interesa el pack para 3D / makers." href="https://wa.me/5493764148342">Pedir este pack <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
-        </div>
-      </div>
+    <div class="bento">
+      <a class="bx glow bx--hero bx--ledger" href="https://github.com/juliomarianocampuzano-git/registro-gastos" target="_blank" rel="noopener noreferrer">
+        <figure><img src="assets/img/gh-registro-gastos.jpg" width="960" height="600" alt="Registro de gastos con el reparto del mes: Leo le debe 49,05 a Ana." loading="lazy" decoding="async"></figure>
+        <div class="bx-t"><span class="bx-k">Python · Flask · SQLite</span><h3>Registro de gastos</h3><p>Gastos del hogar por mes con reparto entre convivientes: calcula quién le debe a quién, al centavo, y exporta a CSV.</p><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></div>
+      </a>
+      <a class="bx glow bx--brut" href="https://github.com/juliomarianocampuzano-git/busqueda-laboral" target="_blank" rel="noopener noreferrer">
+        <figure><img src="assets/img/gh-busqueda-laboral.jpg" width="960" height="600" alt="Búsqueda laboral: CV a la izquierda, avisos ficticios con coincidencias y la lista de postulaciones." loading="lazy" decoding="async"></figure>
+        <div class="bx-t"><span class="bx-k">Python · scikit-learn · Flask</span><h3>Búsqueda laboral</h3><p>Compara un CV con avisos de RemoteOK, ordena por coincidencia y sigue cada postulación.</p><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></div>
+      </a>
+      <a class="bx glow bx--plano" href="https://github.com/juliomarianocampuzano-git/reportes-csv" target="_blank" rel="noopener noreferrer">
+        <figure><img src="assets/img/gh-reportes-csv.jpg" width="960" height="600" alt="Reporte HTML de facturas con totales por categoría, proveedor y mes." loading="lazy" decoding="async"></figure>
+        <div class="bx-t"><span class="bx-k">Python · SQL · HTML</span><h3>Reportes CSV</h3><p>Valida un CSV, suma con SQL y genera un reporte HTML por categoría, proveedor y mes.</p><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></div>
+      </a>
+      <a class="bx glow bx--term" href="https://github.com/juliomarianocampuzano-git/pendientes" target="_blank" rel="noopener noreferrer">
+        <div class="term" aria-hidden="true"><b><i></i><i></i><i></i></b><code><s>$</s> python main.py atrasadas
+Tareas atrasadas: 2
+  [ ] #1   2026-10-29  Revisar facturas
+  [ ] #3   2026-10-29  Enviar postulación
+<s>$</s> python main.py mover 1
+Movida: #1 Revisar facturas (hoy)<u></u></code></div>
+        <div class="bx-t"><span class="bx-k">Python · CLI · JSON</span><h3>Pendientes</h3><p>Tareas por fecha desde la terminal: atrasadas, mover a hoy y una lista HTML para el celular.</p><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></div>
+      </a>
+      <a class="bx glow bx--wide bx--neon" href="https://github.com/juliomarianocampuzano-git/kestrel-showcase" target="_blank" rel="noopener noreferrer">
+        <figure><img src="assets/img/gh-kestrel.jpg" width="960" height="600" alt="Panel de Kestrel con herramientas de IA, revisiones y empleados capacitados (datos ficticios)." loading="lazy" decoding="async"></figure>
+        <div class="bx-t"><span class="bx-k">Next.js · TypeScript · Cloudflare</span><h3>Kestrel</h3><p>Landing y demo interactiva de un espacio de gobernanza de IA, con datos ficticios y demo publicada.</p><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></div>
+      </a>
     </div>
+    <div class="marq" aria-label="Herramientas que uso"><div class="marq-t"><span>Python</span><span>SQL</span><span>Flask</span><span>FastAPI</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>GSAP</span><span>three.js</span><span>n8n</span><span>Power BI</span><span>SQLite</span><span>PostgreSQL</span><span>Supabase</span><span>Cloudflare</span><span>Docker</span><span>RAG y LLMs</span><span>pytest</span><span>GitHub Actions</span><span aria-hidden="true" class="marq-dup"><span>Python</span><span>SQL</span><span>Flask</span><span>FastAPI</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>GSAP</span><span>three.js</span><span>n8n</span><span>Power BI</span><span>SQLite</span><span>PostgreSQL</span><span>Supabase</span><span>Cloudflare</span><span>Docker</span><span>RAG y LLMs</span><span>pytest</span><span>GitHub Actions</span></span></div></div>
+    <div class="lab-cta rv"><a class="btn" href="https://github.com/juliomarianocampuzano-git" target="_blank" rel="noopener noreferrer">Ver mi perfil de GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
   </div>
 </section>
 
@@ -347,6 +225,16 @@
       <h2 class="h2" id="t-trab" data-fx="weight">Casos reales.</h2>
       <p class="lead rv">Mi propio taller de impresión 3D, una concesionaria de Posadas y una lomitería de Encarnación. Arrastrá para ver el antes y el después de M3DINA.</p>
     </div>
+    <div class="case-tools" role="region" aria-label="Filtrar casos reales">
+      <div class="case-tabs" role="group" aria-label="Categoría de casos">
+        <button type="button" class="case-tab" data-cfilter="feat" aria-pressed="true">Destacados</button>
+        <button type="button" class="case-tab" data-cfilter="client" aria-pressed="false">Clientes</button>
+        <button type="button" class="case-tab" data-cfilter="flag" aria-pressed="false">Proyectos estrella IA</button>
+        <button type="button" class="case-tab" data-cfilter="demo" aria-pressed="false">Herramientas y demos</button>
+        <button type="button" class="case-tab" data-cfilter="all" aria-pressed="false">Ver todos (33)</button>
+      </div>
+      <span class="case-count" id="case-count" aria-live="polite">Mostrando 9 de 33 casos</span>
+    </div>
     <!--TUNEL-IA:INICIO (lo genera portfolio-tunel/publicar.py; no editar a mano)-->
     <article class="case case--next" id="p-m3dina-impresiones-web-con-panel-de-administracion">
       <div class="case-body">
@@ -356,7 +244,7 @@
           <p class="lead">Sitio web para un emprendimiento de impresión 3D multicolor, con galería de trabajos, pedidos por WhatsApp y un panel para que la dueña cargue y edite sus productos sin tocar código.</p>
           <div class="cta"><a class="btn btn--soft" href="https://med3d.netlify.app" target="_blank" rel="noopener noreferrer">Ver el sitio publicado <svg aria-hidden="true"><use href="#i-ar"/></svg></a><a class="btn btn--wa" data-wa data-text="Hola Mariano, vi M3DINA Impresiones · web con panel de administración en tu portfolio y quiero algo así." href="https://wa.me/5493764148342"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero algo así</a></div>
         </div>
-        <dl class="facts2 rv"><div><dt>Desafío</dt><dd>El emprendimiento mostraba sus trabajos solo por Instagram y los pedidos llegaban desordenados. Necesitaba una vitrina propia, con precios y fotos al día, que pudiera actualizar sola desde la compu o el celular.</dd></div><div><dt>Qué incluye</dt><dd>Galería por categorías con colecciones, visor de fotos y videos, simulador para armar un llavero con los colores de la impresora y pedidos por WhatsApp con el mensaje ya escrito. Un panel con contraseña para cargar, revisar, ordenar y ocultar productos, con subida automática desde una carpeta de la compu de la dueña. Incluye un editor de fotos que quita el fondo solo dentro del navegador, con retoque a mano, fondos, filtros, tamaños para cada red y creador de Reels para Instagram.</dd></div><div><dt>Herramientas</dt><dd>HTML, CSS, JavaScript, Netlify</dd></div><div><dt>Estado</dt><dd>Publicado en línea y en uso. La dueña carga y edita sus productos y fotos desde el panel.</dd></div></dl>
+        <dl class="facts2 rv"><div><dt>Desafío</dt><dd>El emprendimiento mostraba sus trabajos solo por Instagram y los pedidos llegaban desordenados. Necesitaba una vitrina propia, con precios y fotos al día, que pudiera actualizar sola desde la compu o el celular.</dd></div><div><dt>Qué incluye</dt><dd>Galería por categorías con colecciones, visor de fotos y videos, simulador para armar un llavero con los colores de la impresora y pedidos por WhatsApp con el mensaje ya escrito. Un panel con contraseña para cargar, revisar, ordenar y ocultar productos, con subida automática desde una carpeta de la compu de la dueña. Incluye un editor de fotos que quita el fondo solo dentro del navegador, con retoque a mano, fondos, filtros, tamaños para cada red y creador de Reels para Instagram.</dd></div><div><dt>Herramientas</dt><dd>JavaScript, WebGL, WebCodecs, ONNX Runtime Web, Netlify Functions y Blobs, PowerShell · 50 pruebas automáticas</dd></div><div><dt>Estado</dt><dd>Publicado en línea y en uso. La dueña carga y edita sus productos y fotos desde el panel.</dd></div></dl>
       </div>
       <div class="shots rv"><figure class="dev dev--web"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><span>med3d.netlify.app</span></div><img src="assets/img/proyectos/m3dina-impresiones-web-con-panel-de-administracion-web.jpg" width="1280" height="800" alt="M3DINA Impresiones · web con panel de administración en la compu." loading="lazy" decoding="async"></figure><figure class="dev dev--phone"><img src="assets/img/proyectos/m3dina-impresiones-web-con-panel-de-administracion-movil.jpg" width="390" height="844" alt="M3DINA Impresiones · web con panel de administración en un celular." loading="lazy" decoding="async"><figcaption>Celular</figcaption></figure></div>
     </article>
@@ -692,7 +580,7 @@
           <p class="lead">Asistente de chat para la web de Electrónica Amin, una tienda de tecnología de Encarnación (Paraguay). Atiende al cliente al instante, le recomienda productos reales del catálogo con precio y cuotas, y lo pasa a WhatsApp con el pedido ya escrito.</p>
           <div class="cta"><a class="btn btn--soft" href="https://www.amin.com.py" target="_blank" rel="noopener noreferrer">Probar el bot en la web <svg aria-hidden="true"><use href="#i-ar"/></svg></a><a class="btn btn--wa" data-wa data-text="Hola Mariano, vi Bot Amin, asistente de ventas por chat en tu portfolio y quiero algo así." href="https://wa.me/5493764148342"><svg aria-hidden="true"><use href="#i-wa"/></svg>Quiero algo así</a></div>
         </div>
-        <dl class="facts2 rv"><div><dt>Desafío</dt><dd>Los clientes escriben como hablan: con errores, abreviaturas y jerga, en español o en portugués («tenés la plei 5?», «una tele de 55», «algo barato para regalar»). La tienda necesitaba contestar en el momento y a cualquier hora, sin inventar precios ni stock y sin pagar una IA por cada mensaje.</dd></div><div><dt>Qué incluye</dt><dd>Entiende mensajes escritos a la ligera, con faltas de ortografía, en español y portugués. Busca entre más de 3.500 productos y muestra 2 o 3 opciones reales con precio, 12 cuotas sin interés y disponibilidad. Hace preguntas de seguimiento (presupuesto, pulgadas, marca) y afina la búsqueda. Compara productos y los agrega al carrito desde el chat. Responde horario (también de un día puntual), dirección, envíos, garantía, factura, monedas aceptadas y venta mayorista. Deriva a un vendedor por WhatsApp con el mensaje armado. Avatar animado con ojos que parpadean y siguen el cursor, globo de bienvenida y versión a pantalla completa en el celular. No aparece en el tótem del local.</dd></div><div><dt>Herramientas</dt><dd>JavaScript y React. Comprensión de lenguaje por reglas hecha a medida, sin IA: tolerancia a errores de tipeo, clave fonética y diccionario de jerga. Vitest, con 37 pruebas del bot. Cloudflare Pages. Hecho con Claude Code.</dd></div><div><dt>Estado</dt><dd>Publicado y en uso en www.amin.com.py desde noviembre de 2026. Próximo paso: sumar IA como capa extra, con el catálogo siempre decidiendo precios y stock.</dd></div></dl>
+        <dl class="facts2 rv"><div><dt>Desafío</dt><dd>Los clientes escriben como hablan: con errores, abreviaturas y jerga, en español o en portugués («tenés la plei 5?», «una tele de 55», «algo barato para regalar»). La tienda necesitaba contestar en el momento y a cualquier hora, sin inventar precios ni stock y sin pagar una IA por cada mensaje.</dd></div><div><dt>Qué incluye</dt><dd>Entiende mensajes escritos a la ligera, con faltas de ortografía, en español y portugués. Busca entre más de 3.500 productos y muestra 2 o 3 opciones reales con precio, 12 cuotas sin interés y disponibilidad. Hace preguntas de seguimiento (presupuesto, pulgadas, marca) y afina la búsqueda. Compara productos y los agrega al carrito desde el chat. Responde horario (también de un día puntual), dirección, envíos, garantía, factura, monedas aceptadas y venta mayorista. Deriva a un vendedor por WhatsApp con el mensaje armado. Avatar animado con ojos que parpadean y siguen el cursor, globo de bienvenida y versión a pantalla completa en el celular. No aparece en el tótem del local.</dd></div><div><dt>Herramientas</dt><dd>JavaScript y React. Comprensión de lenguaje por reglas hecha a medida, sin IA: tolerancia a errores de tipeo, clave fonética y diccionario de jerga. Vitest, con 37 pruebas del bot. Cloudflare Pages.</dd></div><div><dt>Estado</dt><dd>Publicado y en uso en www.amin.com.py desde noviembre de 2026. Próximo paso: sumar IA como capa extra, con el catálogo siempre decidiendo precios y stock.</dd></div></dl>
       </div>
       <div class="shots rv"><figure class="dev dev--web"><div class="dev-bar" aria-hidden="true"><i></i><i></i><i></i><span>www.amin.com.py</span></div><video class="tour" data-auto muted loop playsinline preload="none" poster="assets/img/proyectos/bot-amin-web.jpg" width="1280" height="720" aria-label="Recorrido en video por Bot Amin, asistente de ventas por chat."><source src="assets/img/proyectos/bot-amin-demo.webm" type="video/webm"><source src="assets/img/proyectos/bot-amin-demo.mp4" type="video/mp4"></video><figcaption>Recorrido real de la demo</figcaption></figure><figure class="dev dev--phone"><img src="assets/img/proyectos/bot-amin-movil.jpg" width="390" height="844" alt="Bot Amin, asistente de ventas por chat en un celular." loading="lazy" decoding="async"><figcaption>Celular</figcaption></figure></div>
     </article>
@@ -733,7 +621,6 @@
           <div><dt>Qué incluye</dt><dd>Pieza 3D procedural en el hero, proceso de 5 pasos fijado al scroll, catálogo, calculadora de precio por mayor y pedido por WhatsApp.</dd></div>
           <div><dt>Herramientas</dt><dd>HTML, CSS, JavaScript, three.js, GSAP y Lenis.</dd></div>
           <div><dt>Estado</dt><dd>Rediseño publicado como demo en este portfolio. El sitio en línea del taller todavía es la versión original.</dd></div>
-          <!-- TODO(Mariano): actualizá "Estado" cuando publiques el rediseño. No agregues resultados que no puedas respaldar. -->
         </dl>
       </div>
       <div class="shots rv">
@@ -788,9 +675,34 @@
         <figure class="dev dev--phone"><img src="assets/img/habibs-movil.jpg" width="390" height="844" alt="El sitio de Habib’s en un celular: titular, botón de WhatsApp y barra de pedido." loading="lazy" decoding="async"><figcaption>Celular</figcaption></figure>
       </div>
     </article>
+    <div class="case-more" id="case-more" hidden>
+      <button type="button" class="btn" id="case-more-btn">Ver los 33 casos completos</button>
+      <span class="case-more-hint">Todos los proyectos siguen disponibles acá, sin borrar ninguno.</span>
+    </div>
   </div>
 </section>
 
+
+<!--IA-ESTRELLAS:INICIO--><section class="sec" id="automatizacion-ia" aria-labelledby="t-ia"><div class="wrap"><div class="sechead"><h2 class="h2" id="t-ia" data-fx="wipe">Automatización e IA para tu empresa.</h2><p class="lead rv">Seis herramientas que ya funcionan y se adaptan a cómo trabaja cada negocio. Mirá el video de cada una y contame qué proceso te gustaría que se haga solo: después de escucharte te envío una propuesta por escrito.</p></div><div class="pr"><article class="pc feat rv-3d"><div><h3>ZEIN · asistente integral del contador</h3><p class="fit">Para estudios contables que pierden horas en tareas repetidas.</p></div><ul><li>Extractos, asientos, conciliación, IVA e inflación</li><li>Controles de cierre y papeles de trabajo</li><li>Todo en borrador para que el profesional revise</li></ul><a class="btn btn--ink btn--sm" href="#p-zein">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi ZEIN en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article><article class="pc rv-3d"><div><h3>FlowForge · automatizaciones con control</h3><p class="fit">Para equipos cuyas automatizaciones fallan sin que nadie se entere.</p></div><ul><li>Flujos con reintentos, condiciones y avisos</li><li>Cada ejecución se ve paso a paso</li><li>Clasificación de mensajes con IA local</li></ul><a class="btn btn--ink btn--sm" href="#p-flowforge">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi FlowForge en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article><article class="pc rv-3d"><div><h3>Atendia · atención al cliente con IA</h3><p class="fit">Para negocios que contestan todos los días las mismas preguntas.</p></div><ul><li>Responde con la información de tu negocio</li><li>Pasa con una persona, con resumen, si no está seguro</li><li>Muestra qué preguntas todavía no sabe</li></ul><a class="btn btn--ink btn--sm" href="#p-atendia">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi Atendia en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article><article class="pc rv-3d"><div><h3>Reportero · informes que se escriben solos</h3><p class="fit">Para quienes arman todos los meses el mismo informe a mano.</p></div><ul><li>Qué cambió, quién lo explica y qué semana fue rara</li><li>Proyección con rango, en castellano claro</li><li>Se genera solo cada semana o cada mes</li></ul><a class="btn btn--ink btn--sm" href="#p-reportero">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi Reportero en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article><article class="pc rv-3d"><div><h3>DocuLector · comprobantes leídos y controlados</h3><p class="fit">Para administraciones con muchas facturas para cargar.</p></div><ul><li>Lee facturas y controla CUIT, IVA, total y CAE</li><li>Detecta duplicados y fuera de período</li><li>Arma el libro IVA compras para revisar</li></ul><a class="btn btn--ink btn--sm" href="#p-doculector">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi DocuLector en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article><article class="pc rv-3d"><div><h3>Vigía · calidad de datos con alertas</h3><p class="fit">Para empresas que deciden con datos que nadie controla.</p></div><ul><li>Puntaje de calidad por cada lote de datos</li><li>Muestra las filas con problema</li><li>Avisa cuando un lote se ve distinto</li></ul><a class="btn btn--ink btn--sm" href="#p-vigia">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi Vigía en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article></div><div class="pnote rv"><p class="pnote-k">Cada proyecto se arma a medida.</p><p>Los videos muestran demos con datos de ejemplo. El código no se publica: lo que ves es lo que hace, no cómo está hecho por dentro.</p></div></div></section><!--IA-ESTRELLAS:FIN-->
+<!--=============== PORTFOLIO (proyectos reales, cada uno con ficha y demo) =============== -->
+<section class="sec deep" id="portfolio" aria-labelledby="t-pf">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 class="h2" id="t-pf" data-fx="rise">62 proyectos para explorar.</h2>
+      <p class="lead rv">Webs, bots, automatizaciones y herramientas de datos. Cada proyecto tiene su ficha y una demo que podés probar en el navegador.</p>
+    </div>
+    <div class="pf-stats rv"><div><b>62</b><span>proyectos con demo</span></div><div><b>5</b><span>entregados a clientes</span></div><div><b>ES · EN</b><span>fichas en dos idiomas</span></div></div>
+    <div class="pf-grid">
+      <a class="pf-card rv-3d" href="https://multimarcas-daniel.pages.dev" target="_blank" rel="noopener noreferrer"><span class="st">Proyecto para cliente</span><h3>Multimarcas Daniel</h3><p>Sitio de una concesionaria de Posadas: catálogo de autos, financiación, permuta y consulta por WhatsApp.</p><span class="go">Ver el sitio <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
+      <a class="pf-card rv-3d" href="portfolio/projects/casa-amin.html"><span class="st">Entregado a cliente</span><h3>Casa Amin</h3><p>Catálogo digital y experiencia de consulta para una tienda de electrónica, con una base de más de 3.400 productos.</p><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
+      <a class="pf-card rv-3d" href="casos/habibs/" target="_blank" rel="noopener"><span class="st">Entregado a cliente</span><h3>Habib’s · Web + tótem</h3><p>Experiencia web gastronómica y una interfaz de autoservicio pensada para usarse como tótem.</p><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
+      <a class="pf-card rv-3d" href="portfolio/projects/hotel1609.html"><span class="st">Entregado a cliente</span><h3>Hotel 1609</h3><p>Sitio hotelero con una experiencia de consulta y reservas apoyada en datos e integraciones configurables.</p><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
+      <a class="pf-card rv-3d" href="portfolio/projects/dashboard-facturacion.html"><span class="st">Entregado a cliente</span><h3>Dashboard de Facturación</h3><p>Tablero para visualizar datos de facturación reales y facilitar su análisis por un estudio o profesional contable.</p><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
+      <a class="pf-card rv-3d" href="portfolio/projects/knowbase.html"><span class="st">MVP funcionando</span><h3>KnowBase</h3><p>Base de conocimiento con búsqueda y conversación sobre documentos, diseñada para recuperar información con referencias a sus fuentes.</p><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
+    </div>
+    <div class="pf-cta rv"><a class="btn" href="portfolio/" data-cursor="Ver">Ver los 62 proyectos <svg aria-hidden="true"><use href="#i-ar"/></svg></a><a class="btn btn--soft" href="portfolio/sitios/">20 sitios web por rubro</a><a class="btn btn--soft" href="portfolio/en/">English version</a></div>
+  </div>
+</section>
 
 <!--=============== SITIOS WEB (31 sitios de muestra: 11 cinematográficos + 20 por rubro) =============== -->
 <section class="sec" id="sitios" aria-labelledby="t-sit">
@@ -907,65 +819,216 @@
   </div>
 </section>
 
-<!--=============== PORTFOLIO (proyectos reales, cada uno con ficha y demo) =============== -->
-<section class="sec" id="portfolio" aria-labelledby="t-pf">
+<!--RECLUTADORES:INICIO--><section class="sec deep" id="reclutadores" aria-labelledby="t-rec"><div class="wrap"><div class="sechead"><h2 class="h2" id="t-rec" data-fx="wipe">¿Buscás a alguien que automatice con IA?</h2><p class="lead rv">Además de trabajar con clientes, estoy abierto a sumarme a un equipo. Combino análisis de datos, automatización con IA y desarrollo web, con ocho años controlando gasto público y experiencia en logística y contabilidad.</p></div><div class="pr"><article class="pc rv-3d"><div><h3>Qué puedo hacer en tu equipo</h3><p class="fit">Automatización, datos e IA aplicada a procesos reales.</p></div><ul><li>Automatizar procesos repetitivos con Python, n8n y APIs</li><li>Construir paneles e informes con SQL, Power BI y Python</li><li>Armar asistentes y flujos con IA que se pueden controlar</li></ul></article><article class="pc rv-3d"><div><h3>Cómo trabajo</h3><p class="fit">Primero entiendo el proceso, después lo automatizo.</p></div><ul><li>Muestro el resultado funcionando antes de explicarlo</li><li>Documento y dejo controles para que nada falle en silencio</li><li>Trabajo en español, inglés e italiano</li></ul></article><article class="pc feat rv-3d"><div><h3>Hablemos</h3><p class="fit">Italia y Argentina · remoto · ciudadano argentino e italiano (UE).</p></div><ul><li>LinkedIn: juliomcampuzano</li><li>GitHub: juliomarianocampuzano-git</li><li>Escribime y te respondo en el día</li></ul><a class="btn btn--ink btn--sm" href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener">Ver LinkedIn</a> <a class="btn btn--soft btn--sm" href="portfolio/CV_Julio_Campuzano_ES.pdf" download>Descargar CV</a> <a class="btn btn--soft btn--sm" href="mailto:juliomarianocampuzano@gmail.com">Escribirme</a></article></div></div></section><!--/RECLUTADORES-->
+<!-- =============== SERVICIOS · capítulos con viñeta fijada =============== -->
+<section class="sec" id="servicios" aria-labelledby="t-serv">
   <div class="wrap">
     <div class="sechead">
-      <h2 class="h2" id="t-pf" data-fx="rise">62 proyectos para explorar.</h2>
-      <p class="lead rv">Webs, bots, automatizaciones y herramientas de datos. Cada proyecto tiene su ficha y una demo que podés probar en el navegador.</p>
+      <h2 class="h2" id="t-serv" data-fx="rise">Primero, la automatización.</h2>
+      <p class="lead rv">Arranco por lo que más tiempo te quita: las consultas repetidas y las tareas manuales. La web y la tienda suman cuando el negocio ya trabaja solo.</p>
     </div>
-    <div class="pf-stats rv"><div><b>62</b><span>proyectos con demo</span></div><div><b>5</b><span>entregados a clientes</span></div><div><b>ES · EN</b><span>fichas en dos idiomas</span></div></div>
-    <div class="pf-grid">
-      <a class="pf-card rv-3d" href="https://multimarcas-daniel.pages.dev" target="_blank" rel="noopener noreferrer"><span class="st">Proyecto para cliente</span><h3>Multimarcas Daniel</h3><p>Sitio de una concesionaria de Posadas: catálogo de autos, financiación, permuta y consulta por WhatsApp.</p><span class="go">Ver el sitio <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
-      <a class="pf-card rv-3d" href="portfolio/projects/casa-amin.html"><span class="st">Entregado a cliente</span><h3>Casa Amin</h3><p>Catálogo digital y experiencia de consulta para una tienda de electrónica, con una base de más de 3.400 productos.</p><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
-      <a class="pf-card rv-3d" href="casos/habibs/" target="_blank" rel="noopener"><span class="st">Entregado a cliente</span><h3>Habib’s · Web + tótem</h3><p>Experiencia web gastronómica y una interfaz de autoservicio pensada para usarse como tótem.</p><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
-      <a class="pf-card rv-3d" href="portfolio/projects/hotel1609.html"><span class="st">Entregado a cliente</span><h3>Hotel 1609</h3><p>Sitio hotelero con una experiencia de consulta y reservas apoyada en datos e integraciones configurables.</p><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
-      <a class="pf-card rv-3d" href="portfolio/projects/dashboard-facturacion.html"><span class="st">Entregado a cliente</span><h3>Dashboard de Facturación</h3><p>Tablero para visualizar datos de facturación reales y facilitar su análisis por un estudio o profesional contable.</p><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
-      <a class="pf-card rv-3d" href="portfolio/projects/knowbase.html"><span class="st">MVP funcionando</span><h3>KnowBase</h3><p>Base de conocimiento con búsqueda y conversación sobre documentos, diseñada para recuperar información con referencias a sus fuentes.</p><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a>
+    <div class="chapters" id="chapters">
+      <div class="chap-list">
+        <article class="chap act" data-chap="0">
+          <h3>Bots de WhatsApp con IA.</h3>
+          <p>Responden lo repetitivo, toman datos y agendan. Cuando la consulta lo necesita, te pasan la conversación para que sigas vos.</p>
+          <ul class="tags"><li>Respuestas frecuentes</li><li>Turnos y reservas</li><li>Pase a una persona</li></ul>
+          <a class="more" href="#top">Probalo arriba, en vivo <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+          <a class="more" href="#rubros">Ver cómo queda en tu rubro <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+          <div class="vig v-bot" aria-hidden="true"><p class="m u">Hola, ¿tienen turno esta semana?</p><p class="m b b1">Hola. Tengo jueves 16:30 o viernes 10:00.</p><p class="m b b2">Listo, te anoté el jueves. Te escribo el día anterior.</p></div>
+        </article>
+        <article class="chap" data-chap="1">
+          <h3>Automatizaciones y paneles con IA.</h3>
+          <p>Tareas que hoy hacés a mano pasan a hacerse solas: planillas que se completan, reportes que llegan armados y paneles de pedidos, turnos o stock hechos para tu forma de trabajar.</p>
+          <ul class="tags"><li>Procesos automáticos</li><li>Reportes solos</li><li>Paneles a medida</li></ul>
+          <div class="vig v-app" aria-hidden="true"><i class="col c1"></i><i class="col c2"></i><i class="col c3"></i><i class="k m"></i><i class="k a"></i><i class="k b"></i><i class="k d"></i></div>
+        </article>
+        <article class="chap" data-chap="2">
+          <h3>Tiendas y landings pensadas para vender.</h3>
+          <p>Catálogo con carrito que arma el pedido y te lo manda por WhatsApp, o tienda con cobro online si tu caso lo necesita.</p>
+          <ul class="tags"><li>Catálogo</li><li>Carrito por WhatsApp</li><li>Cobro online</li></ul>
+          <div class="vig v-shop" aria-hidden="true"><i class="tl t1"></i><i class="tl t2"></i><i class="tl t3"></i><span class="ct"><svg><use href="#i-cart"/></svg></span><span class="ok">Pedido recibido</span></div>
+        </article>
+        <article class="chap" data-chap="3">
+          <h3>Sitios pensados para el celular.</h3>
+          <p>Un sitio claro, rápido de leer y con una acción visible: que te escriban. Textos, diseño, programación y publicación, con el dominio a tu nombre.</p>
+          <ul class="tags"><li>Landing</li><li>Sitio de varias secciones</li><li>Animaciones a medida</li></ul>
+          <div class="vig v-web" aria-hidden="true"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="bt"></i><i class="im"></i><i class="sc"></i></div>
+        </article>
+      </div>
+      <div class="pin" id="pin" aria-hidden="true"></div>
     </div>
-    <div class="pf-cta rv"><a class="btn" href="portfolio/" data-cursor="Ver">Ver los 62 proyectos <svg aria-hidden="true"><use href="#i-ar"/></svg></a><a class="btn btn--soft" href="portfolio/sitios/">20 sitios web por rubro</a><a class="btn btn--soft" href="portfolio/en/">English version</a></div>
   </div>
 </section>
 
-<!-- =============== CÓDIGO ABIERTO · bento oscuro con brillo =============== -->
-<section class="lab" id="codigo" aria-labelledby="t-lab">
-  <div class="lab-aura" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="lab-net" aria-hidden="true"></div>
-  <div class="wrap sec">
+<!-- =============== CALCULADORA DE HORAS AHORRADAS =============== -->
+<section class="sec deep" id="ahorro" aria-labelledby="t-ah">
+  <div class="wrap">
     <div class="sechead">
-      <p class="lab-kick"><span></span>Código abierto en GitHub</p>
-      <h2 class="h2" id="t-lab" data-fx="wipe">El código, a la vista.</h2>
-      <p class="lead rv">Proyectos públicos con instrucciones, datos de ejemplo y pruebas automáticas que corren en Linux y Windows en cada cambio. Se clonan y se prueban en minutos.</p>
+      <h2 class="h2" id="t-ah" data-fx="rise">¿Cuántas horas te devuelve la IA?</h2>
+      <p class="lead rv">Mové los valores según tu negocio y mirá cuánto tiempo por mes podrías dejar de perder en tareas repetitivas.</p>
     </div>
-    <div class="bento">
-      <a class="bx glow bx--hero bx--ledger" href="https://github.com/juliomarianocampuzano-git/registro-gastos" target="_blank" rel="noopener noreferrer">
-        <figure><img src="assets/img/gh-registro-gastos.jpg" width="960" height="600" alt="Registro de gastos con el reparto del mes: Leo le debe 49,05 a Ana." loading="lazy" decoding="async"></figure>
-        <div class="bx-t"><span class="bx-k">Python · Flask · SQLite</span><h3>Registro de gastos</h3><p>Gastos del hogar por mes con reparto entre convivientes: calcula quién le debe a quién, al centavo, y exporta a CSV.</p><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></div>
-      </a>
-      <a class="bx glow bx--brut" href="https://github.com/juliomarianocampuzano-git/busqueda-laboral" target="_blank" rel="noopener noreferrer">
-        <figure><img src="assets/img/gh-busqueda-laboral.jpg" width="960" height="600" alt="Búsqueda laboral: CV a la izquierda, avisos ficticios con coincidencias y la lista de postulaciones." loading="lazy" decoding="async"></figure>
-        <div class="bx-t"><span class="bx-k">Python · scikit-learn · Flask</span><h3>Búsqueda laboral</h3><p>Compara un CV con avisos de RemoteOK, ordena por coincidencia y sigue cada postulación.</p><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></div>
-      </a>
-      <a class="bx glow bx--plano" href="https://github.com/juliomarianocampuzano-git/reportes-csv" target="_blank" rel="noopener noreferrer">
-        <figure><img src="assets/img/gh-reportes-csv.jpg" width="960" height="600" alt="Reporte HTML de facturas con totales por categoría, proveedor y mes." loading="lazy" decoding="async"></figure>
-        <div class="bx-t"><span class="bx-k">Python · SQL · HTML</span><h3>Reportes CSV</h3><p>Valida un CSV, suma con SQL y genera un reporte HTML por categoría, proveedor y mes.</p><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></div>
-      </a>
-      <a class="bx glow bx--term" href="https://github.com/juliomarianocampuzano-git/pendientes" target="_blank" rel="noopener noreferrer">
-        <div class="term" aria-hidden="true"><b><i></i><i></i><i></i></b><code><s>$</s> python main.py atrasadas
-Tareas atrasadas: 2
-  [ ] #1   2026-10-29  Revisar facturas
-  [ ] #3   2026-10-29  Enviar postulación
-<s>$</s> python main.py mover 1
-Movida: #1 Revisar facturas (hoy)<u></u></code></div>
-        <div class="bx-t"><span class="bx-k">Python · CLI · JSON</span><h3>Pendientes</h3><p>Tareas por fecha desde la terminal: atrasadas, mover a hoy y una lista HTML para el celular.</p><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></div>
-      </a>
-      <a class="bx glow bx--wide bx--neon" href="https://github.com/juliomarianocampuzano-git/kestrel-showcase" target="_blank" rel="noopener noreferrer">
-        <figure><img src="assets/img/gh-kestrel.jpg" width="960" height="600" alt="Panel de Kestrel con herramientas de IA, revisiones y empleados capacitados (datos ficticios)." loading="lazy" decoding="async"></figure>
-        <div class="bx-t"><span class="bx-k">Next.js · TypeScript · Cloudflare</span><h3>Kestrel</h3><p>Landing y demo interactiva de un espacio de gobernanza de IA, con datos ficticios y demo publicada.</p><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></div>
-      </a>
+    <div class="ah rv" id="ah">
+      <form class="ah-in" id="ah-form" aria-label="Datos de tu negocio">
+        <div class="ah-f">
+          <label for="ah-msg"><span>Mensajes que recibís por día</span><output id="ah-msg-o" for="ah-msg">40</output></label>
+          <input type="range" id="ah-msg" min="0" max="300" value="40" step="5" data-unit="">
+          <small>WhatsApp, Instagram, mail…</small>
+        </div>
+        <div class="ah-f">
+          <label for="ah-min"><span>Minutos que te lleva cada respuesta</span><output id="ah-min-o" for="ah-min">3 min</output></label>
+          <input type="range" id="ah-min" min="1" max="15" value="3" step="1" data-unit=" min">
+          <small>Leer, buscar el dato y contestar.</small>
+        </div>
+        <div class="ah-f">
+          <label for="ah-rep"><span>Preguntas que se repiten</span><output id="ah-rep-o" for="ah-rep">60 %</output></label>
+          <input type="range" id="ah-rep" min="10" max="90" value="60" step="5" data-unit=" %">
+          <small>Precios, horarios, stock, turnos.</small>
+        </div>
+        <div class="ah-f">
+          <label for="ah-man"><span>Horas por semana en tareas manuales</span><output id="ah-man-o" for="ah-man">5 h</output></label>
+          <input type="range" id="ah-man" min="0" max="40" value="5" step="1" data-unit=" h">
+          <small>Pasar datos, armar planillas y reportes.</small>
+        </div>
+        <div class="ah-f ah-val">
+          <label for="ah-hr"><span>¿Cuánto vale tu hora? <em>(opcional, en pesos)</em></span></label>
+          <input type="number" id="ah-hr" min="0" max="10000000" step="500" inputmode="numeric" placeholder="Ej.: 8000">
+        </div>
+      </form>
+      <div class="ah-out" aria-live="polite">
+        <p class="ah-k">Podrías recuperar</p>
+        <p class="ah-big"><b id="ah-h">0</b><span>horas por mes</span></p>
+        <p class="ah-days" id="ah-d">≈ 0 jornadas de 8 horas</p>
+        <div class="ah-bars" aria-hidden="true"><div class="ah-bar b1"><i id="ah-b1"></i></div><div class="ah-bar b2"><i id="ah-b2"></i></div></div>
+        <ul class="ah-leg"><li class="l1"><span id="ah-h1">0 h</span> respondiendo consultas</li><li class="l2"><span id="ah-h2">0 h</span> en tareas manuales</li></ul>
+        <p class="ah-money" id="ah-m" hidden></p>
+        <a class="btn" id="ah-cta" data-mag data-wa data-text="Hola Mariano, quiero el diagnóstico gratis para automatizar mi negocio." href="https://wa.me/5493764148342">Quiero recuperar esas horas <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+        <p class="ah-note">Estimación orientativa. Supone que el asistente resuelve el 80 % de las preguntas repetidas y que la automatización ahorra el 60 % de las tareas manuales, con 26 días hábiles por mes. El número real sale del diagnóstico.</p>
+      </div>
     </div>
-    <div class="marq" aria-label="Herramientas que uso"><div class="marq-t"><span>Python</span><span>SQL</span><span>Flask</span><span>FastAPI</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>GSAP</span><span>three.js</span><span>n8n</span><span>Power BI</span><span>SQLite</span><span>PostgreSQL</span><span>Supabase</span><span>Cloudflare</span><span>Docker</span><span>RAG y LLMs</span><span>pytest</span><span>GitHub Actions</span><span aria-hidden="true" class="marq-dup"><span>Python</span><span>SQL</span><span>Flask</span><span>FastAPI</span><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>GSAP</span><span>three.js</span><span>n8n</span><span>Power BI</span><span>SQLite</span><span>PostgreSQL</span><span>Supabase</span><span>Cloudflare</span><span>Docker</span><span>RAG y LLMs</span><span>pytest</span><span>GitHub Actions</span></span></div></div>
-    <div class="lab-cta rv"><a class="btn" href="https://github.com/juliomarianocampuzano-git" target="_blank" rel="noopener noreferrer">Ver mi perfil de GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+  </div>
+</section>
+
+<!-- =============== DIAGNÓSTICO + RANGO =============== -->
+<section class="sec" id="diagnostico" aria-labelledby="t-diag">
+  <div class="wrap diag">
+    <div class="diag-l">
+      <div class="sechead">
+        <h2 class="h2" id="t-diag" data-fx="wipe">Diagnóstico gratis.</h2>
+        <p class="lead rv">Antes de hablar de precios, entiendo cómo funciona tu negocio. Así no pagás por algo que no necesitás.</p>
+      </div>
+      <dl class="promise">
+        <div class="rv-l"><dt>Qué hacemos</dt><dd>Una charla corta por WhatsApp o videollamada. Me contás cómo te escriben tus clientes, qué respondés todo el día y qué se te escapa.</dd></div>
+        <div class="rv-l" data-d="1"><dt>Qué recibís</dt><dd>Un resumen por escrito: qué haría primero, qué dejaría para después y un presupuesto a medida. Sin compromiso.</dd></div>
+        <div class="rv-l" data-d="2"><dt>Qué no hago</dt><dd>No prometo posiciones en Google ni cantidad de ventas. Te digo qué se puede mejorar y cómo lo vamos a medir.</dd></div>
+      </dl>
+    </div>
+    <div class="tool rv" id="tool">
+      <h3>Armá tu consulta.</h3>
+      <div class="nojs-note"><p>Con JavaScript activado acá podés armar tu consulta en tres pasos. Sin él, pedime el diagnóstico directo por WhatsApp.</p><p><a href="https://wa.me/5493764148342?text=Hola%20Mariano%2C%20quiero%20el%20diagn%C3%B3stico%20gratis.">Pedir el diagnóstico por WhatsApp</a></p></div>
+      <form class="tool-ui" id="rango" novalidate action="https://wa.me/5493764148342" method="get" target="_blank" aria-describedby="rango-note">
+        <fieldset><legend>1. ¿Cuál es tu rubro?</legend>
+          <div class="opts" data-q="rubro">
+            <label class="opt"><input type="radio" name="rubro" value="Salud"><span>Salud</span></label>
+            <label class="opt"><input type="radio" name="rubro" value="Inmobiliaria"><span>Inmobiliaria</span></label>
+            <label class="opt"><input type="radio" name="rubro" value="Gastronomía"><span>Gastronomía</span></label>
+            <label class="opt"><input type="radio" name="rubro" value="Comercio"><span>Comercio</span></label>
+            <label class="opt"><input type="radio" name="rubro" value="3D / maker"><span>3D / maker</span></label>
+            <label class="opt"><input type="radio" name="rubro" value="Otro"><span>Otro</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>2. ¿Qué necesitás primero?</legend>
+          <div class="opts" data-q="need">
+            <label class="opt"><input type="radio" name="need" value="bot"><span>Un asistente de WhatsApp</span></label>
+            <label class="opt"><input type="radio" name="need" value="app"><span>Automatizar procesos o un panel</span></label>
+            <label class="opt"><input type="radio" name="need" value="tienda"><span>Una tienda o catálogo</span></label>
+            <label class="opt"><input type="radio" name="need" value="web2"><span>Un sitio de varias secciones</span></label>
+            <label class="opt"><input type="radio" name="need" value="web1"><span>Una web de una página</span></label>
+            <label class="opt"><input type="radio" name="need" value="nose"><span>No sé todavía</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>3. ¿Qué sumamos?</legend>
+          <div class="opts" data-q="extras">
+            <label class="opt"><input type="checkbox" name="x" value="extraBot"><span>Asistente de WhatsApp</span></label>
+            <label class="opt"><input type="checkbox" name="x" value="extraCatalogo"><span>Catálogo con carrito</span></label>
+            <label class="opt"><input type="checkbox" name="x" value="extraAnim"><span>Animaciones a medida</span></label>
+            <label class="opt"><input type="checkbox" name="x" value="mant"><span>Mantenimiento mensual</span></label>
+          </div>
+        </fieldset>
+        <div class="result" id="result" role="status" aria-live="polite" aria-busy="false">
+          <p class="empty">Elegí qué necesitás y armo el resumen para que me lo envíes.</p>
+        </div>
+        <input type="hidden" name="text" id="rango-text" value="Hola Mariano, quiero el diagnóstico gratis.">
+        <button class="btn" type="submit" data-mag><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="rango-cta">Pedir diagnóstico por WhatsApp</span></button>
+        <p class="fnote" id="rango-note">Se abre WhatsApp con tu resumen; acá no se guarda nada. Con esa información preparo tu propuesta a medida.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =============== RUBROS =============== -->
+<section class="sec deep" id="rubros" aria-labelledby="t-rub">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 class="h2" id="t-rub" data-fx="rise">Armado para tu rubro.</h2>
+      <p class="lead rv">Web, asistente y panel pensados para cómo se atiende en cada negocio. Elegí el tuyo.</p>
+    </div>
+    <div class="packs">
+      <div class="tabs" role="tablist" aria-label="Rubros" aria-orientation="vertical">
+        <button class="tab" role="tab" id="tab-1" aria-controls="p-1" aria-selected="true" type="button">Clínicas y consultorios <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+        <button class="tab" role="tab" id="tab-2" aria-controls="p-2" aria-selected="false" tabindex="-1" type="button">Inmobiliarias <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+        <button class="tab" role="tab" id="tab-3" aria-controls="p-3" aria-selected="false" tabindex="-1" type="button">Gastronomía <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+        <button class="tab" role="tab" id="tab-4" aria-controls="p-4" aria-selected="false" tabindex="-1" type="button">Comercios <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+        <button class="tab" role="tab" id="tab-5" aria-controls="p-5" aria-selected="false" tabindex="-1" type="button">3D y makers <svg aria-hidden="true"><use href="#i-ar"/></svg></button>
+      </div>
+      <div class="panels">
+        <div class="panel" role="tabpanel" id="p-1" aria-labelledby="tab-1">
+          <h3>Salud: clínicas y consultorios</h3>
+          <div class="pcols">
+            <div><h4>Web</h4><ul><li>Servicios, equipo y cómo llegar</li><li>Botón de turno por WhatsApp</li><li>Preguntas frecuentes</li></ul></div>
+            <div><h4>Asistente de WhatsApp</h4><ul><li>Responde horarios, ubicación y cobertura</li><li>Toma el pedido de turno y lo agenda</li><li>Recordatorio el día anterior</li></ul></div>
+            <div><h4>Panel</h4><ul><li>Agenda del día en una pantalla</li><li>Lista de consultas pendientes</li><li>Pasa a una persona cuando hace falta</li></ul></div>
+          </div>
+          <div class="pfoot"><p class="ex">Conversación tipo: <q>Hola, ¿tienen turno para esta semana?</q></p><a class="btn btn--sm" data-wa data-text="Hola Mariano, me interesa el pack para clínicas / consultorios." href="https://wa.me/5493764148342">Pedir este pack <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-2" aria-labelledby="tab-2">
+          <h3>Inmobiliarias</h3>
+          <div class="pcols">
+            <div><h4>Web</h4><ul><li>Fichas de propiedades con fotos y mapa</li><li>Filtros por zona, tipo y precio</li><li>Cargás vos las propiedades, sin tocar código</li></ul></div>
+            <div><h4>Asistente de WhatsApp</h4><ul><li>Pregunta zona, presupuesto y plazo</li><li>Envía las fichas que coinciden</li><li>Deriva al asesor con los datos ya cargados</li></ul></div>
+            <div><h4>Panel</h4><ul><li>Consultas por propiedad</li><li>Responsable y seguimiento</li><li>Recordatorios de visitas</li></ul></div>
+          </div>
+          <div class="pfoot"><p class="ex">Conversación tipo: <q>Busco un departamento de dos ambientes en el centro.</q></p><a class="btn btn--sm" data-wa data-text="Hola Mariano, me interesa el pack para inmobiliarias." href="https://wa.me/5493764148342">Pedir este pack <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-3" aria-labelledby="tab-3">
+          <h3>Gastronomía y deliveries</h3>
+          <div class="pcols">
+            <div><h4>Web</h4><ul><li>Carta digital con QR</li><li>Ubicación, horarios y fotos</li><li>Reserva o pedido por WhatsApp</li></ul></div>
+            <div><h4>Asistente de WhatsApp</h4><ul><li>Responde carta, horarios y promos</li><li>Toma reservas con día, hora y personas</li><li>Arma el pedido y lo confirma</li></ul></div>
+            <div><h4>Panel</h4><ul><li>Reservas del día y por sector</li><li>Listado imprimible</li><li>Bloqueo de fechas y horarios</li></ul></div>
+          </div>
+          <div class="pfoot"><p class="ex">Conversación tipo: <q>¿Tienen mesa para cuatro el sábado a la noche?</q></p><a class="btn btn--sm" data-wa data-text="Hola Mariano, me interesa el pack para gastronomía." href="https://wa.me/5493764148342">Pedir este pack <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-4" aria-labelledby="tab-4">
+          <h3>Comercios y tiendas</h3>
+          <div class="pcols">
+            <div><h4>Web</h4><ul><li>Catálogo con categorías y buscador</li><li>Carrito que arma el pedido por WhatsApp</li><li>Opción de tienda con cobro online</li></ul></div>
+            <div><h4>Asistente de WhatsApp</h4><ul><li>Responde stock, precios y envíos</li><li>Toma el pedido con los datos de entrega</li><li>Avisa cuando vuelve un producto</li></ul></div>
+            <div><h4>Panel</h4><ul><li>Pedidos y estados en un lugar</li><li>Stock con alertas de faltantes</li><li>Reporte simple de ventas</li></ul></div>
+          </div>
+          <div class="pfoot"><p class="ex">Conversación tipo: <q>¿Hacen envíos a Oberá? ¿Cuánto sale?</q></p><a class="btn btn--sm" data-wa data-text="Hola Mariano, me interesa el pack para comercios / tiendas." href="https://wa.me/5493764148342">Pedir este pack <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+        </div>
+        <div class="panel" role="tabpanel" id="p-5" aria-labelledby="tab-5">
+          <h3>3D, makers y talleres</h3>
+          <div class="pcols">
+            <div><h4>Web</h4><ul><li>Catálogo de piezas con fotos reales</li><li>Calculadora de precio por cantidad</li><li>Animaciones que muestran el oficio</li></ul></div>
+            <div><h4>Asistente de WhatsApp</h4><ul><li>Cotiza por cantidad con tus tramos</li><li>Pide foto o medidas de la pieza</li><li>Pasa el pedido armado a tu WhatsApp</li></ul></div>
+            <div><h4>Panel</h4><ul><li>Pedidos por estado: diseño, impresión, entrega</li><li>Lista de materiales y colores</li><li>Historial por cliente</li></ul></div>
+          </div>
+          <div class="pfoot"><p class="ex">Es el rubro que mejor conozco: <a href="#trabajos">mirá el caso M3DINA</a>.</p><a class="btn btn--sm" data-wa data-text="Hola Mariano, me interesa el pack para 3D / makers." href="https://wa.me/5493764148342">Pedir este pack <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1013,7 +1076,6 @@ Movida: #1 Revisar facturas (hoy)<u></u></code></div>
 </section>
 
 
-<!--IA-ESTRELLAS:INICIO--><section class="sec" id="automatizacion-ia" aria-labelledby="t-ia"><div class="wrap"><div class="sechead"><h2 class="h2" id="t-ia" data-fx="wipe">Automatización e IA para tu empresa.</h2><p class="lead rv">Seis herramientas que ya funcionan y se adaptan a cómo trabaja cada negocio. Mirá el video de cada una y contame qué proceso te gustaría que se haga solo: después de escucharte te envío una propuesta por escrito.</p></div><div class="pr"><article class="pc feat rv-3d"><div><h3>ZEIN · asistente integral del contador</h3><p class="fit">Para estudios contables que pierden horas en tareas repetidas.</p></div><ul><li>Extractos, asientos, conciliación, IVA e inflación</li><li>Controles de cierre y papeles de trabajo</li><li>Todo en borrador para que el profesional revise</li></ul><a class="btn btn--ink btn--sm" href="#p-zein">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi ZEIN en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article><article class="pc rv-3d"><div><h3>FlowForge · automatizaciones con control</h3><p class="fit">Para equipos cuyas automatizaciones fallan sin que nadie se entere.</p></div><ul><li>Flujos con reintentos, condiciones y avisos</li><li>Cada ejecución se ve paso a paso</li><li>Clasificación de mensajes con IA local</li></ul><a class="btn btn--ink btn--sm" href="#p-flowforge">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi FlowForge en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article><article class="pc rv-3d"><div><h3>Atendia · atención al cliente con IA</h3><p class="fit">Para negocios que contestan todos los días las mismas preguntas.</p></div><ul><li>Responde con la información de tu negocio</li><li>Pasa con una persona, con resumen, si no está seguro</li><li>Muestra qué preguntas todavía no sabe</li></ul><a class="btn btn--ink btn--sm" href="#p-atendia">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi Atendia en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article><article class="pc rv-3d"><div><h3>Reportero · informes que se escriben solos</h3><p class="fit">Para quienes arman todos los meses el mismo informe a mano.</p></div><ul><li>Qué cambió, quién lo explica y qué semana fue rara</li><li>Proyección con rango, en castellano claro</li><li>Se genera solo cada semana o cada mes</li></ul><a class="btn btn--ink btn--sm" href="#p-reportero">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi Reportero en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article><article class="pc rv-3d"><div><h3>DocuLector · comprobantes leídos y controlados</h3><p class="fit">Para administraciones con muchas facturas para cargar.</p></div><ul><li>Lee facturas y controla CUIT, IVA, total y CAE</li><li>Detecta duplicados y fuera de período</li><li>Arma el libro IVA compras para revisar</li></ul><a class="btn btn--ink btn--sm" href="#p-doculector">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi DocuLector en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article><article class="pc rv-3d"><div><h3>Vigía · calidad de datos con alertas</h3><p class="fit">Para empresas que deciden con datos que nadie controla.</p></div><ul><li>Puntaje de calidad por cada lote de datos</li><li>Muestra las filas con problema</li><li>Avisa cuando un lote se ve distinto</li></ul><a class="btn btn--ink btn--sm" href="#p-vigia">Ver el video</a> <a class="btn btn--soft btn--sm" data-wa data-text="Hola Mariano, vi Vigía en tu portfolio y quiero algo así para mi negocio." href="https://wa.me/5493764148342">Quiero algo así</a></article></div><div class="pnote rv"><p class="pnote-k">Cada proyecto se arma a medida.</p><p>Los videos muestran demos con datos de ejemplo. El código no se publica: lo que ves es lo que hace, no cómo está hecho por dentro.</p></div></div></section><!--IA-ESTRELLAS:FIN-->
 <!-- =============== PROPUESTAS (servicios sin precios publicados) =============== -->
 <section class="sec" id="propuestas" aria-labelledby="t-pre">
   <div class="wrap">
@@ -1050,47 +1112,11 @@ Movida: #1 Revisar facturas (hoy)<u></u></code></div>
       <details name="faq"><summary>Ya tengo Instagram y WhatsApp, ¿para qué una web? <i aria-hidden="true"></i></summary><div class="ans"><p>Instagram y WhatsApp son canales que no controlás: cambian las reglas y tu información queda repartida. Una web es tu dirección propia, junta lo que hacés, tus precios y cómo contactarte, y la encuentra quien te busca.</p><p>No prometo posiciones en Google ni cantidad de ventas. Sí que quede claro y listo para convertir consultas en conversaciones.</p></div></details>
       <details name="faq"><summary>No entiendo de tecnología. ¿Puedo trabajar con vos? <i aria-hidden="true"></i></summary><div class="ans"><p>Sí. Hablamos en simple y por WhatsApp. No te pido nada técnico: me alcanza con tu logo, algunas fotos y cómo te escriben hoy tus clientes. Lo demás lo resuelvo yo y te lo explico con ejemplos.</p></div></details>
       <details name="faq"><summary>No quiero pagar todos los meses. ¿Se puede? <i aria-hidden="true"></i></summary><div class="ans"><p>En una web, sí: pago único, y el dominio y las cuentas quedan a tu nombre. En asistentes de WhatsApp y apps el abono existe porque son sistemas vivos: cambian las plataformas, las herramientas de IA y tus propias respuestas. Sin abono, ese mantenimiento queda de tu lado.</p></div></details>
-      <details name="faq"><summary>¿Y si no me convence el resultado? <i aria-hidden="true"></i></summary><div class="ans"><p>Por eso el diagnóstico es gratis y la propuesta llega por escrito, con tres opciones. Ves el diseño antes de que programe y probás una versión online mientras se arma. Si algo no funciona como quedó acordado, lo corrijo sin costo adicional.</p><!-- TODO(Mariano): confirmá esta garantía antes de publicar. --></div></details>
+      <details name="faq"><summary>¿Y si no me convence el resultado? <i aria-hidden="true"></i></summary><div class="ans"><p>Por eso el diagnóstico es gratis y la propuesta llega por escrito, con tres opciones. Ves el diseño antes de que programe y probás una versión online mientras se arma. Si algo no funciona como quedó acordado, lo corrijo sin costo adicional.</p></div></details>
       <details name="faq"><summary>¿Cuánto tarda? <i aria-hidden="true"></i></summary><div class="ans"><p>Una landing puede estar en pocos días; un sitio completo suele llevar entre una y tres semanas; un asistente de WhatsApp, entre dos y cuatro. Son tiempos orientativos: dependen de qué tan rápido tengamos textos, fotos y respuestas.</p></div></details>
       <details name="faq"><summary>¿Cómo se paga? <i aria-hidden="true"></i></summary><div class="ans"><p>Habitualmente la mitad al empezar y la mitad al entregar, por transferencia o Mercado Pago. Para clientes del exterior, por Wise u otro medio que acordemos. Si necesitás factura, lo vemos según tu situación.</p></div></details>
       <details name="faq"><summary>¿El asistente de WhatsApp reemplaza mi atención? <i aria-hidden="true"></i></summary><div class="ans"><p>No. Responde lo repetitivo, toma datos y agenda; cuando la consulta lo necesita, te pasa la conversación para que sigas vos. Según el uso, WhatsApp Business puede tener costos propios; te los explico antes de empezar.</p></div></details>
       <details name="faq"><summary>¿Trabajás con clientes de otros países? <i aria-hidden="true"></i></summary><div class="ans"><p>Sí. Trabajo en español, italiano e inglés, desde Posadas (UTC−3), y acuerdo horarios de reunión que te queden cómodos. Las propuestas pueden expresarse en USD o EUR.</p></div></details>
-    </div>
-  </div>
-</section>
-
-<!--=============== PERFIL Y CV (para reclutadores; datos tomados del CV publicado) =============== -->
-<section class="sec deep" id="perfil" aria-labelledby="t-per">
-  <div class="wrap perfil">
-    <div>
-      <h2 class="h2" id="t-per" data-fx="weight">¿Buscás sumar a alguien a tu equipo?</h2>
-      <p class="lead rv">Soy Julio Mariano Campuzano. Trabajo en automatización con IA, análisis de datos y desarrollo web. Estoy disponible para trabajo remoto.</p>
-      <ul class="pf-stats rv" aria-label="Mi trabajo en números">
-        <li><b>62</b><span>proyectos con ficha y demo</span></li>
-        <li><b>5</b><span>entregados a clientes</span></li>
-        <li><b class="t">31</b><span>sitios web de muestra</span></li>
-      </ul>
-      <div class="cv-btns rv">
-        <a class="btn" href="portfolio/CV_Julio_Campuzano_ES.pdf" target="_blank" rel="noopener" data-mag>Descargar CV en español</a>
-        <a class="btn btn--soft" href="portfolio/Resume_Julio_Campuzano_EN.pdf" target="_blank" rel="noopener">Resume in English</a>
-        <a class="btn btn--soft" href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener me">LinkedIn</a>
-        <a class="btn btn--soft" href="https://github.com/juliomarianocampuzano-git" target="_blank" rel="noopener me">GitHub</a>
-      </div>
-    </div>
-    <div class="cvcard rv">
-      <dl>
-        <div class="row"><dt>Puestos</dt><dd>Automatización con IA, análisis de datos y desarrollo web.</dd></div>
-        <div class="row"><dt>Datos</dt><dd>Python, pandas, SQL, PostgreSQL, Power BI, DAX, Excel y ETL.</dd></div>
-        <div class="row"><dt>Desarrollo e IA</dt><dd>JavaScript, React, Flask, FastAPI, Supabase, Docker, n8n, APIs REST, RAG y Ollama.</dd></div>
-        <div class="row"><dt>Experiencia</dt><dd>
-          <span class="job"><b>Datos y automatización, independiente</b><i>2024 a hoy</i></span>
-          <span class="job"><b>Analista de datos logístico, New Line (Italia)</b><i>2023 a 2024</i></span>
-          <span class="job"><b>Auxiliar del Fiscal, Tribunal de Cuentas de Misiones</b><i>2014 a 2022</i></span>
-        </dd></div>
-        <div class="row"><dt>Formación</dt><dd>Ingeniería en Inteligencia Artificial, en curso. Data Analyst y AI Automation en Coderhouse.</dd></div>
-        <div class="row"><dt>Idiomas</dt><dd>Español nativo, inglés B2 e italiano B1.</dd></div>
-        <div class="row"><dt>Ubicación</dt><dd>Posadas, Argentina. Ciudadanía argentina e italiana.</dd></div>
-      </dl>
     </div>
   </div>
 </section>
@@ -1101,17 +1127,14 @@ Movida: #1 Revisar facturas (hoy)<u></u></code></div>
     <figure class="mono rv-c">
       <span class="orb" aria-hidden="true"></span>
       <svg viewBox="0 0 200 160" role="img" aria-label="Monograma M de Mariano Campuzano, trazado en azul"><path class="pth" d="M26 134V30l74 80 74-80v104" pathLength="1" fill="none" stroke="#3E8BFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <!-- TODO(Mariano): reemplazá el monograma por tu foto (assets/img/mariano.jpg) si querés. -->
     </figure>
     <div>
       <h2 class="h2" id="t-sob" data-fx="rise">Soy Mariano, automatizo con IA.</h2>
-      <!-- TODO(Mariano): confirmá y completá tu bio. Solo está lo que sabemos con certeza. -->
       <p class="lead rv">Diseño asistentes, flujos y paneles con inteligencia artificial para que los negocios dejen de perder horas en tareas repetitivas. Vivo en Posadas, Misiones, y trabajo con clientes de Argentina, Italia y otros países, en español, italiano e inglés.</p>
       <p class="rv">También diseño las webs que presentan esas soluciones. Y tengo mi propio taller de impresión 3D, M3DINA, donde aplico lo mismo que ofrezco.</p>
       <p class="creds-h rv">Formación</p>
       <ul class="creds creds--about rv" aria-label="Formación"><li class="c2"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><span><b>Automatización con IA</b></span></li><li class="c1"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span><b>Data Analyst</b></span></li><li class="c3"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l4-1 12-12-3-3L4 17zM14 6l3 3"/></svg></i><span><b>Diseñador web</b></span></li><li class="c4"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg></i><span><b>Ingeniería en Inteligencia Artificial</b></span></li></ul>
       <ul class="chips2 rv"><li>Posadas, Misiones</li><li>Español</li><li>Italiano</li><li>English</li><li>Ciudadanía AR + IT</li></ul>
-      <!-- TODO(Mariano): los 3 principios son una propuesta; editalos a tu manera de trabajar. -->
       <div class="vals rv">
         <div><h3>Directo</h3><p>Hablamos claro, sin vueltas ni tecnicismos.</p></div>
         <div><h3>Por etapas</h3><p>Empezamos con lo mínimo que funciona y crecemos con resultados.</p></div>
@@ -1122,8 +1145,6 @@ Movida: #1 Revisar facturas (hoy)<u></u></code></div>
 </section>
 
 <!-- =============== CONTACTO =============== -->
-
-<!--RECLUTADORES:INICIO--><section class="sec deep" id="reclutadores" aria-labelledby="t-rec"><div class="wrap"><div class="sechead"><h2 class="h2" id="t-rec" data-fx="wipe">¿Buscás a alguien que automatice con IA?</h2><p class="lead rv">Además de trabajar con clientes, estoy abierto a sumarme a un equipo. Combino análisis de datos, automatización con IA y desarrollo web, con ocho años controlando gasto público y experiencia en logística y contabilidad.</p></div><div class="pr"><article class="pc rv-3d"><div><h3>Qué puedo hacer en tu equipo</h3><p class="fit">Automatización, datos e IA aplicada a procesos reales.</p></div><ul><li>Automatizar procesos repetitivos con Python, n8n y APIs</li><li>Construir paneles e informes con SQL, Power BI y Python</li><li>Armar asistentes y flujos con IA que se pueden controlar</li></ul></article><article class="pc rv-3d"><div><h3>Cómo trabajo</h3><p class="fit">Primero entiendo el proceso, después lo automatizo.</p></div><ul><li>Muestro el resultado funcionando antes de explicarlo</li><li>Documento y dejo controles para que nada falle en silencio</li><li>Trabajo en español, inglés e italiano</li></ul></article><article class="pc feat rv-3d"><div><h3>Hablemos</h3><p class="fit">Italia y Argentina · remoto · ciudadano argentino e italiano (UE).</p></div><ul><li>LinkedIn: juliomcampuzano</li><li>GitHub: juliomarianocampuzano-git</li><li>Escribime y te respondo en el día</li></ul><a class="btn btn--ink btn--sm" href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener">Ver LinkedIn</a> <a class="btn btn--soft btn--sm" href="portfolio/CV_Julio_Campuzano_ES.pdf" download>Descargar CV</a> <a class="btn btn--soft btn--sm" href="mailto:juliomarianocampuzano@gmail.com">Escribirme</a></article></div></div></section><!--/RECLUTADORES-->
 <section class="sec contact" id="contacto" aria-labelledby="t-con">
   <canvas class="topo" id="topo-contact" aria-hidden="true"></canvas>
   <div class="wrap cgrid">
@@ -1159,7 +1180,7 @@ Movida: #1 Revisar facturas (hoy)<u></u></code></div>
     <div class="frow">
       <div><h4>Mariano Campuzano</h4><p>Automatización con IA y diseño web.<br>Posadas, Misiones, Argentina.</p></div>
       <nav aria-label="Pie"><h4>Secciones</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#diagnostico">Diagnóstico</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#sitios">Sitios web</a></li><li><a href="#perfil">Perfil y CV</a></li><li><a href="portfolio/">Portfolio completo</a></li><li><a href="portfolio/sitios/">Sitios web demo</a></li><li><a href="#propuestas">Propuestas</a></li><li><a href="#faq">Dudas</a></li></ul></nav>
-      <div><h4>Contacto</h4><ul><li><a data-wa href="https://wa.me/5493764148342">WhatsApp +54 9 3764 14-8342</a></li><li>ES · IT · EN</li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:juliomarianocampuzano@gmail.com">juliomarianocampuzano@gmail.com</a></li><li><a href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://github.com/juliomarianocampuzano-git" target="_blank" rel="noopener me">GitHub</a></li><li><a href="portfolio/CV_Julio_Campuzano_ES.pdf" target="_blank" rel="noopener">CV (ES)</a> · <a href="portfolio/Resume_Julio_Campuzano_EN.pdf" target="_blank" rel="noopener">Resume (EN)</a></li><li><a data-wa href="https://wa.me/5493764148342">WhatsApp +54 9 3764 14-8342</a></li><li>ES · IT · EN</li></ul></div>
     </div>
     <div class="word" aria-hidden="true" id="word">Mariano Campuzano</div>
     <div class="priv" id="privacidad">
@@ -1178,11 +1199,11 @@ Movida: #1 Revisar facturas (hoy)<u></u></code></div>
 <script src="assets/libs/ScrollTrigger.min.js" defer></script>
 <script src="assets/libs/lenis.min.js" defer></script>
 <script src="assets/js/topo.js?v=7" defer></script>
-<script src="assets/js/i18n.js?v=8" defer></script>
-<script src="assets/js/app.js?v=14" defer></script>
+<script src="assets/js/i18n.js?v=9" defer></script>
+<script src="assets/js/app.js?v=15" defer></script>
 <script src="assets/libs/confetti.min.js" defer></script>
-<script src="assets/js/fx.js?v=12" defer></script>
+<script src="assets/js/fx.js?v=13" defer></script>
 <script src="assets/js/botdemo.js?v=9" defer></script>
-<script src="assets/js/ahorro.js?v=2" defer></script>
+<script src="assets/js/ahorro.js?v=3" defer></script>
 </body>
 </html>

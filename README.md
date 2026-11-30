@@ -137,7 +137,6 @@ Sin frameworks pesados: HTML, CSS y JavaScript, generados con Python a partir de
 | [jsPDF](https://github.com/parallax/jsPDF) | Recetas en PDF |
 | [canvas-confetti](https://github.com/catdad/canvas-confetti) | Celebración al confirmar un turno o pedido |
 | [Lucide](https://github.com/lucide-icons/lucide) · [Fontsource](https://github.com/fontsource/fontsource) | Íconos y 32 tipografías libres |
-| [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Paletas, tipografías y estilos según el rubro |
 
 También: respetan **“reducir movimiento”** del sistema, se usan con **teclado** y las librerías están copiadas en el repo (no dependen de servicios externos). Licencias en [CREDITOS.txt](portfolio/sitios/CREDITOS.txt).
 

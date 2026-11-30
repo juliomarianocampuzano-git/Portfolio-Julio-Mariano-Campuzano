@@ -17,7 +17,7 @@ safe(function(){
   if(!FINE||innerWidth<1025)return; /* en celular/tablet el titulo no se abre: se veria cortado */
   var lns=$$('.hero h1 .ln');if(lns.length<2)return; /* el chat no se inclina: se usa mientras se scrollea */
   var tl=G.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.5}});
-  tl.to(lns[0],{xPercent:-28,ease:'none'},0).to(lns[1],{xPercent:28,ease:'none'},0);
+  tl.to(lns[0],{xPercent:-12,ease:'none'},0).to(lns[1],{xPercent:12,ease:'none'},0);
 });
 
 /* ---------- velocidad de scroll -> inclinacion (titulos, banda, capturas) ---------- */
