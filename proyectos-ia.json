@@ -1,5 +1,22 @@
 [
   {
+    "slug": "obermates",
+    "titulo": "OberMates, tienda de mates y grabado láser",
+    "tag": "Proyecto para cliente",
+    "lead": "Tienda web para un emprendimiento de mates de Oberá, Misiones. Catálogo completo con precio final, pago con Mercado Pago o pedido por WhatsApp, panel para que el dueño maneje todo y Mateo, un asistente con IA que ayuda a elegir.",
+    "desafio": "Que el cliente pudiera ver los más de 120 modelos, combinar mate, bombilla y grabado láser y pedir sin idas y vueltas, y que el dueño pudiera cambiar precios, ver ventas y cargar listas de proveedores sin depender de un programador.",
+    "incluye": "Portada animada con la escena de curar el mate, tienda con buscador y filtros, ficha de producto con opciones y grabado láser, armador de equipo con total en vivo, guía para elegir, curar y cebar, y pago con Mercado Pago con precios validados en el servidor. Mateo, asistente matero con IA que recomienda según presupuesto y uso. Panel /admin con estadísticas, pedidos con estado, importador de listas en PDF o Excel y publicación al instante.",
+    "herramientas": "HTML, CSS, JavaScript, GSAP, Lenis, Cloudflare Pages, Functions, KV y D1, Workers AI y Mercado Pago.",
+    "estado": "Publicado en Cloudflare, en revisión con el dueño.",
+    "url": "https://obermates.pages.dev",
+    "texto_boton": "Ver el sitio publicado",
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/obermates-web",
+    "fecha": "2026-12-01",
+    "img_web": "assets/img/proyectos/obermates-web.jpg",
+    "img_movil": "assets/img/proyectos/obermates-movil.jpg"
+  },
+  {
     "slug": "diagnostico-financiero-pyme",
     "titulo": "Diagnóstico Financiero PyME",
     "tag": "Proyecto propio",
@@ -514,26 +531,6 @@
     "img_video": "assets/img/proyectos/llego-demo.mp4",
     "con_webm": true,
     "barra": "llego-7zo.pages.dev/es"
-  },
-  {
-    "slug": "obermates",
-    "titulo": "OberMates, tienda de mates y grabado láser",
-    "tag": "Proyecto para cliente",
-    "lead": "Sitio web para un emprendimiento de mates de Oberá, Misiones. Muestra el catálogo completo con fotos reales y precio final, y arma el pedido listo para mandar por WhatsApp.",
-    "desafio": "Que el cliente pudiera ver los más de 120 modelos con su precio, combinar mate, bombilla y grabado láser, y pedir sin llamadas ni idas y vueltas.",
-    "incluye": "Portada animada con la escena del cebado, tienda con buscador, filtros por categoría y orden por precio, ficha de cada producto con opciones y grabado láser, armador de equipo con total en vivo, pedido con totales que sale armado por WhatsApp y una guía para elegir, curar y cebar el mate.",
-    "herramientas": "HTML, CSS, JavaScript, GSAP, ScrollTrigger y Lenis.",
-    "estado": "Publicado en Cloudflare, en revisión con el dueño.",
-    "url": "https://obermates.pages.dev",
-    "texto_boton": "Ver el sitio publicado",
-    "visibilidad": "private",
-    "repo_url": "https://github.com/juliomarianocampuzano-git/obermates-web",
-    "fecha": "2026-11-28",
-    "img_web": "assets/img/proyectos/obermates-web.jpg",
-    "img_movil": "assets/img/proyectos/obermates-movil.jpg",
-    "img_video": "assets/img/proyectos/obermates-demo.mp4",
-    "con_webm": true,
-    "barra": "obermates.pages.dev"
   },
   {
     "slug": "obercell",

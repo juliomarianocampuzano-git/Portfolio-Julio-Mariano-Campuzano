@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| OberMates, tienda de mates y grabado láser | [Ver](https://obermates.pages.dev) | Tienda web para un emprendimiento de mates de Oberá, Misiones. Catálogo completo con precio final, pago con Mercado Pago o pedido por WhatsApp, panel para que el dueño maneje todo y Mateo, un asistente con IA que ayuda a elegir. |
 | Diagnóstico Financiero PyME | - | App de escritorio para Windows que audita rendiciones, concilia extractos y prepara los datos para Power BI, sin internet y sin subir nada a la nube. |
 | M3DINA Impresiones · web con panel de administración | [Ver](https://med3d.netlify.app) | Sitio web para un emprendimiento de impresión 3D multicolor, con galería de trabajos, pedidos por WhatsApp y un panel para que la dueña cargue y edite sus productos sin tocar código. |
 | ZEIN · el asistente integral del contador público | - | Una sola idea: ayudar al contador público en casi todo su trabajo. Lee los extractos del banco, prepara los asientos, concilia, lleva el IVA, ajusta por inflación, controla el cierre y arma los papeles de trabajo y los informes, siempre en borrador para que el profesional revise. |
@@ -45,7 +46,6 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 | Planificación de Labores | - | Cuaderno de campo digital para planificar las tareas de cada lote y saber cuánto cuesta por hectárea. |
 | Seguimiento de Operaciones | - | Control de carpetas de venta y alquiler para inmobiliarias y escribanías, desde la reserva hasta la firma. |
 | Llegó — Confirmación instantánea de transferencias | [Ver](https://llego-7zo.pages.dev/es/) | Le dice a un pequeño comercio en dos segundos si una transferencia o pago digital realmente entró, desde cualquier banco o billetera y sin tocar jamás sus claves bancarias. No adivinamos si el comprobante es falso: te mostramos si la plata entró. |
-| OberMates, tienda de mates y grabado láser | [Ver](https://obermates.pages.dev) | Sitio web para un emprendimiento de mates de Oberá, Misiones. Muestra el catálogo completo con fotos reales y precio final, y arma el pedido listo para mandar por WhatsApp. |
 | Obercell, tienda online completa | [Ver](https://obercell.com.ar) | Tienda online de celulares y electrónica para un local de Oberá, Misiones. Catálogo con filtros, carrito con pago por Mercado Pago o transferencia, envíos a todo el país, asistente virtual con IA y un panel para que el dueño maneje todo desde el celular. |
 | EntreVoz, intérprete en vivo para entrevistas | - | App de Windows para hacer entrevistas laborales en inglés hablando en español. Mientras hablás, tus respuestas salen en inglés con tu propia voz clonada, y las preguntas del entrevistador aparecen como subtítulos en español. |
 | Bot Amin, asistente de ventas por chat | [Ver](https://www.amin.com.py) | Asistente de chat para la web de Electrónica Amin, una tienda de tecnología de Encarnación (Paraguay). Atiende al cliente al instante, le recomienda productos reales del catálogo con precio y cuotas, y lo pasa a WhatsApp con el pedido ya escrito. |
