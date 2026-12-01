@@ -1,5 +1,24 @@
 [
   {
+    "slug": "diagnostico-financiero-pyme",
+    "titulo": "Diagnóstico Financiero PyME",
+    "tag": "Proyecto propio",
+    "lead": "App de escritorio para Windows que audita rendiciones, concilia extractos y prepara los datos para Power BI, sin internet y sin subir nada a la nube.",
+    "desafio": "Las PyMEs y los estudios contables pierden horas revisando comprobantes, conciliando bancos y limpiando planillas, y la mayoría de las herramientas piden subir datos sensibles a la nube.",
+    "incluye": "Auditor de rendiciones con puntaje 0–100 (CUIT, Neto+IVA, duplicados), motor contable con conciliación bancaria y libros IVA, y preparador para Power BI con modelo estrella y medidas DAX. 263 tests automáticos sin fallas.",
+    "herramientas": "Python, Streamlit, SQLite, DuckDB, Pandas, pytest",
+    "estado": "Terminado y probado con un simulacro empresarial. Producto comercial: el código es propietario y este repositorio es solo una vitrina con documentación, capturas y demo.",
+    "url": null,
+    "texto_boton": "Ver el sitio publicado",
+    "visibilidad": "public",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/diagnostico-financiero-pyme",
+    "fecha": "2026-12-01",
+    "img_web": "assets/img/proyectos/diagnostico-financiero-pyme-web.jpg",
+    "img_movil": "assets/img/proyectos/diagnostico-financiero-pyme-movil.jpg",
+    "img_video": "assets/img/proyectos/diagnostico-financiero-pyme-demo.mp4",
+    "con_webm": false
+  },
+  {
     "slug": "m3dina-impresiones-web-con-panel-de-administracion",
     "titulo": "M3DINA Impresiones · web con panel de administración",
     "tag": "Proyecto para cliente",

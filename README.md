@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Diagnóstico Financiero PyME | - | App de escritorio para Windows que audita rendiciones, concilia extractos y prepara los datos para Power BI, sin internet y sin subir nada a la nube. |
 | M3DINA Impresiones · web con panel de administración | [Ver](https://med3d.netlify.app) | Sitio web para un emprendimiento de impresión 3D multicolor, con galería de trabajos, pedidos por WhatsApp y un panel para que la dueña cargue y edite sus productos sin tocar código. |
 | ZEIN · el asistente integral del contador público | - | Una sola idea: ayudar al contador público en casi todo su trabajo. Lee los extractos del banco, prepara los asientos, concilia, lleva el IVA, ajusta por inflación, controla el cierre y arma los papeles de trabajo y los informes, siempre en borrador para que el profesional revise. |
 | FlowForge · automatizaciones con control | - | Armás flujos que conectan tus sistemas (validar datos, clasificar mensajes, calcular, registrar en el ERP, avisar al equipo) y mirás cada ejecución paso a paso: qué pasó, cuánto tardó y dónde se cortó. |
