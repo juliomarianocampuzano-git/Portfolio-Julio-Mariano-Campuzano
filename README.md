@@ -19,6 +19,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| MisFacturas | - | App para no olvidarte de pagar las facturas: cargás tus servicios, te avisa cuándo vencen y te lleva directo al sitio oficial o a tu billetera para pagar. |
 | OberMates, tienda de mates y grabado láser | [Ver](https://obermates.pages.dev) | Tienda web para un emprendimiento de mates de Oberá, Misiones. Catálogo completo con precio final, pago con Mercado Pago o pedido por WhatsApp, panel para que el dueño maneje todo y Mateo, un asistente con IA que ayuda a elegir. |
 | Diagnóstico Financiero PyME | - | App de escritorio para Windows que audita rendiciones, concilia extractos y prepara los datos para Power BI, sin internet y sin subir nada a la nube. |
 | M3DINA Impresiones · web con panel de administración | [Ver](https://med3d.netlify.app) | Sitio web para un emprendimiento de impresión 3D multicolor, con galería de trabajos, pedidos por WhatsApp y un panel para que la dueña cargue y edite sus productos sin tocar código. |

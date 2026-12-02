@@ -1,5 +1,20 @@
 [
   {
+    "slug": "misfacturas",
+    "titulo": "MisFacturas",
+    "tag": "Proyecto propio",
+    "lead": "App para no olvidarte de pagar las facturas: cargás tus servicios, te avisa cuándo vencen y te lleva directo al sitio oficial o a tu billetera para pagar.",
+    "desafio": "Entre luz, gas, internet, expensas y suscripciones es fácil pasar un vencimiento. La idea era tener todo en un solo lugar sin dejar usuarios, claves ni datos bancarios en ninguna app.",
+    "incluye": "Alta de servicios con monto estimado, frecuencia y próximo vencimiento. Avisos con los días de anticipación que elijas. Botón Pagar que abre la página oficial o el método preferido (Mercado Pago, home banking, Pago Mis Cuentas) y, al volver, pregunta si ya pagaste antes de mover la fecha. Respaldo en un archivo que exportás e importás. No guarda contraseñas, CVV ni tokens.",
+    "herramientas": "TypeScript, React, Vite, Capacitor (Android)",
+    "estado": "Funciona en el navegador con los datos guardados en tu dispositivo. Todavía no está publicado en línea.",
+    "url": null,
+    "texto_boton": "Ver el sitio publicado",
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/misfacturas",
+    "fecha": "2026-12-02"
+  },
+  {
     "slug": "obermates",
     "titulo": "OberMates, tienda de mates y grabado láser",
     "tag": "Proyecto para cliente",
