@@ -1,5 +1,20 @@
 [
   {
+    "slug": "m3dina-studio-3d",
+    "titulo": "M3DINA Studio 3D AI",
+    "tag": "Proyecto para cliente",
+    "lead": "Estudio de escritorio para un emprendimiento de impresión 3D: crear o traer una pieza, arreglarla, cotizarla y prepararla para imprimir en las dos impresoras del taller.",
+    "desafio": "Pasar de una idea a una pieza lista para imprimir implicaba saltar entre varios programas. La dueña necesitaba un solo lugar, en español y sin depender de internet para lo básico.",
+    "incluye": "Generación de piezas a partir de presets o de una descripción, reparación y edición de mallas, cotizador en pesos, plan de impresión para dos impresoras, buscador de modelos con control de licencias, módulo comercial para armar fichas web, packs para Instagram y presupuestos para WhatsApp, y un asistente integrado.",
+    "herramientas": "Python, Streamlit, SQLite, OpenSCAD, trimesh",
+    "estado": "En uso en el taller, en evolución. Las claves de las APIs quedan fuera del repositorio.",
+    "url": null,
+    "texto_boton": "Ver el sitio publicado",
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/m3dina-studio-3d",
+    "fecha": "2026-12-02"
+  },
+  {
     "slug": "polizaflow",
     "titulo": "PólizaFlow, renovación de pólizas",
     "tag": "Demo",
