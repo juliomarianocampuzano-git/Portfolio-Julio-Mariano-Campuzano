@@ -1,5 +1,20 @@
 [
   {
+    "slug": "polizaflow",
+    "titulo": "PólizaFlow, renovación de pólizas",
+    "tag": "Demo",
+    "lead": "Demo comercial de un portal para renovar pólizas de un convenio odontológico: del primer recordatorio a la póliza pagada y conciliada, con asistente virtual en italiano.",
+    "desafio": "Cuando todas las pólizas vencen el mismo día, el seguimiento de a una por mail o llamada se vuelve inmanejable. Quería mostrar en cinco minutos cómo se ordena todo ese flujo.",
+    "incluye": "Recordatorios, tablero tipo Kanban por estado, registro de pagos y llamadas, auditoría de cambios, un tablero de back office, un asistente 24/7 y un recorrido guiado de 6 pasos. Pensado para celular y escritorio.",
+    "herramientas": "HTML, CSS y JavaScript en un solo archivo, esquema SQL de referencia (Supabase)",
+    "estado": "Demo funcional con 40 estudios ficticios. No usa datos, marcas ni logos reales y no envía nada.",
+    "url": null,
+    "texto_boton": "Ver el sitio publicado",
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/polizaflow",
+    "fecha": "2026-12-02"
+  },
+  {
     "slug": "misfacturas",
     "titulo": "MisFacturas",
     "tag": "Proyecto propio",
