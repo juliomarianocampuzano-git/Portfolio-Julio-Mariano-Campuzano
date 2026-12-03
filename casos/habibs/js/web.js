@@ -1,10 +1,11 @@
 /* =====================================================================
-   HABIB'S · LÓGICA DE LA WEB (index.html)
-   - Render del menú desde menu-data.js
-   - Pedido (carrito) persistente y envío por WhatsApp
-   - Microinteracciones: header, revelado al scroll, nav activa
-   - Badge "Abierto ahora / Cerrado" con el horario real (America/Asuncion)
-   - Avisa a la capa de animación con eventos "habibs:*" (sin depender de ella)
+   HABIB'S · LÓGICA DE LA WEB (index.html) · v4
+   - Todo el contenido variable sale de menu-data.js: menú, precios, fotos,
+     teléfono, horarios, locales y reseñas. Nada se escribe a mano en el HTML.
+   - Pedido (carrito) persistente y envío por WhatsApp (misma lógica que v3).
+   - Barra superior, menú del celular, categorías de la carta.
+   - Badge "Abierto ahora / Cerrado" con el horario real (America/Asuncion).
+   - Avisa a la capa de animación con eventos "habibs:*" (sin depender de ella).
    ===================================================================== */
 (function () {
   "use strict";
@@ -18,8 +19,12 @@
   // ---------- Estado ----------
   var estado = U.leer(CLAVE, null) || {};
   estado.lineas = Array.isArray(estado.lineas) ? estado.lineas : []; // [{id, cant}]
+  estado.lineas = estado.lineas.filter(function (l) {
+    return l && H.producto(l.id) && l.cant > 0; // descarta productos que ya no están en el menú
+  });
   estado.modalidad = estado.modalidad || "delivery";
   var categoriaActiva = "todo";
+  var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function guardarEstado() {
     U.guardar(CLAVE, { lineas: estado.lineas, modalidad: estado.modalidad });
@@ -33,22 +38,92 @@
     return Array.prototype.slice.call((ctx || document).querySelectorAll(sel));
   }
 
-  // ---------- Tarjeta de producto (mismo componente que el totem) ----------
-  function tarjeta(p, i) {
+  function dos(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function miles(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+
+  function linkProducto(p) {
+    return U.esc(H.linkWhatsApp("Hola Habib’s, quiero pedir " + p.nombre + "."));
+  }
+
+  // ---------- Datos de marca en el HTML (teléfono, horario, precios sueltos) ----------
+  function renderDatos() {
+    var m = H.marca;
+    var wa = "https://wa.me/" + m.whatsapp;
+    var ig = "https://www.instagram.com/" + m.instagram + "/";
+    $$("[data-wa-link]").forEach(function (a) { a.href = wa; });
+    $$("[data-wa]").forEach(function (a) { a.href = H.linkWhatsApp(a.getAttribute("data-wa")); });
+    $$("[data-tel]").forEach(function (a) {
+      a.href = "tel:+" + m.whatsapp;
+      a.textContent = m.telefono;
+    });
+    $$("[data-ig]").forEach(function (a) { a.href = ig; });
+    $$("[data-ig-usuario]").forEach(function (el) { el.textContent = "@" + m.instagram; });
+    $$("[data-horario]").forEach(function (el) {
+      var v = m.horario[el.getAttribute("data-horario")];
+      if (v) el.textContent = v;
+    });
+    $$("[data-slogan]").forEach(function (el) { el.textContent = m.slogan; });
+    $$("[data-locales-n]").forEach(function (el) { el.textContent = m.locales.length; });
+    $$("[data-precio],[data-precio-corto]").forEach(function (el) {
+      var p = H.producto(el.getAttribute("data-precio") || el.getAttribute("data-precio-corto"));
+      if (p) el.textContent = H.gs(p.precio);
+    });
+    $$("[data-nombre]").forEach(function (el) {
+      var p = H.producto(el.getAttribute("data-nombre"));
+      if (p) el.textContent = p.nombre;
+    });
+    $$("[data-sello]").forEach(function (el) {
+      if (!H.producto(el.getAttribute("data-agregar"))) el.hidden = true;
+    });
+    m.locales.forEach(function (l) {
+      $$('[data-local-direccion="' + l.id + '"]').forEach(function (el) { el.textContent = l.direccion; });
+      $$('[data-local-mapa="' + l.id + '"]').forEach(function (a) { a.href = l.mapa; });
+    });
+    $$("[data-anio]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  }
+
+  // ---------- Reseñas (prueba social) desde menu-data.js ----------
+  function renderResenas() {
+    var r = H.marca.resenas;
+    if (!r) return;
+    var nota = String(r.nota).replace(".", ",");
+    $$('[data-resena="nota"]').forEach(function (el) { el.textContent = nota; });
+    $$('[data-resena="cantidad"]').forEach(function (el) { el.textContent = miles(r.cantidad); });
+    $$(".resenas__estrellas").forEach(function (est) {
+      est.style.setProperty("--nota", (r.nota / 5) * 100 + "%");
+      est.setAttribute("aria-label", nota + " de 5 estrellas");
+    });
+
+    // Testimonios individuales: solo si el local los cargó en menu-data.js (marca.testimonios)
+    var cont = $("#testimonios-cinta");
+    var lista = H.marca.testimonios || [];
+    if (!cont || !lista.length) return;
+    cont.innerHTML = lista
+      .map(function (t) {
+        return '<figure class="cita revelar"><blockquote>' + U.esc(t.texto) + "</blockquote><figcaption>" + U.esc(t.autor) + "</figcaption></figure>";
+      })
+      .join("");
+    cont.hidden = false;
+  }
+
+  // ---------- Lo más pedido: paneles del riel ----------
+  function panel(p) {
     var encuadre = p.encuadre ? ' style="object-position:' + p.encuadre + '"' : "";
     return (
-      '<article class="card card--entra" data-cat="' + p.categoria + '" data-producto="' + p.id + '" style="animation-delay:' + (i || 0) * 60 + 'ms">' +
-      '<div class="card__media">' +
-      U.foto(p.foto, p.nombre, { atributos: 'width="960" height="720" loading="lazy" decoding="async"' + encuadre }) +
-      (p.masPedido ? '<span class="badge">' + U.icono("i-estrella") + "Más pedido</span>" : "") +
+      '<article class="panel" data-producto="' + p.id + '">' +
+      '<div class="panel__foto">' +
+      U.foto(p.foto, p.nombre, { sizes: "(min-width: 900px) 520px, 82vw", atributos: 'width="960" height="720" loading="lazy" decoding="async"' + encuadre }) +
       "</div>" +
-      '<div class="card__body">' +
-      '<h3 class="card__titulo">' + U.esc(p.nombre) + "</h3>" +
-      '<p class="card__desc">' + U.esc(p.descripcion) + "</p>" +
-      '<div class="card__pie">' +
+      '<div class="panel__info">' +
+      '<h3 class="display panel__nombre">' + U.esc(p.nombre) + "</h3>" +
+      '<p class="panel__desc">' + U.esc(p.corta || p.descripcion) + "</p>" +
+      '<div class="panel__pie">' +
       '<span class="precio">' + H.gs(p.precio) + "</span>" +
-      '<a class="btn btn--contorno card__pedir" href="' + U.esc(H.linkWhatsApp("Hola Habib’s, quiero pedir " + p.nombre + ".")) +
-      '" target="_blank" rel="noopener" aria-label="Pedir ' + U.esc(p.nombre) + ' por WhatsApp">Pedir</a>' +
       '<button class="btn btn--rojo btn-agregar" type="button" data-agregar="' + p.id + '" aria-label="Agregar ' + U.esc(p.nombre) + ' al pedido">' +
       U.icono("i-plus") + "<span>Agregar</span></button>" +
       "</div></div></article>"
@@ -58,92 +133,174 @@
   function renderFavoritos() {
     var cont = $("#grilla-favoritos");
     if (!cont) return;
-    cont.innerHTML = H.masPedidos().map(tarjeta).join("");
+    cont.innerHTML = H.masPedidos().map(panel).join("");
+  }
+
+  // ---------- La carta: una fila por plato, agrupadas por categoría ----------
+  function plato(p) {
+    var encuadre = p.encuadre ? ' style="object-position:' + p.encuadre + '"' : "";
+    return (
+      '<article class="plato" data-producto="' + p.id + '">' +
+      '<div class="plato__foto">' +
+      U.foto(p.foto, p.nombre, { sizes: "(min-width: 900px) 220px, 34vw", atributos: 'width="960" height="720" loading="lazy" decoding="async"' + encuadre }) +
+      "</div>" +
+      '<div class="plato__cuerpo">' +
+      (p.masPedido ? '<span class="plato__marca">' + U.icono("i-estrella") + "Más pedido</span>" : "") +
+      '<h4 class="display plato__nombre">' + U.esc(p.nombre) + "</h4>" +
+      '<p class="plato__desc">' + U.esc(p.descripcion) + "</p>" +
+      '<div class="plato__pie">' +
+      '<span class="precio">' + H.gs(p.precio) + "</span>" +
+      '<button class="btn btn--rojo btn-agregar" type="button" data-agregar="' + p.id + '" aria-label="Agregar ' + U.esc(p.nombre) + ' al pedido">' +
+      U.icono("i-plus") + "<span>Agregar</span></button>" +
+      "</div>" +
+      '<a class="plato__wa" href="' + linkProducto(p) + '" target="_blank" rel="noopener" aria-label="Pedir solo ' + U.esc(p.nombre) + ' por WhatsApp">Pedir solo esto por WhatsApp</a>' +
+      "</div></article>"
+    );
+  }
+
+  function renderMenu() {
+    var cont = $("#grilla-menu");
+    if (!cont) return;
+    cont.innerHTML = H.categorias
+      .map(function (c) {
+        var items = H.porCategoria(c.id);
+        if (!items.length) return "";
+        return (
+          '<section class="grupo" data-grupo="' + c.id + '" aria-labelledby="grupo-' + c.id + '">' +
+          '<h3 class="display grupo__titulo" id="grupo-' + c.id + '">' + U.esc(c.nombre) +
+          '<span class="grupo__n">' + items.length + " opciones</span></h3>" +
+          '<div class="grupo__platos">' + items.map(plato).join("") + "</div>" +
+          "</section>"
+        );
+      })
+      .join("");
+    aplicarFiltro();
   }
 
   function renderChips() {
     var cont = $("#chips-menu");
     if (!cont) return;
-    var chips = [{ id: "todo", corto: "Todo", icono: "i-estrella" }].concat(H.categorias);
-    cont.innerHTML = chips
-      .map(function (c) {
-        var activo = c.id === categoriaActiva;
-        return (
-          '<button class="chip' + (activo ? " is-activo" : "") + '" type="button" role="tab" id="chip-' + c.id + '" aria-controls="grilla-menu" aria-selected="' + activo + '" tabindex="' + (activo ? "0" : "-1") + '" data-cat="' + c.id + '">' +
-          U.icono(c.icono) + U.esc(c.nombre || c.corto) + "</button>"
-        );
-      })
-      .join("") + '<span class="chips__indicador" aria-hidden="true"></span>';
+    var chips = [{ id: "todo", nombre: "Todo" }].concat(H.categorias);
+    cont.innerHTML =
+      chips
+        .map(function (c) {
+          var activo = c.id === categoriaActiva;
+          return (
+            '<button class="tab' + (activo ? " is-activo" : "") + '" type="button" role="tab" id="chip-' + c.id +
+            '" aria-controls="grilla-menu" aria-selected="' + activo + '" tabindex="' + (activo ? "0" : "-1") + '" data-cat="' + c.id + '">' +
+            U.esc(c.nombre) + "</button>"
+          );
+        })
+        .join("") + '<span class="tabs__indicador" aria-hidden="true"></span>';
+
+    // El indicador mide 100 px y se mueve y estira solo con transform (sin tocar el layout)
     function posicionarIndicador() {
-      var chip = $(".is-activo", cont);
-      var indicador = $(".chips__indicador", cont);
-      indicador.style.width = chip.offsetWidth + "px";
-      indicador.style.height = chip.offsetHeight + "px";
-      indicador.style.transform = "translate(" + chip.offsetLeft + "px," + chip.offsetTop + "px)";
+      var tab = $(".is-activo", cont);
+      var indicador = $(".tabs__indicador", cont);
+      if (!tab || !indicador) return;
+      indicador.style.transform = "translateX(" + tab.offsetLeft + "px) scaleX(" + tab.offsetWidth / 100 + ")";
     }
     cont.addEventListener("habibs:tab", posicionarIndicador);
-    if ("ResizeObserver" in window) {
-      var observador = new ResizeObserver(posicionarIndicador);
-      $$(".chip", cont).forEach(function (chip) { observador.observe(chip); });
-      observador.observe(cont);
-    }
+    if ("ResizeObserver" in window) new ResizeObserver(posicionarIndicador).observe(cont);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(posicionarIndicador);
     posicionarIndicador();
   }
 
-  // Se renderizan las tarjetas una vez para conservar las imágenes al filtrar.
-  function renderMenu() {
-    var cont = $("#grilla-menu");
-    if (!cont) return;
-    cont.innerHTML = H.productos.map(tarjeta).join("");
-    aplicarFiltro();
-  }
-
   function aplicarFiltro() {
-    $$("#grilla-menu .card").forEach(function (c) {
-      c.hidden = categoriaActiva !== "todo" && c.getAttribute("data-cat") !== categoriaActiva;
+    $$("#grilla-menu .grupo").forEach(function (g) {
+      g.hidden = categoriaActiva !== "todo" && g.getAttribute("data-grupo") !== categoriaActiva;
     });
-    var panel = $("#grilla-menu");
-    if (panel) panel.setAttribute("aria-labelledby", "chip-" + categoriaActiva);
+    var panelMenu = $("#grilla-menu");
+    if (panelMenu) panelMenu.setAttribute("aria-labelledby", "chip-" + categoriaActiva);
   }
 
   function filtrar(cat) {
     if (cat === categoriaActiva) return;
     categoriaActiva = cat;
-    // Animated Tabs (21st, educalvolpz): un indicador compartido sigue a la selección.
-    $$("#chips-menu .chip").forEach(function (chip) {
-      var activo = chip.dataset.cat === cat;
-      chip.classList.toggle("is-activo", activo);
-      chip.setAttribute("aria-selected", String(activo));
-      chip.tabIndex = activo ? 0 : -1;
+    var cont = $("#chips-menu");
+    $$(".tab", cont).forEach(function (tab) {
+      var activo = tab.getAttribute("data-cat") === cat;
+      tab.classList.toggle("is-activo", activo);
+      tab.setAttribute("aria-selected", String(activo));
+      tab.tabIndex = activo ? 0 : -1;
+      if (activo && tab.scrollIntoView) tab.scrollIntoView({ block: "nearest", inline: "center", behavior: sinMovimiento.matches ? "auto" : "smooth" });
     });
-    $("#chips-menu").dispatchEvent(new Event("habibs:tab"));
+    cont.dispatchEvent(new Event("habibs:tab"));
     aplicarFiltro();
-    var panel = $("#grilla-menu");
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      panel.getAnimations().forEach(function (animacion) { animacion.cancel(); });
-      panel.animate([{ opacity: 0.45, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }],
-        { duration: 250, easing: "ease-out" });
+    var c = H.categorias.filter(function (x) { return x.id === cat; })[0];
+    anunciar(c ? c.nombre + ": " + H.porCategoria(cat).length + " productos" : "Todo el menú: " + H.productos.length + " productos");
+    var panelMenu = $("#grilla-menu");
+    if (!sinMovimiento.matches && panelMenu.animate) {
+      panelMenu.getAnimations().forEach(function (a) { a.cancel(); });
+      panelMenu.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
     }
+    avisar("habibs:filtro", { categoria: cat });
   }
 
+  // ---------- El clásico: capas desde menu-data.js ----------
+  function renderClasico() {
+    $$("[data-capas]").forEach(function (lista) {
+      var p = H.producto(lista.getAttribute("data-capas"));
+      if (!p || !p.capas) return;
+      lista.innerHTML = p.capas
+        .map(function (c, i) {
+          return '<li class="capa"><span class="capa__n" aria-hidden="true">' + dos(i + 1) + "</span><span class=\"capa__t\">" + U.esc(c) + "</span></li>";
+        })
+        .join("");
+    });
+  }
+
+  // ---------- Cinta de productos (decorativa, contenido real del menú) ----------
+  function renderCinta() {
+    var pista = $("#cinta-productos");
+    if (!pista) return;
+    pista.innerHTML = H.productos
+      .map(function (p) {
+        return "<span>" + U.esc(p.nombre) + " <b>" + H.gs(p.precio) + '</b></span><i class="estrella8" aria-hidden="true"></i>';
+      })
+      .join("");
+  }
+
+  // ---------- Galería: una foto por producto (sin repetir archivos) ----------
+  function renderGaleria() {
+    var cont = $("#galeria-fotos");
+    if (!cont) return;
+    var vistas = {};
+    cont.innerHTML = H.productos
+      .filter(function (p) {
+        if (!p.foto || vistas[p.foto]) return false;
+        vistas[p.foto] = true;
+        return true;
+      })
+      .map(function (p) {
+        return (
+          '<figure class="tira__foto">' +
+          U.foto(p.foto, p.nombre, { sizes: "(min-width: 900px) 420px, 70vw", atributos: 'width="960" height="720" loading="lazy" decoding="async"' }) +
+          "<figcaption>" + U.esc(p.categoria === "bebidas" ? "Bebidas" : p.nombre) + "</figcaption></figure>"
+        );
+      })
+      .join("");
+  }
+
+  // ---------- Locales ----------
   function renderLocales() {
     var cont = $("#locales-grilla");
     if (!cont) return;
+    var h = H.marca.horario;
     cont.innerHTML = H.marca.locales
       .map(function (l) {
         return (
           '<article class="local revelar">' +
-          '<span class="local__icono">' + U.icono(l.id === "costanera" ? "i-auto" : "i-pin") + "</span>" +
           '<h3 class="display local__nombre">' + U.esc(l.nombre) + "</h3>" +
           '<p class="local__direccion">' + U.esc(l.direccion) + "</p>" +
-          '<span class="badge">' + U.esc(l.zona) + "</span>" +
+          '<p class="local__zona">' + U.esc(l.zona) + "</p>" +
           '<p class="local__extra">' + U.esc(l.extra) + "</p>" +
-          '<p class="local__horario">' + U.esc(H.marca.horario.general) + '<br>' + U.esc(H.marca.horario.finde) + "</p>" +
+          '<p class="local__horario">' + U.esc(h.general) + "<br>" + U.esc(h.finde) + "</p>" +
+          '<div class="local__acciones">' +
+          '<a class="btn btn--oro" href="' + U.esc(l.mapa) + '" target="_blank" rel="noopener" aria-label="Cómo llegar a ' + U.esc(l.nombre) + '">' + U.icono("i-pin") + "Cómo llegar</a>" +
           '<details class="local__mapa" data-mapa="' + U.esc(l.mapa) + '">' +
-          '<summary>Ver mapa de ' + U.esc(l.nombre) + '</summary></details>' +
-          '<a class="btn btn--contorno" href="' + l.mapa + '" target="_blank" rel="noopener">' +
-          U.icono("i-pin") + "Cómo llegar</a>" +
-          "</article>"
+          "<summary>Ver mapa de " + U.esc(l.nombre) + "</summary></details>" +
+          "</div></article>"
         );
       })
       .join("");
@@ -156,86 +313,15 @@
         marco.loading = "lazy";
         marco.src = "https://maps.google.com/maps?output=embed&q=" + encodeURIComponent(consulta);
         mapa.appendChild(marco);
+        avisar("habibs:layout", {});
       });
     });
-  }
-
-  function renderGaleria() {
-    $("#galeria-fotos").innerHTML = H.productos.filter(function (p) { return p.foto; }).slice(0, 6)
-      .map(function (p) {
-        return '<figure><a href="' + U.esc(p.foto) + '">' +
-          U.foto(p.foto, p.nombre, { atributos: 'width="960" height="720" loading="lazy" decoding="async"' }) +
-          '</a><figcaption>' + U.esc(p.nombre) + '</figcaption></figure>';
+    var pie = $("[data-pie-locales]");
+    if (pie) {
+      pie.innerHTML = "<h3>Locales</h3>" + H.marca.locales.map(function (l) {
+        return "<p>" + U.esc(l.nombre) + " · " + U.esc(l.direccion) + "</p>";
       }).join("");
-  }
-
-  function renderTestimonios() {
-    var resenas = H.marca.resenas;
-    var testimonios = H.marca.testimonios || [];
-    var tarjetas = testimonios.length ? testimonios.map(function (t) {
-      return '<figure><blockquote>' + U.esc(t.texto) + '</blockquote><figcaption>' + U.esc(t.autor) + '</figcaption></figure>';
-    }).join("") : '<p>Testimonios individuales · <strong>A CONFIRMAR</strong></p>' +
-      '<p><strong>' + resenas.nota.toLocaleString("es-PY") + '/5</strong> · Calificación general</p>' +
-      '<p><strong>' + resenas.cantidad.toLocaleString("es-PY") + '</strong> reseñas</p>';
-    var cinta = $("#testimonios-cinta");
-    cinta.innerHTML = '<button class="btn btn--contorno cinta-pausa" type="button" aria-pressed="false">Pausar movimiento</button>' +
-      '<div class="cinta-ventana"><div class="cinta-pista"><div class="cinta-grupo">' + tarjetas +
-      '</div><div class="cinta-grupo" aria-hidden="true">' + tarjetas + '</div></div></div>';
-    var pausa = $(".cinta-pausa", cinta);
-    pausa.addEventListener("click", function () {
-      var pausado = cinta.classList.toggle("is-pausada");
-      pausa.setAttribute("aria-pressed", String(pausado));
-    });
-  }
-
-  // ---------- El asador: capas, nombre y precio desde menu-data.js ----------
-  function renderAsador() {
-    var p = H.producto("lomito-carne");
-    var lista = $("[data-asador-capas]");
-    if (!p || !lista) return;
-    lista.innerHTML = (p.capas || [])
-      .map(function (c, i) {
-        return '<li class="asador__capa" data-capa-texto="' + i + '"><span class="asador__num" aria-hidden="true">' + (i + 1) + "</span>" + U.esc(c) + "</li>";
-      })
-      .join("");
-    $$("[data-asador-nombre]").forEach(function (el) {
-      el.textContent = p.nombre;
-    });
-    $$("[data-asador-precio]").forEach(function (el) {
-      el.textContent = H.gs(p.precio);
-    });
-  }
-
-  // ---------- Cinta de productos (decorativa, contenido real del menú) ----------
-  function renderCinta() {
-    var pista = $("#marquee-productos");
-    if (!pista) return;
-    var productos = H.productos
-      .filter(function (p) {
-        return p.foto;
-      })
-      .map(function (p) {
-        var chica = p.foto.replace(/\.webp$/, "-sm.webp");
-        return '<span class="mq-prod"><img src="' + chica + '" alt="" width="52" height="52" loading="lazy" decoding="async"><b>' +
-          U.esc(p.nombre) + "</b><em>" + H.gs(p.precio) + "</em></span>";
-      })
-      .join("");
-    pista.innerHTML = '<div class="cinta-grupo">' + productos + '</div><div class="cinta-grupo" aria-hidden="true">' +
-      productos + '</div>';
-  }
-
-  // ---------- Reseñas (prueba social) desde menu-data.js ----------
-  function renderResenas() {
-    var r = H.marca.resenas;
-    var el = $("[data-resenas]");
-    if (!r || !el) return;
-    var nota = String(r.nota).replace(".", ",");
-    var cant = String(r.cantidad).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-    $(".resenas__nota", el).textContent = nota;
-    $(".resenas__cantidad", el).textContent = cant + " reseñas";
-    var est = $(".resenas__estrellas", el);
-    est.style.setProperty("--nota", (r.nota / 5) * 100 + "%");
-    est.setAttribute("aria-label", nota + " de 5 estrellas");
+    }
   }
 
   // ---------- Pedido ----------
@@ -262,6 +348,7 @@
     else estado.lineas.push({ id: id, cant: 1 });
     guardarEstado();
     actualizarResumen(true);
+    cabecera.classList.remove("is-oculta"); // el contador del pedido queda a la vista
     var cuerpo = boton && boton.closest(".hoja__cuerpo");
     var antes = cuerpo && boton.getBoundingClientRect().top;
     renderLineas();
@@ -273,8 +360,9 @@
     if (boton && boton.classList.contains("btn-agregar")) {
       var span = boton.querySelector("span");
       boton.classList.add("is-listo");
-      if (span) span.textContent = "¡Listo!";
-      setTimeout(function () {
+      if (span) span.textContent = "Listo";
+      clearTimeout(boton._t);
+      boton._t = setTimeout(function () {
         boton.classList.remove("is-listo");
         if (span) span.textContent = "Agregar";
       }, 1200);
@@ -317,12 +405,11 @@
     $$("[data-total]").forEach(function (el) {
       el.textContent = total;
     });
-    var fab = $(".fab-pedido");
-    if (fab) {
-      fab.classList.toggle("is-visible", n > 0);
-      if (rebotar) U.animar(fab.querySelector(".fab-pedido__icono"), "anim-rebote");
+    if (barra) {
+      barra.classList.toggle("is-visible", n > 0);
+      if (rebotar) U.animar(barra.querySelector(".fab-pedido__icono"), "anim-rebote");
     }
-    if (rebotar) U.animar($(".cabecera__pedir"), "anim-rebote");
+    if (rebotar) U.animar($(".cabecera__pedir .contador"), "anim-rebote");
   }
 
   // Mensaje para lectores de pantalla (región aria-live)
@@ -341,7 +428,6 @@
     if (!estado.lineas.length) {
       cont.innerHTML =
         '<div class="vacio">' +
-        '<span class="vacio__icono">' + U.icono("i-bolsa") + "</span>" +
         '<p class="display vacio__titulo">Tu pedido está vacío</p>' +
         '<p class="vacio__texto">Elegí lo que quieras del menú.</p>' +
         "</div>";
@@ -354,7 +440,7 @@
         if (!p) return "";
         return (
           '<div class="linea">' +
-          '<img src="' + p.foto + '" alt="">' +
+          '<img src="' + p.foto.replace(/\.webp$/, "-sm.webp") + '" alt="" width="64" height="64" decoding="async">' +
           '<div><div class="linea__nombre">' + U.esc(p.nombre) + "</div>" +
           '<div class="linea__precio">' + H.gs(p.precio * l.cant) + "</div></div>" +
           '<div class="stepper">' +
@@ -377,7 +463,7 @@
     cont.innerHTML = H.categorias
       .map(function (c) {
         return (
-          '<h4 class="hoja-menu__categoria">' + U.icono(c.icono) + U.esc(c.nombre) + "</h4>" +
+          '<h4 class="hoja-menu__categoria">' + U.esc(c.nombre) + "</h4>" +
           '<div class="sugerencias">' +
           H.porCategoria(c.id)
             .map(function (p) {
@@ -440,10 +526,14 @@
 
   // ---------- Hoja (drawer) con manejo de foco ----------
   var ultimoFoco = null;
+  var cierreHoja = null;
 
   function abrirHoja() {
     var hoja = $("#hoja-pedido");
     var velo = $("#velo");
+    if (!hoja.hidden && hoja.classList.contains("is-abierta")) return;
+    clearTimeout(cierreHoja);
+    abrirNav(false);
     ultimoFoco = document.activeElement;
     renderLineas();
     renderModalidad();
@@ -452,6 +542,10 @@
     velo.hidden = false;
     $(".hoja__cuerpo", hoja).scrollTop = 0;
     document.body.style.overflow = "hidden";
+    // El botón "atrás" del celular cierra la hoja en vez de salir de la página
+    try {
+      if (!(history.state && history.state.hoja)) history.pushState({ hoja: true }, "");
+    } catch (e) { /* sin historial (file://, iframes): la hoja funciona igual */ }
     avisar("habibs:hoja", { abierta: true });
     requestAnimationFrame(function () {
       hoja.classList.add("is-abierta");
@@ -461,18 +555,24 @@
     });
   }
 
-  function cerrarHoja() {
+  function cerrarHoja(desdeHistorial) {
     var hoja = $("#hoja-pedido");
     var velo = $("#velo");
-    if (hoja.hidden) return;
+    if (hoja.hidden || !hoja.classList.contains("is-abierta")) return;
+    // Si la hoja dejó una entrada en el historial, se cierra volviendo atrás (popstate llama de nuevo)
+    if (desdeHistorial !== true && history.state && history.state.hoja) {
+      history.back();
+      return;
+    }
     hoja.classList.remove("is-abierta");
     velo.classList.remove("is-abierto");
     document.body.style.overflow = "";
     avisar("habibs:hoja", { abierta: false });
-    setTimeout(function () {
+    clearTimeout(cierreHoja);
+    cierreHoja = setTimeout(function () {
       hoja.hidden = true;
       velo.hidden = true;
-    }, 420);
+    }, 460);
     if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus({ preventScroll: true });
   }
 
@@ -526,14 +626,14 @@
       (notas ? "\nNotas: " + notas : "");
 
     window.open(H.linkWhatsApp(texto), "_blank", "noopener");
-    U.toast("¡Listo! Terminá de enviarlo en WhatsApp");
+    U.toast("Listo. Terminá de enviarlo en WhatsApp");
     anunciar("Pedido listo. Se abrió WhatsApp para enviarlo.");
     avisar("habibs:pedido-enviado", { total: montoTotal() });
   }
 
   // ---------- Eventos (delegación) ----------
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-agregar],[data-abrir-pedido],[data-cerrar-pedido],[data-cat],[data-mas],[data-menos],[data-modalidad]");
+    var t = e.target.closest("[data-agregar],[data-abrir-pedido],[data-cerrar-pedido],.tab[data-cat],[data-mas],[data-menos],[data-modalidad]");
     if (!t) return;
     if (t.hasAttribute("data-agregar")) {
       agregar(t.getAttribute("data-agregar"), t);
@@ -542,7 +642,7 @@
     } else if (t.hasAttribute("data-cerrar-pedido")) {
       cerrarHoja();
     } else if (t.hasAttribute("data-cat")) {
-      if (t.closest("#chips-menu")) filtrar(t.getAttribute("data-cat"));
+      filtrar(t.getAttribute("data-cat"));
     } else if (t.hasAttribute("data-mas")) {
       cambiarCantidad(t.getAttribute("data-mas"), 1);
     } else if (t.hasAttribute("data-menos")) {
@@ -554,8 +654,18 @@
     }
   });
 
-  $("#velo").addEventListener("click", cerrarHoja);
+  $("#velo").addEventListener("click", function () { cerrarHoja(); });
+  window.addEventListener("popstate", function () { cerrarHoja(true); });
+  // Una recarga con la hoja abierta deja la marca en el historial: se limpia
+  try {
+    if (history.state && history.state.hoja) history.replaceState(null, "");
+  } catch (e) { /* sin historial */ }
   $("#enviar-pedido").addEventListener("click", enviarPedido);
+  $("#form-pedido").addEventListener("submit", function (e) {
+    e.preventDefault(); // Enter en un campo no recarga la página
+    enviarPedido();
+  });
+  $("#form-pedido").addEventListener("input", ocultarError);
 
   // Teclado en las categorías (patrón tablist): flechas, Inicio y Fin
   var chipsCont = $("#chips-menu");
@@ -596,8 +706,8 @@
     if (e.key === "Escape") cerrarHoja();
     // Trampa de foco simple dentro de la hoja
     if (e.key === "Tab") {
-      var focables = $$("button, a[href], input, textarea", hoja).filter(function (el) {
-        return !el.disabled && el.offsetParent !== null;
+      var focables = $$("button, a[href], input, textarea, summary", hoja).filter(function (el) {
+        return !el.disabled && el.tabIndex !== -1 && el.offsetParent !== null;
       });
       if (!focables.length) return;
       var primero = focables[0];
@@ -610,16 +720,6 @@
         primero.focus();
       }
     }
-  });
-
-  // Links de WhatsApp con mensaje prearmado
-  $$("[data-wa]").forEach(function (a) {
-    a.href = H.linkWhatsApp(a.getAttribute("data-wa"));
-  });
-
-  // Año del footer
-  $$("[data-anio]").forEach(function (el) {
-    el.textContent = new Date().getFullYear();
   });
 
   // ---------- Abierto ahora / Cerrado (hora de Paraguay) ----------
@@ -635,27 +735,44 @@
     });
   }
 
-  // ---------- Header al hacer scroll ----------
+  // ---------- Barra superior: sólida al bajar, se esconde bajando y vuelve subiendo ----------
   var cabecera = $("#cabecera");
+  var ultimoY = window.scrollY;
+  var enCola = false;
   function alScroll() {
-    cabecera.classList.toggle("is-scrolled", window.scrollY > 24);
+    enCola = false;
+    var y = window.scrollY;
+    cabecera.classList.toggle("is-scrolled", y > 24);
+    if (!cabecera.classList.contains("is-menu-open")) {
+      if (y > 320 && y > ultimoY + 4) cabecera.classList.add("is-oculta");
+      else if (y < ultimoY - 4 || y <= 320) cabecera.classList.remove("is-oculta");
+    }
+    ultimoY = y;
   }
-  window.addEventListener("scroll", alScroll, { passive: true });
+  window.addEventListener("scroll", function () {
+    if (enCola) return;
+    enCola = true;
+    requestAnimationFrame(alScroll);
+  }, { passive: true });
   alScroll();
+  // Con teclado la barra nunca queda escondida
+  cabecera.addEventListener("focusin", function () { cabecera.classList.remove("is-oculta"); });
 
+  // ---------- Menú del celular (pantalla completa) ----------
   var navMovil = $("#nav-movil");
   var navToggle = $(".nav-toggle");
   function abrirNav(abierta) {
+    if (!navMovil || navMovil.inert === !abierta) return;
     navToggle.setAttribute("aria-expanded", String(abierta));
     navMovil.inert = !abierta;
     cabecera.classList.toggle("is-menu-open", abierta);
+    cabecera.classList.remove("is-oculta");
+    if ($("#hoja-pedido").hidden) document.body.style.overflow = abierta ? "hidden" : "";
+    avisar("habibs:nav", { abierta: abierta });
   }
   navToggle.addEventListener("click", function () { abrirNav(navMovil.inert); });
-  document.addEventListener("click", function (e) {
-    if (!cabecera.contains(e.target) || e.target.closest("#nav-movil a")) {
-      if (e.target.closest("#nav-movil a")) navToggle.focus({ preventScroll: true });
-      abrirNav(false);
-    }
+  navMovil.addEventListener("click", function (e) {
+    if (e.target.closest("a")) abrirNav(false);
   });
   cabecera.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !navMovil.inert) {
@@ -663,33 +780,9 @@
       navToggle.focus();
     }
   });
-  window.matchMedia("(min-width: 860px)").addEventListener("change", function () { abrirNav(false); });
+  window.matchMedia("(min-width: 900px)").addEventListener("change", function () { abrirNav(false); });
 
-  // ---------- Revelado al scroll + nav activa ----------
-  function observarRevelado() {
-    var elementos = $$(".revelar:not(.is-visible)");
-    if (!("IntersectionObserver" in window)) {
-      elementos.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
-      return;
-    }
-    var io = new IntersectionObserver(
-      function (entradas) {
-        entradas.forEach(function (en) {
-          if (en.isIntersecting) {
-            en.target.classList.add("is-visible");
-            io.unobserve(en.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-    elementos.forEach(function (el) {
-      io.observe(el);
-    });
-  }
-
+  // ---------- Nav activa ----------
   function observarNav() {
     if (!("IntersectionObserver" in window)) return;
     var links = $$(".nav a");
@@ -698,14 +791,17 @@
         entradas.forEach(function (en) {
           if (!en.isIntersecting) return;
           links.forEach(function (a) {
-            a.classList.toggle("is-activo", a.getAttribute("href") === "#" + en.target.id);
+            var activo = a.getAttribute("href") === "#" + en.target.id;
+            a.classList.toggle("is-activo", activo);
+            if (activo) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
           });
         });
       },
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    ["favoritos", "menu", "promos", "galeria", "locales"].forEach(function (id) {
-      var s = document.getElementById(id);
+    links.forEach(function (a) {
+      var s = document.getElementById(a.getAttribute("href").slice(1));
       if (s) io.observe(s);
     });
   }
@@ -719,20 +815,19 @@
   }
 
   // ---------- Inicio ----------
+  renderDatos();
   pintarEstado();
   setInterval(pintarEstado, 60000);
   renderFavoritos();
   renderCinta();
-  renderAsador();
+  renderClasico();
   renderResenas();
   renderGaleria();
-  renderTestimonios();
   renderChips();
   renderMenu();
   renderLocales();
   renderMenuHoja();
   renderModalidad();
   actualizarResumen(false);
-  observarRevelado();
   observarNav();
 })();

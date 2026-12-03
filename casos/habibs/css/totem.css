@@ -40,7 +40,7 @@ html.kiosco.vista-previa {
   --toque: max(64px, 3.6rem);       /* mínimo táctil */
   --toque-xl: max(76px, 4.5rem);    /* botones principales */
   --margen: 0.9rem;
-  --r-hoja: max(40px, 1.8rem);
+  --r-hoja: var(--radio-2);       /* v4: hojas y modales con el radio de los controles */
   --reserva-barra: 7.8rem;          /* espacio que ocupa la barra del pedido */
 }
 
@@ -207,7 +207,7 @@ html.kiosco.vista-previa {
   margin: var(--margen) var(--margen) 0;
   min-height: 5.4rem;
   padding: 0.6rem 0.7rem 0.6rem 1.6rem;
-  border-radius: var(--r-pill);
+  border-radius: var(--radio-2);
   background: var(--grad-rojo);
   color: var(--blanco);
   box-shadow: var(--sombra-roja);
@@ -245,7 +245,7 @@ html.kiosco.vista-previa {
   align-items: center;
   gap: 0.4rem;
   padding: 0.35rem 0.8rem 0.35rem 0.35rem;
-  border-radius: var(--r-pill);
+  border-radius: var(--radio-2);
 }
 
 .paso__n {
@@ -572,7 +572,7 @@ html.kiosco.vista-previa {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: calc(var(--r-xl) - 0.45rem);
+  border-radius: var(--radio-1);
 }
 
 .fav__nombre {
@@ -738,7 +738,7 @@ html.kiosco.vista-previa {
 
 .card--t .card__media {
   margin: 0.5rem 0.5rem 0;
-  border-radius: calc(var(--r-xl) - 0.5rem);
+  border-radius: var(--radio-1);
 }
 
 .card--t .card__body {
@@ -784,7 +784,7 @@ html.kiosco.vista-previa {
   gap: 1rem;
   min-height: 6.2rem;
   padding: 0.7rem;
-  border-radius: var(--r-pill);
+  border-radius: var(--radio-2);
   background: var(--blanco);
   color: var(--tinta);
   box-shadow: var(--sombra-3);
@@ -922,7 +922,7 @@ html.kiosco.vista-previa {
   flex: none;
   height: 17rem;
   margin: 0.7rem 0.7rem 0;
-  border-radius: calc(var(--r-hoja) - 0.7rem);
+  border-radius: var(--radio-1);
   overflow: hidden;
 }
 
@@ -988,7 +988,7 @@ html.kiosco.vista-previa {
 
 .grupo__tipo {
   padding: 0.4rem 0.9rem;
-  border-radius: var(--r-pill);
+  border-radius: var(--radio-2);
   background: var(--arena);
   color: var(--tierra);
   font-size: 0.8rem;
@@ -1326,7 +1326,7 @@ html.kiosco.vista-previa {
   align-items: center;
   gap: 1rem;
   padding: 0.7rem 0.7rem 0.7rem 1.6rem;
-  border-radius: var(--r-pill);
+  border-radius: var(--radio-2);
   background: var(--blanco);
   box-shadow: var(--sombra-3);
 }
@@ -1676,7 +1676,7 @@ html.kiosco.vista-previa {
 
 .staff__red {
   padding: 0.5rem 1rem;
-  border-radius: var(--r-pill);
+  border-radius: var(--radio-2);
   background: var(--papel);
   font-weight: 700;
   font-size: 0.9rem;
@@ -1755,7 +1755,7 @@ html.kiosco.vista-previa {
   align-items: center;
   gap: 0.7rem;
   padding: 1rem 1.6rem;
-  border-radius: var(--r-pill);
+  border-radius: var(--radio-2);
   background: var(--tinta);
   color: var(--blanco);
   font-weight: 600;

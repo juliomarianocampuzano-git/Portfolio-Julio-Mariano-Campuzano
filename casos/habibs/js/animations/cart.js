@@ -15,12 +15,12 @@
 
   // ---------- Destino visible: barra inferior (móvil) o botón del header ----------
   function destino() {
-    var candidatos = [$(".fab-pedido.is-visible [data-icono-carrito]"), $(".cabecera__pedir"), $(".fab-pedido [data-icono-carrito]")];
-    for (var i = 0; i < candidatos.length; i++) {
-      var el = candidatos[i];
-      if (!el) continue;
-      var r = el.getBoundingClientRect();
-      if (r.width > 0 && r.bottom > 0 && r.top < window.innerHeight && getComputedStyle(el.closest(".fab-pedido") || el).opacity !== "0") return el;
+    var barra = $(".fab-pedido");
+    var icono = barra && $("[data-icono-carrito]", barra);
+    if (icono) {
+      var r = icono.getBoundingClientRect();
+      var estilo = getComputedStyle(barra);
+      if (r.width > 0 && estilo.visibility !== "hidden" && estilo.opacity !== "0") return icono;
     }
     return $(".cabecera__pedir");
   }
@@ -32,9 +32,9 @@
   }
 
   function sacudir(el) {
-    g.fromTo(el, { rotation: -16, scale: 1.25 }, { rotation: 0, scale: 1, duration: 0.8, ease: "elastic.out(1.4, 0.3)", overwrite: "auto" });
+    g.fromTo(el, { rotation: -12, scale: 1.2 }, { rotation: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)", overwrite: "auto", clearProps: "transform" });
     $$("[data-contador]").forEach(function (c) {
-      g.fromTo(c, { scale: 1.9 }, { scale: 1, duration: 0.5, ease: "back.out(3)" });
+      g.fromTo(c, { scale: 1.8 }, { scale: 1, duration: 0.45, ease: "back.out(1.6)", clearProps: "transform" });
     });
   }
 
@@ -72,26 +72,31 @@
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-agregar]");
     if (!b || b.closest(".hoja")) return;
+    // Con teclado (Enter o Espacio) no hay vuelo: el aviso y el contador alcanzan
+    if (e.detail === 0) return;
     var rb = b.getBoundingClientRect();
     var bx = rb.left + rb.width / 2, by = rb.top + rb.height / 2;
-    g.fromTo(b, { scale: 0.82 }, { scale: 1, duration: 0.55, ease: "elastic.out(1.3, 0.4)" });
+    if (!b.hasAttribute("data-sello")) g.fromTo(b, { scale: 0.9 }, { scale: 1, duration: 0.4, ease: "back.out(1.6)", clearProps: "transform" });
     chispas(bx, by);
     masUno(bx, by);
 
     var dst = destino();
     if (!dst) return;
     var rd = dst.getBoundingClientRect();
-    var x1 = rd.left + rd.width / 2, y1 = rd.top + rd.height / 2;
+    // Si la barra superior está escondida, el vuelo apunta a donde va a reaparecer
+    var x1 = rd.left + rd.width / 2, y1 = rd.bottom <= 0 ? 36 : rd.top + rd.height / 2;
 
-    var contenedor = b.closest(".card, .hero__destacado, .clasico, .asador");
-    var img = contenedor && $(".card__media img, .hero__destacado-foto img, .clasico__foto img", contenedor);
+    var contenedor = b.closest(".plato, .panel, .clasico, .hero");
+    var img = contenedor && $(".plato__foto img, .panel__foto img, .clasico__foto img, .hero__foto", contenedor);
     if (!img) {
       sacudir(dst);
       return;
     }
     var ri = img.getBoundingClientRect();
-    var tam = Math.min(ri.width, ri.height, 120);
-    var x0 = ri.left + ri.width / 2, y0 = ri.top + ri.height / 2;
+    var tam = Math.min(ri.width, ri.height, 112);
+    // sale desde el botón si la foto es enorme (hero, clásico) o no está en pantalla
+    var grande = ri.width > 640 || ri.bottom < 0 || ri.top > window.innerHeight;
+    var x0 = grande ? bx : ri.left + ri.width / 2, y0 = grande ? by : ri.top + ri.height / 2;
     // punto de control: por encima de los dos extremos para que la curva "salte"
     var cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - Math.max(120, Math.abs(x1 - x0) * 0.35);
 
@@ -107,15 +112,15 @@
     var p = { t: 0 };
     g.to(p, {
       t: 1,
-      duration: 0.85,
-      ease: "power1.inOut",
+      duration: 0.6,
+      ease: "power2.inOut",
       onUpdate: function () {
         var t = p.t;
         g.set(v, {
           x: bezier(x0, cx, x1, t) - x0,
           y: bezier(y0, cy, y1, t) - y0,
           scale: 1 - 0.82 * t,
-          rotation: 300 * t,
+          rotation: 200 * t,
           opacity: 1 - 0.4 * t
         });
       },

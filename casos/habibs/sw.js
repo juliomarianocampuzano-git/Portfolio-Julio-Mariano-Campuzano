@@ -8,7 +8,7 @@
    - Tipografías propias en assets/fonts (precacheadas).
    Al publicar cambios, subir la VERSION para que los totems se actualicen.
    ===================================================================== */
-var VERSION = "habibs-v3.2.0";
+var VERSION = "habibs-v4.0.1";
 var CACHE_APP = VERSION + "-app";
 
 // Núcleo que se guarda al instalar (web + totem funcionan sin internet).
@@ -27,18 +27,11 @@ var PRECARGA = [
   "./js/web.js",
   "./js/totem.js",
   "./js/animations/core.js",
-  "./js/animations/hero.js",
-  "./js/animations/cintas.js",
-  "./js/animations/asador.js",
-  "./js/animations/menu.js",
+  "./js/animations/scroll.js",
   "./js/animations/cart.js",
-  "./js/animations/cursor.js",
   "./js/vendor/gsap.min.js",
   "./js/vendor/ScrollTrigger.min.js",
-  "./js/vendor/Flip.min.js",
   "./js/vendor/lenis.min.js",
-  "./js/vendor/splitting.min.js",
-  "./js/vendor/vanilla-tilt.min.js",
   "./js/vendor/confetti.browser.js",
   "./assets/fonts/bebas-neue-latin-400-normal.woff2",
   "./assets/fonts/outfit-latin-400-normal.woff2",
@@ -66,15 +59,31 @@ var PRECARGA = [
   "./assets/fotos/smash.webp"
 ];
 
+// Algunos hostings (Cloudflare Pages) redirigen /pagina.html a /pagina. Una respuesta
+// "redirigida" no se puede devolver a una navegación, así que se guarda una copia limpia.
+function sinRedireccion(res) {
+  if (!res.redirected) return Promise.resolve(res);
+  return res.blob().then(function (cuerpo) {
+    return new Response(cuerpo, { status: res.status, statusText: res.statusText, headers: res.headers });
+  });
+}
+
 self.addEventListener("install", function (event) {
   event.waitUntil(
     caches
       .open(CACHE_APP)
       .then(function (cache) {
-        // "reload": no reutiliza copias viejas de la caché HTTP del navegador
-        return cache.addAll(
+        return Promise.all(
           PRECARGA.map(function (ruta) {
-            return new Request(ruta, { cache: "reload" });
+            // "reload": no reutiliza copias viejas de la caché HTTP del navegador
+            return fetch(new Request(ruta, { cache: "reload" }))
+              .then(function (res) {
+                if (!res.ok) throw new Error("No se pudo precargar " + ruta + " (" + res.status + ")");
+                return sinRedireccion(res);
+              })
+              .then(function (res) {
+                return cache.put(ruta, res);
+              });
           })
         );
       })
@@ -134,10 +143,12 @@ self.addEventListener("fetch", function (event) {
     event.respondWith(
       redConTimeout(req, 3000)
         .then(function (res) {
-          var copia = res.clone();
-          caches.open(CACHE_APP).then(function (cache) {
-            cache.put(req, copia);
-          });
+          if (res.ok && !res.redirected) {
+            var copia = res.clone();
+            caches.open(CACHE_APP).then(function (cache) {
+              cache.put(req, copia);
+            });
+          }
           return res;
         })
         .catch(function () {
