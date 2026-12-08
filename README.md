@@ -12,6 +12,17 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 </div>
 
+## 👋 ¿Sos reclutador? / Hiring?
+
+**Datos · Automatización con IA · Desarrollo web** — remoto, desde Argentina. Ciudadanía **italiana (UE)** y argentina: sin visa para trabajar en la Unión Europea. Español nativo, inglés B2, italiano B1.
+
+| | |
+| --- | --- |
+| 🎯 | [**Página para reclutadores**](https://juliomarianocampuzano-git.github.io/Portfolio-Julio-Mariano-Campuzano/#perfil): elegí el puesto y mirá las pruebas ([English](https://juliomarianocampuzano-git.github.io/Portfolio-Julio-Mariano-Campuzano/?lang=en#perfil) · [Italiano](https://juliomarianocampuzano-git.github.io/Portfolio-Julio-Mariano-Campuzano/?lang=it#perfil)) |
+| 📄 | [CV en español](https://juliomarianocampuzano-git.github.io/Portfolio-Julio-Mariano-Campuzano/portfolio/CV_Julio_Campuzano_ES.pdf) · [Resume in English](https://juliomarianocampuzano-git.github.io/Portfolio-Julio-Mariano-Campuzano/portfolio/Resume_Julio_Campuzano_EN.pdf) |
+| 🤝 | [LinkedIn](https://www.linkedin.com/in/juliomcampuzano) · [juliomarianocampuzano@gmail.com](mailto:juliomarianocampuzano@gmail.com) |
+| 🟢 | En uso hoy: [Obercell](https://obercell.com.ar) · [asistente de ventas en Electrónica Amin](https://www.amin.com.py) · [M3DINA](https://med3d.netlify.app) |
+
 ![Galería de los 20 sitios web demo](docs/img/galeria.jpg)
 
 <!--TUNEL-IA-README-->
@@ -70,7 +81,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 En `portfolio/cinematicos/` hay 11 sitios de muestra con negocios ficticios (forja, paisajismo, café, viajes, casas de madera, relojería, iluminación, panadería, estudio de sonido, galería de arte y marroquinería). Cada uno usa un efecto distinto hecho con GSAP: chispas con física, un portón 3D, un reloj con la hora real, haces de luz en WebGL, audio sintetizado en el navegador. Se abren desde la sección **Sitios web** de la home, que reúne los 31 sitios de muestra.
 
-La home también tiene una sección **Perfil y CV** pensada para reclutadores, con los datos del CV publicado.
+La home tiene una sección **para reclutadores** con selector de puesto, experiencia, formación y CV, en español, inglés e italiano.
 
 ## 📱 Hecho para celulares
 

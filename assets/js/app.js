@@ -440,3 +440,30 @@ setTimeout(function(){root.classList.add('ready')},1500);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
   var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)});
 })();
+
+/* ---------- reclutadores: selector de puesto, copiar email y enlaces en ingles ---------- */
+(function(){
+  var D=document,sec=D.getElementById('perfil');if(!sec)return;
+  if((D.documentElement.lang||'es').slice(0,2)!=='es')[].forEach.call(sec.querySelectorAll('[data-en]'),function(a){a.setAttribute('href',a.getAttribute('data-en'))});
+  var tabs=[].slice.call(sec.querySelectorAll('[role="tab"]'));
+  function pick(t,focus){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;
+      var p=D.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on});
+    if(focus)t.focus();
+    if(window.ScrollTrigger)window.ScrollTrigger.refresh();
+  }
+  if(tabs.length){
+    sec.classList.add('js-tabs');pick(tabs[0]);
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){pick(t)});
+      t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();pick(tabs[(i+d+tabs.length)%tabs.length],true)});
+    });
+  }
+  var copy=sec.querySelector('[data-copy]');
+  if(copy)copy.addEventListener('click',function(){
+    var mail=copy.getAttribute('data-copy'),label=copy.getAttribute('data-label')||copy.textContent;
+    copy.setAttribute('data-label',label);
+    function done(txt){copy.textContent=txt;setTimeout(function(){copy.textContent=label},2600)}
+    if(navigator.clipboard)navigator.clipboard.writeText(mail).then(function(){done('Copiado ✓')},function(){done(mail)});else done(mail);
+  });
+})();

@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=19">
+<link rel="stylesheet" href="assets/css/site.css?v=20">
 <script src="assets/js/boot.js?v=7"></script>
 
 <script type="application/json" id="config">
@@ -59,7 +59,7 @@
       <span><b>Mariano Campuzano</b><small>Automatización con IA</small></span>
     </a>
     <nav class="nav" aria-label="Principal">
-      <a class="l nav-rec" href="#perfil">Perfil y CV</a>
+      <a class="l nav-rec" href="#perfil">Reclutadores</a>
       <a class="l" href="#codigo">GitHub</a>
       <a class="l" href="#trabajos">Trabajos</a>
       <a class="l" href="#portfolio">Portfolio</a>
@@ -71,8 +71,8 @@
     </nav>
   </div>
 </header>
-<div class="menu" id="menu" hidden>
-  <a class="l" href="#perfil">Perfil y CV</a>
+<div class="menu" id="menu" data-lenis-prevent hidden>
+  <a class="l" href="#perfil">Para reclutadores</a>
   <a class="l" href="#codigo">GitHub</a>
   <a class="l" href="#trabajos">Trabajos</a>
   <a class="l" href="#portfolio">Portfolio</a>
@@ -139,42 +139,97 @@
   <div class="band-row" data-band="1"><span>Automatización con IA</span><span>Diseño</span><span>Código</span><span>Mantenimiento</span></div>
 </div>
 
-<!--=============== PERFIL Y CV (para reclutadores; datos tomados del CV publicado) =============== -->
-<section class="sec deep" id="perfil" aria-labelledby="t-per">
-  <div class="wrap perfil">
-    <div>
-      <h2 class="h2" id="t-per" data-fx="weight">¿Buscás sumar a alguien a tu equipo?</h2>
-      <p class="lead rv">Soy Julio Mariano Campuzano. Trabajo en automatización con IA, análisis de datos y desarrollo web. Estoy disponible para trabajo remoto.</p>
-      <ul class="pf-stats rv" aria-label="Mi trabajo en números">
-        <li><b>62</b><span>proyectos con ficha y demo</span></li>
-        <li><b>5</b><span>entregados a clientes</span></li>
-        <li><b class="t">31</b><span>sitios web de muestra</span></li>
-      </ul>
-      <div class="cv-btns rv">
-        <a class="btn" href="portfolio/CV_Julio_Campuzano_ES.pdf" target="_blank" rel="noopener" data-mag>Descargar CV en español</a>
-        <a class="btn btn--soft" href="portfolio/Resume_Julio_Campuzano_EN.pdf" target="_blank" rel="noopener">Resume in English</a>
-        <a class="btn btn--soft" href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener me">LinkedIn</a>
-        <a class="btn btn--soft" href="https://github.com/juliomarianocampuzano-git" target="_blank" rel="noopener me">GitHub</a>
-        <a class="btn btn--soft" href="mailto:juliomarianocampuzano@gmail.com">Email</a>
+<!--RECLUTADORES:INICIO (datos del CV y del perfil publicos)-->
+<section class="sec talent" id="perfil" aria-labelledby="t-per">
+  <span id="reclutadores" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="talent-top">
+      <div class="talent-intro">
+        <p class="talent-pill"><i aria-hidden="true"></i>Abierto a propuestas · Para reclutadores</p>
+        <h2 class="h2" id="t-per" data-fx="rise">Lo que construyo ya se usa. Sumame a tu equipo.</h2>
+        <p class="lead rv">Soy Julio Mariano Campuzano. Combino datos, automatización con IA y desarrollo web, con ocho años revisando cuentas públicas detrás: encuentro el error antes de que cueste plata.</p>
+        <div class="talent-cta rv">
+          <a class="btn btn--sun" href="portfolio/CV_Julio_Campuzano_ES.pdf" data-en="portfolio/Resume_Julio_Campuzano_EN.pdf" target="_blank" rel="noopener">Descargar CV <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+          <a class="btn btn--soft" href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener me">LinkedIn</a>
+          <a class="btn btn--soft" href="mailto:juliomarianocampuzano@gmail.com?subject=Propuesta%20laboral" data-en="mailto:juliomarianocampuzano@gmail.com?subject=Job%20opportunity">Enviar email</a>
+          <button class="talent-copy" type="button" data-copy="juliomarianocampuzano@gmail.com">Copiar email</button>
+        </div>
+      </div>
+      <aside class="badge rv" aria-label="Datos para contratar">
+        <div class="badge-hd"><span class="badge-av" aria-hidden="true">JM</span><div><b>Julio Mariano Campuzano</b><small>Datos · IA · Web</small></div></div>
+        <dl>
+          <div><dt>Ciudadanía</dt><dd><b>Italiana (UE) y argentina</b>Sin visa ni patrocinio para trabajar en la UE</dd></div>
+          <div><dt>Modalidad</dt><dd><b>Remoto</b>Desde Posadas, Argentina</dd></div>
+          <div><dt>Horario</dt><dd><b>UTC−3</b>Coincido con la tarde de Europa y la jornada de América</dd></div>
+          <div><dt>Idiomas</dt><dd class="langs"><span><b>ES</b>Nativo</span><span><b>EN</b>B2</span><span><b>IT</b>B1</span></dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <ul class="nums rv" aria-label="Mi trabajo en números">
+      <li><b>200+</b><span>rendiciones públicas revisadas por mes</span></li><li><b>3.400+</b><span>productos en un catálogo que ordené</span></li><li><b>62</b><span>proyectos con ficha y demo para probar</span></li><li><b>8</b><span>años auditando gasto público</span></li>
+    </ul>
+
+    <div class="match rv">
+      <div class="match-hd">
+        <h3>¿Qué puesto querés cubrir?</h3>
+        <p>Elegí uno y mirá las pruebas que importan para ese puesto.</p>
+        <div class="tabs" role="tablist" aria-label="Puesto"><button type="button" role="tab" id="tab-ia" aria-controls="rp-ia" aria-selected="true">Automatización e IA</button><button type="button" role="tab" id="tab-datos" aria-controls="rp-datos" aria-selected="false" tabindex="-1">Análisis de datos</button><button type="button" role="tab" id="tab-web" aria-controls="rp-web" aria-selected="false" tabindex="-1">Desarrollo web</button></div>
+      </div>
+      <div class="roles">
+        <div class="role" role="tabpanel" id="rp-ia" aria-labelledby="tab-ia">
+          <div class="role-l"><h3>Automatización e IA</h3><p>Saco de en medio el trabajo repetitivo: flujos que se pueden revisar paso a paso y que avisan cuando algo falla.</p><ul class="stack"><li>n8n</li><li>APIs REST</li><li>Webhooks</li><li>RAG</li><li>Ollama</li><li>Claude</li><li>OpenAI</li><li>Python</li><li>Supabase</li><li>Docker</li></ul><a class="btn btn--ink" href="mailto:juliomarianocampuzano@gmail.com?subject=Propuesta%3A%20puesto%20de%20automatizaci%C3%B3n%20e%20IA" data-en="mailto:juliomarianocampuzano@gmail.com?subject=Opportunity%3A%20automation%20and%20AI%20role">Escribirme por este puesto <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+          <ul class="proofs">
+            <li><a class="proof" href="https://obercell.com.ar" target="_blank" rel="noopener"><span class="st st--on">En uso</span><b>Obercell</b><span class="px">Tienda online con pagos, panel del dueño y asistente virtual con IA.</span><span class="go">Verlo en vivo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></li>
+            <li><a class="proof" href="portfolio/projects/dataflow.html" data-en="portfolio/en/projects/dataflow.html"><span class="st st--ok">Funcionando</span><b>DataFlow</b><span class="px">Valida un CSV de 1.500 filas, separa los rechazos y redacta el informe con IA local.</span><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></li>
+            <li><a class="proof" href="portfolio/projects/knowbase.html" data-en="portfolio/en/projects/knowbase.html"><span class="st st--mvp">MVP</span><b>KnowBase</b><span class="px">Le preguntás a tus documentos y responde citando la fuente.</span><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></li>
+          </ul>
+        </div>
+        <div class="role" role="tabpanel" id="rp-datos" aria-labelledby="tab-datos">
+          <div class="role-l"><h3>Análisis de datos</h3><p>Convierto planillas desprolijas en datos confiables y tableros que se entienden. Y sé dónde se esconden los errores.</p><ul class="stack"><li>SQL</li><li>PostgreSQL</li><li>Python</li><li>pandas</li><li>Power BI</li><li>DAX</li><li>Excel</li><li>ETL</li><li>Validación de datos</li></ul><a class="btn btn--ink" href="mailto:juliomarianocampuzano@gmail.com?subject=Propuesta%3A%20puesto%20de%20an%C3%A1lisis%20de%20datos" data-en="mailto:juliomarianocampuzano@gmail.com?subject=Opportunity%3A%20data%20analyst%20role">Escribirme por este puesto <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+          <ul class="proofs">
+            <li><a class="proof" href="portfolio/projects/casa-amin.html" data-en="portfolio/en/projects/casa-amin.html"><span class="st st--ok">Entregado</span><b>Casa Amin</b><span class="px">Más de 3.400 productos ordenados, con stock sincronizado por n8n y Supabase.</span><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></li>
+            <li><a class="proof" href="https://github.com/juliomarianocampuzano-git/diagnostico-financiero-pyme" target="_blank" rel="noopener"><span class="st st--ok">Terminado</span><b>Diagnóstico Financiero PyME</b><span class="px">Audita rendiciones, concilia extractos y deja los datos listos para Power BI.</span><span class="go">Ver en GitHub <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></li>
+            <li><a class="proof" href="portfolio/projects/powerbi.html" data-en="portfolio/en/projects/powerbi.html"><span class="st st--ok">Funcionando</span><b>Preparador Power BI</b><span class="px">Une archivos distintos en un modelo estrella con medidas DAX.</span><span class="go">Ver ficha y demo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></li>
+          </ul>
+        </div>
+        <div class="role" role="tabpanel" id="rp-web" aria-labelledby="tab-web">
+          <div class="role-l"><h3>Desarrollo web</h3><p>Llevo una idea desde el boceto hasta el sitio publicado, pensado primero para el celular.</p><ul class="stack"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Node.js</li><li>Flask</li><li>FastAPI</li><li>Cloudflare</li><li>Netlify</li><li>Git</li></ul><a class="btn btn--ink" href="mailto:juliomarianocampuzano@gmail.com?subject=Propuesta%3A%20puesto%20de%20desarrollo%20web" data-en="mailto:juliomarianocampuzano@gmail.com?subject=Opportunity%3A%20web%20developer%20role">Escribirme por este puesto <svg aria-hidden="true"><use href="#i-ar"/></svg></a></div>
+          <ul class="proofs">
+            <li><a class="proof" href="https://www.amin.com.py" target="_blank" rel="noopener"><span class="st st--on">En uso</span><b>Bot Amin</b><span class="px">Asistente de ventas en amin.com.py: recomienda productos del catálogo y pasa el pedido a WhatsApp.</span><span class="go">Verlo en vivo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></li>
+            <li><a class="proof" href="https://med3d.netlify.app" target="_blank" rel="noopener"><span class="st st--on">En uso</span><b>M3DINA</b><span class="px">Web con panel de administración, editor de fotos en el navegador y 50 pruebas automáticas.</span><span class="go">Verlo en vivo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></li>
+            <li><a class="proof" href="https://llego-7zo.pages.dev/es/" target="_blank" rel="noopener"><span class="st st--mvp">MVP</span><b>Llegó</b><span class="px">Confirma si una transferencia entró. Motor con 286 casos de prueba y demo en vivo.</span><span class="go">Verlo en vivo <svg aria-hidden="true"><use href="#i-ar"/></svg></span></a></li>
+          </ul>
+        </div>
       </div>
     </div>
-    <div class="cvcard rv">
-      <dl>
-        <div class="row"><dt>Puestos</dt><dd>Automatización con IA, análisis de datos y desarrollo web.</dd></div>
-        <div class="row"><dt>Datos</dt><dd>Python, pandas, SQL, PostgreSQL, Power BI, DAX, Excel y ETL.</dd></div>
-        <div class="row"><dt>Desarrollo e IA</dt><dd>JavaScript, TypeScript, Next.js, React, Node.js, Flask, FastAPI, WebGL, WebCodecs, ONNX, Supabase, Netlify Functions, Docker, n8n, APIs REST, RAG y Ollama.</dd></div>
-        <div class="row"><dt>Experiencia</dt><dd>
-          <span class="job"><b>Datos y automatización, independiente</b><i>2024 a hoy</i></span>
-          <span class="job"><b>Analista de datos logístico, New Line (Italia)</b><i>2023 a 2024</i></span>
-          <span class="job"><b>Auxiliar del Fiscal, Tribunal de Cuentas de Misiones</b><i>2014 a 2022</i></span>
-        </dd></div>
-        <div class="row"><dt>Formación</dt><dd>Ingeniería en Inteligencia Artificial, en curso. Data Analyst y AI Automation en Coderhouse.</dd></div>
-        <div class="row"><dt>Idiomas</dt><dd>Español nativo, inglés B2 e italiano B1.</dd></div>
-        <div class="row"><dt>Ubicación</dt><dd>Posadas, Argentina. Ciudadanía argentina e italiana.</dd></div>
-      </dl>
+
+    <div class="path">
+      <div class="path-jobs rv">
+        <h3>Experiencia</h3>
+        <ol>
+          <li><span class="when">2024 a hoy</span><b>Datos y automatización, independiente</b><p>ETL, reportes y aplicaciones para procesos comerciales y administrativos.</p></li><li><span class="when">2023 a 2024</span><b>Analista de datos logístico, New Line (Italia)</b><p>Analicé compras, más vendidos y faltantes de stock para orientar las compras.</p></li><li><span class="when">2014 a 2022</span><b>Auxiliar del Fiscal, Tribunal de Cuentas de Misiones</b><p>Revisé más de 200 rendiciones por mes y armé dos tableros de seguimiento.</p></li>
+        </ol>
+      </div>
+      <div class="path-edu rv">
+        <h3>Formación</h3>
+        <ul>
+          <li><b>Ingeniería en Inteligencia Artificial</b><span>En curso</span></li><li><b>Coderhouse: Data Analyst · AI Automation</b><span>Finalizados</span></li><li><b>Coderhouse: Data Science</b><span>En curso</span></li><li><b>Martillero y Corredor Público e Inmobiliario, Universidad Siglo 21</b><span>Promedio 9,32</span></li><li><b>Contador Público, Universidad Gastón Dachary</b><span>2 años cursados</span></li>
+        </ul>
+        <a class="path-code" href="#codigo">Ver mi código con pruebas automáticas <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+      </div>
+    </div>
+
+    <div class="talent-end rv">
+      <div><h3>¿Hablamos 20 minutos?</h3><p>Contame el puesto y te respondo con ejemplos de lo que ya hice que se parezca.</p></div>
+      <div class="talent-end-cta">
+        <a class="btn btn--ink" href="mailto:juliomarianocampuzano@gmail.com?subject=Propuesta%20laboral" data-en="mailto:juliomarianocampuzano@gmail.com?subject=Job%20opportunity">Escribime por email <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
+        <a class="btn btn--soft" href="https://wa.me/5493764148342" data-wa data-text="Hola Mariano, te escribo por una propuesta de trabajo."><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      </div>
     </div>
   </div>
 </section>
+<!--/RECLUTADORES-->
 
 <!-- =============== CÓDIGO ABIERTO · bento oscuro con brillo =============== -->
 <section class="lab" id="codigo" aria-labelledby="t-lab">
@@ -867,7 +922,6 @@ Movida: #1 Revisar facturas (hoy)<u></u></code></div>
   </div>
 </section>
 
-<!--RECLUTADORES:INICIO--><section class="sec deep" id="reclutadores" aria-labelledby="t-rec"><div class="wrap"><div class="sechead"><h2 class="h2" id="t-rec" data-fx="wipe">¿Buscás a alguien que automatice con IA?</h2><p class="lead rv">Además de trabajar con clientes, estoy abierto a sumarme a un equipo. Combino análisis de datos, automatización con IA y desarrollo web, con ocho años controlando gasto público y experiencia en logística y contabilidad.</p></div><div class="pr"><article class="pc rv-3d"><div><h3>Qué puedo hacer en tu equipo</h3><p class="fit">Automatización, datos e IA aplicada a procesos reales.</p></div><ul><li>Automatizar procesos repetitivos con Python, n8n y APIs</li><li>Construir paneles e informes con SQL, Power BI y Python</li><li>Armar asistentes y flujos con IA que se pueden controlar</li></ul></article><article class="pc rv-3d"><div><h3>Cómo trabajo</h3><p class="fit">Primero entiendo el proceso, después lo automatizo.</p></div><ul><li>Muestro el resultado funcionando antes de explicarlo</li><li>Documento y dejo controles para que nada falle en silencio</li><li>Trabajo en español, inglés e italiano</li></ul></article><article class="pc feat rv-3d"><div><h3>Hablemos</h3><p class="fit">Italia y Argentina · remoto · ciudadano argentino e italiano (UE).</p></div><ul><li>LinkedIn: juliomcampuzano</li><li>GitHub: juliomarianocampuzano-git</li><li>Escribime y te respondo en el día</li></ul><a class="btn btn--ink btn--sm" href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener">Ver LinkedIn</a> <a class="btn btn--soft btn--sm" href="portfolio/CV_Julio_Campuzano_ES.pdf" download>Descargar CV</a> <a class="btn btn--soft btn--sm" href="mailto:juliomarianocampuzano@gmail.com">Escribirme</a></article></div></div></section><!--/RECLUTADORES-->
 <!-- =============== SERVICIOS · capítulos con viñeta fijada =============== -->
 <section class="sec" id="servicios" aria-labelledby="t-serv">
   <div class="wrap">
@@ -1227,7 +1281,7 @@ Movida: #1 Revisar facturas (hoy)<u></u></code></div>
   <div class="wrap">
     <div class="frow">
       <div><h4>Mariano Campuzano</h4><p>Automatización con IA y diseño web.<br>Posadas, Misiones, Argentina.</p></div>
-      <nav aria-label="Pie"><h4>Secciones</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#diagnostico">Diagnóstico</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#sitios">Sitios web</a></li><li><a href="#perfil">Perfil y CV</a></li><li><a href="portfolio/">Portfolio completo</a></li><li><a href="portfolio/sitios/">Sitios web demo</a></li><li><a href="#propuestas">Propuestas</a></li><li><a href="#faq">Dudas</a></li></ul></nav>
+      <nav aria-label="Pie"><h4>Secciones</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#diagnostico">Diagnóstico</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#sitios">Sitios web</a></li><li><a href="#perfil">Para reclutadores</a></li><li><a href="portfolio/">Portfolio completo</a></li><li><a href="portfolio/sitios/">Sitios web demo</a></li><li><a href="#propuestas">Propuestas</a></li><li><a href="#faq">Dudas</a></li></ul></nav>
       <div><h4>Contacto</h4><ul><li><a href="mailto:juliomarianocampuzano@gmail.com">juliomarianocampuzano@gmail.com</a></li><li><a href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener me">LinkedIn</a> · <a href="https://github.com/juliomarianocampuzano-git" target="_blank" rel="noopener me">GitHub</a></li><li><a href="portfolio/CV_Julio_Campuzano_ES.pdf" target="_blank" rel="noopener">CV (ES)</a> · <a href="portfolio/Resume_Julio_Campuzano_EN.pdf" target="_blank" rel="noopener">Resume (EN)</a></li><li><a data-wa href="https://wa.me/5493764148342">WhatsApp +54 9 3764 14-8342</a></li><li>ES · IT · EN</li></ul></div>
     </div>
     <div class="word" aria-hidden="true" id="word">Mariano Campuzano</div>
@@ -1247,8 +1301,8 @@ Movida: #1 Revisar facturas (hoy)<u></u></code></div>
 <script src="assets/libs/ScrollTrigger.min.js" defer></script>
 <script src="assets/libs/lenis.min.js" defer></script>
 <script src="assets/js/topo.js?v=7" defer></script>
-<script src="assets/js/i18n.js?v=9" defer></script>
-<script src="assets/js/app.js?v=15" defer></script>
+<script src="assets/js/i18n.js?v=10" defer></script>
+<script src="assets/js/app.js?v=16" defer></script>
 <script src="assets/libs/confetti.min.js" defer></script>
 <script src="assets/js/fx.js?v=13" defer></script>
 <script src="assets/js/botdemo.js?v=9" defer></script>
