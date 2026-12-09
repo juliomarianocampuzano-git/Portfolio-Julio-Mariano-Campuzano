@@ -30,6 +30,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Iglesia El Faro, sitio web con página de la Fundación | - | Sitio web de Iglesia El Faro, en Itaembé Miní (Posadas), con una segunda página para la Fundación Reto a la Vida. Pensado para que quien llega por primera vez entienda qué es la comunidad, cuándo ir y cómo sumarse o pedir ayuda. |
 | M3DINA Studio 3D AI | - | Estudio de escritorio para un emprendimiento de impresión 3D: crear o traer una pieza, arreglarla, cotizarla y prepararla para imprimir en las dos impresoras del taller. |
 | PólizaFlow, renovación de pólizas | - | Demo comercial de un portal para renovar pólizas de un convenio odontológico: del primer recordatorio a la póliza pagada y conciliada, con asistente virtual en italiano. |
 | MisFacturas | - | App para no olvidarte de pagar las facturas: cargás tus servicios, te avisa cuándo vencen y te lleva directo al sitio oficial o a tu billetera para pagar. |
