@@ -14,7 +14,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 ## 👋 ¿Sos reclutador? / Hiring?
 
-**Datos · Automatización con IA · Desarrollo web** — remoto, desde Argentina. Ciudadanía **italiana (UE)** y argentina: sin visa para trabajar en la Unión Europea. Español nativo, inglés B2, italiano B1.
+**Datos · Automatización con IA · Desarrollo web** — remoto, desde Argentina. Ciudadanía **italiana (UE)** y argentina: sin visa para trabajar en la Unión Europea. Español nativo, inglés B2, italiano B1. Nivel **junior intermedio**, con muchas ganas de aprender.
 
 | | |
 | --- | --- |

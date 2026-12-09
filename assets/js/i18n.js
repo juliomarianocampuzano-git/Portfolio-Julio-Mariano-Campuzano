@@ -6,6 +6,9 @@
 (function(){
 'use strict';
 var T={
+"Nivel":["Level","Livello"],
+"Junior intermedio":["Junior–intermediate","Junior–intermedio"],
+"Con muchas ganas de aprender y crecer en equipo":["Eager to learn and grow with a team","Con tanta voglia di imparare e crescere in squadra"],
 "Julio Mariano Campuzano | Automatización con IA, datos y web":["Julio Mariano Campuzano | AI automation, data and web", "Julio Mariano Campuzano | Automazione con IA, dati e web"],
 "Julio Mariano Campuzano: automatización con IA, análisis de datos y sitios web desde Posadas, Misiones. 62 proyectos, 31 sitios de muestra y CV. Diagnóstico gratis.":["Julio Mariano Campuzano: AI automation, data analysis and websites from Posadas, Argentina. 62 projects, 31 sample websites and résumé. Free assessment.", "Julio Mariano Campuzano: automazione con IA, analisi dei dati e siti web da Posadas, Argentina. 62 progetti, 31 siti di esempio e CV. Diagnosi gratuita."],
 "Saltar al contenido":["Skip to content","Vai al contenuto"],

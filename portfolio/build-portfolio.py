@@ -121,8 +121,8 @@ def build_index(lang):
                 ('I combine junior Python, SQL and automation development with experience','I combine data analysis, AI automation and web design with experience'),
                 ('<li>Ingeniería en Inteligencia Artificial · En curso</li>','<li>Ingeniería en Inteligencia Artificial</li>'),
                 ('<li>Artificial Intelligence Engineering · In progress</li>','<li>Artificial Intelligence Engineering</li>'),
-                ('Busco oportunidades junior en automatización, IA y análisis de datos','Busco oportunidades en análisis de datos, automatización con IA y diseño web'),
-                ('Seeking junior opportunities in automation, AI and data analysis','Seeking opportunities in data analysis, AI automation and web design'),
+                ('Busco oportunidades junior en automatización, IA y análisis de datos','Mi nivel es junior intermedio y tengo muchas ganas de aprender. Busco oportunidades en análisis de datos, automatización con IA y diseño web'),
+                ('Seeking junior opportunities in automation, AI and data analysis','I am at a junior–intermediate level and eager to learn. Seeking opportunities in data analysis, AI automation and web design'),
                 ('<span>n8n</span><span>RAG</span><span>APIs REST</span><span>PostgreSQL</span><span>Supabase</span>','<span>Automatización con IA</span><span>Diseño web</span><span>Dashboards</span>')]:
         tail=tail.replace(a,b)
     tail=tail.replace('<li>Coderhouse: Data Analyst y AI Automation · Finalizados</li>','<li>Data Analyst y Automatización con IA</li>').replace('<li>Coderhouse: Data Analyst &amp; AI Automation · Completed</li>','<li>Data Analyst &amp; AI automation</li>')
