@@ -1,7 +1,7 @@
 [
   {
     "slug": "autojobhunter-v2",
-    "titulo": "AutoJobHunter v2",
+    "titulo": "Buscador de Empleo Remoto Internacional",
     "tag": "Herramienta",
     "lead": "App de escritorio para buscar empleo remoto internacional con doble ciudadanía italiana y argentina: encuentra ofertas recientes, adapta el CV a cada una y deja la postulación lista para revisar.",
     "desafio": "Postularse a ofertas remotas en Europa, EE. UU. y LATAM implica revisar muchas bolsas a mano, descartar las que piden ciudadanía estadounidense o presencialidad y reescribir el CV y la carta para cada aviso, sin pagar APIs de IA.",
@@ -11,8 +11,12 @@
     "url": null,
     "texto_boton": "Ver el código",
     "visibilidad": "private",
-    "repo_url": "https://github.com/juliomarianocampuzano-git/autojobhunter-v2",
-    "fecha": "2026-12-15"
+    "repo_url": null,
+    "fecha": "2026-12-15",
+    "barra": "buscador de empleo remoto",
+    "solo_vitrina": true,
+    "img_web": "assets/img/proyectos/autojobhunter-v2-web.jpg",
+    "img_movil": "assets/img/proyectos/autojobhunter-v2-movil.jpg"
   },
   {
     "slug": "iglesia-el-faro-sitio-web-con-pagina-de-la-fundacion",
