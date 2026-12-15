@@ -242,16 +242,16 @@ if(G&&ST&&!RM){
 (function(){
   var f=$('#rango');if(!f)return;
   var res=$('#result'),txt=$('#rango-text'),cta=$('#rango-cta'),state={rubro:'',need:'',x:[]},busy=0;
-  var LAB={web1:'Una web de una página',web2:'Un sitio de varias secciones',tienda:'Una tienda o catálogo',bot:'Un asistente de WhatsApp',app:'Automatizar procesos o un panel',nose:'Todavía no sé'};
+  var LAB={web1:'Una web de una página',web2:'Un sitio de varias secciones',tienda:'Una tienda o catálogo',bot:'Un asistente de WhatsApp',voz:'Recepción IA / Voz 24/7',app:'Automatizar procesos o un panel',nose:'Todavía no sé'};
   var XL={extraBot:'Asistente de WhatsApp',extraCatalogo:'Catálogo con carrito',extraAnim:'Animaciones a medida',mant:'Mantenimiento mensual'};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function rules(){
     var n=state.need;
     $$('input[name="x"]',f).forEach(function(i){var off=false;
       if(i.value==='extraBot'&&n==='bot')off=true;
-      if(i.value==='extraCatalogo'&&(n==='tienda'||n==='bot'||n==='app'))off=true;
-      if(i.value==='extraAnim'&&(n==='bot'||n==='app'))off=true;
-      if(i.value==='mant'&&(n==='bot'||n==='app'))off=true;
+      if(i.value==='extraCatalogo'&&(n==='tienda'||n==='bot'||n==='voz'||n==='app'))off=true;
+      if(i.value==='extraAnim'&&(n==='bot'||n==='voz'||n==='app'))off=true;
+      if(i.value==='mant'&&(n==='bot'||n==='voz'||n==='app'))off=true;
       i.disabled=off;if(off&&i.checked){i.checked=false;state.x=state.x.filter(function(v){return v!==i.value})}});
   }
   function render(){
@@ -349,36 +349,73 @@ if(FINE&&!RM){
     b.addEventListener('pointerleave',function(){qx(0);qy(0)});
   });
 }
-/* ---------- filtro y plegado de casos en #trabajos (sin borrar ninguno) ---------- */
+/* ---------- filtro por rubro, buscador y plegado de casos en #trabajos (sin borrar ninguno) ---------- */
 (function(){
   var sec=$('#trabajos');if(!sec)return;
   var cards=$$('article.case',sec);if(cards.length<10)return;
   var tabs=$$('.case-tab',sec),countEl=$('#case-count'),moreWrap=$('#case-more'),moreBtn=$('#case-more-btn');
+  var searchEl=$('#case-search'),emptyEl=$('#case-empty'),clearBtn=$('#case-clear');
   var FEATURED={
+    'p-clara-recepcion-24-7':1,'p-whatsapp-doctor':1,'p-multisede-inbox-ia':1,
+    'p-sofia-legal-intake':1,'p-lexnotaria-iuris':1,'p-mesaviva-multilocal':1,
     'p-m3dina-impresiones-web-con-panel-de-administracion':1,
-    'p-zein':1,'p-flowforge':1,'p-atendia':1,
-    'p-bot-amin':1,'p-ai-cyberguard-pro':1
+    'p-zein':1,'p-flowforge':1,'p-atendia':1,'p-bot-amin':1
   };
+  var HEALTH={
+    'p-clara-recepcion-24-7':1,'p-clinicaflow-os':1,'p-multisede-inbox-ia':1,
+    'p-polizaflow':1,'p-agenda-de-pacientes':1,'p-glosario-clinica':1,
+    'p-embudo-comentario-cita':1,'p-calculadora-llamadas-perdidas':1
+  };
+  var LEGAL={
+    'p-lexnotaria-iuris':1,'p-sofia-legal-intake':1,'p-officeskill-studio':1,
+    'p-zein':1,'p-doculector':1,'p-diagnostico-financiero-pyme':1,
+    'p-conciliacion-de-cuentas':1,'p-documentacion-normativa':1,'p-seguimiento-de-operaciones':1
+  };
+  var SALES={
+    'p-whatsapp-doctor':1,'p-matias-media-buyer':1,'p-studiosintetico-ia':1,
+    'p-suite-asistentes-b2b':1,'p-bot-amin':1,'p-calificador-de-leads':1,
+    'p-sprint-cierre-comercial':1,'p-auditoria-procesos-ia':1,'p-revisor-de-mensajes':1,
+    'p-calificacion-de-prospectos':1,'p-atendia':1,'p-calculadora-llamadas-perdidas':1
+  };
+  var COMMERCE={
+    'p-mesaviva-multilocal':1,'p-obercell':1,'p-obermates':1,'p-m3dina-studio-3d':1,
+    'p-m3dina-impresiones-web-con-panel-de-administracion':1,'p-llego':1,
+    'p-sala-de-prensa-hotelera':1,'p-alertas-inmobiliarias-ia':1,'p-control-de-stock':1,
+    'p-gestion-de-importaciones':1,'p-iglesia-el-faro-sitio-web-con-pagina-de-la-fundacion':1
+  };
+  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
   var buckets=cards.map(function(el){
     var id=el.id||'',tagEl=$('.case-tag',el),tag=tagEl?tagEl.textContent.trim().toLowerCase():'';
     var hasBa=!!$('#ba',el);
     var isClient=hasBa||/cliente|client/.test(tag);
-    var isFlag=/estrella|flagship|punta/.test(tag);
+    var isFlag=/estrella|flagship|punta|infraestructura/.test(tag);
     var isFeat=!!FEATURED[id]||hasBa||el.classList.contains('case--hab')||(!id&&isClient);
-    return {el:el,feat:isFeat,client:isClient,flag:isFlag,demo:!isClient&&!isFlag};
+    var isCommerce=!!COMMERCE[id]||hasBa||el.classList.contains('case--hab')||(!id&&isClient);
+    var hay=norm(el.textContent);
+    return {el:el,feat:isFeat,client:isClient,health:!!HEALTH[id],legal:!!LEGAL[id],sales:!!SALES[id],commerce:isCommerce,flag:isFlag,hay:hay};
   });
-  var active='feat';
+  var active='feat',query='';
+  function lang(){return window.__i18n&&window.__i18n.get?window.__i18n.get():'es'}
   function labelCount(shown,total){
-    var lg=window.__i18n&&window.__i18n.get?window.__i18n.get():'es';
+    var lg=lang();
     if(lg==='en')return 'Showing '+shown+' of '+total+' cases';
     if(lg==='it')return 'Mostrati '+shown+' di '+total+' casi';
     return 'Mostrando '+shown+' de '+total+' casos';
   }
+  function syncDynamicTotals(){
+    var n=cards.length,lg=lang();
+    var allTab=tabs.filter(function(t){return t.getAttribute('data-cfilter')==='all'})[0];
+    if(allTab)allTab.textContent=(lg==='en'?'Show all (':lg==='it'?'Vedi tutti (':'Ver todos (')+n+')';
+    if(moreBtn)moreBtn.textContent=(lg==='en'?'Show all '+n+' case studies':lg==='it'?'Mostra tutti i '+n+' casi completi':'Ver los '+n+' casos completos');
+  }
   function apply(mode){
     active=mode;
+    var q=norm(query).trim();
     var shown=0;
     buckets.forEach(function(b){
-      var ok=mode==='all'||(mode==='feat'&&b.feat)||(mode==='client'&&b.client)||(mode==='flag'&&b.flag)||(mode==='demo'&&b.demo);
+      var catOk=q?true:(mode==='all'||(mode==='feat'&&b.feat)||(mode==='client'&&b.client)||(mode==='health'&&b.health)||(mode==='legal'&&b.legal)||(mode==='sales'&&b.sales)||(mode==='commerce'&&b.commerce)||(mode==='flag'&&b.flag));
+      var qOk=!q||b.hay.indexOf(q)!==-1;
+      var ok=catOk&&qOk;
       b.el.classList.toggle('case--folded',!ok);
       b.el.classList.remove('case--first');
       if(ok){
@@ -387,17 +424,22 @@ if(FINE&&!RM){
         $$('.rv,.rv-l,.rv-c,.rv-3d',b.el).forEach(function(n){n.classList.add('in')});
       }
     });
-    tabs.forEach(function(t){t.setAttribute('aria-pressed',String(t.getAttribute('data-cfilter')===mode))});
+    tabs.forEach(function(t){t.setAttribute('aria-pressed',String(!q&&t.getAttribute('data-cfilter')===mode))});
+    syncDynamicTotals();
     if(countEl)countEl.textContent=labelCount(shown,cards.length);
-    if(moreWrap)moreWrap.hidden=(mode==='all'||shown===cards.length);
+    if(emptyEl)emptyEl.hidden=(shown>0);
+    if(moreWrap)moreWrap.hidden=(!!q||mode==='all'||shown===cards.length);
     measureDoc();
     if(ST)ST.refresh();
   }
-  tabs.forEach(function(t){t.addEventListener('click',function(){apply(t.getAttribute('data-cfilter')||'feat')})});
-  if(moreBtn)moreBtn.addEventListener('click',function(){apply('all')});
+  tabs.forEach(function(t){t.addEventListener('click',function(){if(searchEl){searchEl.value='';query=''}apply(t.getAttribute('data-cfilter')||'feat')})});
+  if(searchEl)searchEl.addEventListener('input',function(){query=searchEl.value||'';apply(active)});
+  if(clearBtn)clearBtn.addEventListener('click',function(){if(searchEl)searchEl.value='';query='';apply('all')});
+  if(moreBtn)moreBtn.addEventListener('click',function(){if(searchEl){searchEl.value='';query=''}apply('all')});
+  $$('.lng button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){apply(active)},60)})});
   window.__revealCase=function(target){
     var c=target&&target.closest?target.closest('article.case'):null;
-    if(c&&c.classList.contains('case--folded'))apply('all');
+    if(c&&c.classList.contains('case--folded')){if(searchEl){searchEl.value='';query=''}apply('all')}
   };
   apply('feat');
   if(location.hash&&location.hash.length>1){

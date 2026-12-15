@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<meta name="author" content="Julio Mariano Campuzano" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<title>Atelier Sol — Joyería artesanal</title>
+<meta name="description" content="Joyería de autor hecha a mano en Salta. Oro reciclado, plata 950 y piedras del norte argentino." />
+<meta name="theme-color" content="#f5efe4" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css" />
+<style>
+/* =========================================================
+   ATELIER SOL — marfil, negro carbón y oro. Bodoni de alto
+   contraste. Firma: un "sol" de texto circular que gira con
+   el scroll y se abre como ventana a pantalla completa.
+   ========================================================= */
+:root{
+  --ivory:#f5efe4; --paper:#ece3d3; --noir:#121110; --gold:#b8892b; --sun:#e4b44c; --stone:#7d756a;
+  --display:"Bodoni Moda",Didot,Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--noir);font-family:var(--sans);font-weight:300;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:var(--ivory)}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.d{font-family:var(--display)}
+.lock{overflow:hidden}
+.cap{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase}
+
+/* Texto con brillo de oro (background-clip) — el "barrido de luz" se anima por scroll */
+.gold{background:linear-gradient(100deg,var(--gold) 0%,var(--gold) 38%,#fff4cf 50%,var(--gold) 62%,var(--gold) 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- Preloader: sol que se dibuja ---------- */
+.pre{position:fixed;inset:0;z-index:100;background:var(--noir);display:grid;place-items:center}
+.pre svg{width:min(56vmin,420px);overflow:visible}
+.pre .rays line{stroke:var(--sun);stroke-width:1.2;stroke-linecap:round}
+.pre .core{fill:none;stroke:var(--sun);stroke-width:1.2}
+.pre-txt{position:absolute;bottom:8vh;color:var(--sun)}
+
+/* ---------- Header + menú "pill" (Motion) ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px clamp(16px,4vw,44px)}
+.hdr .logo{font-family:var(--display);font-size:1.5rem;letter-spacing:.02em}
+.hdr .logo i{color:var(--gold)}
+.menu-wrap{justify-self:end;position:relative}
+.menu-pill{position:relative;overflow:hidden;border-radius:26px;background:var(--noir);color:var(--ivory);width:118px;height:46px}
+.menu-btn{position:absolute;top:0;right:0;height:46px;width:118px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;z-index:2}
+.menu-btn b{width:7px;height:7px;border-radius:50%;background:var(--sun)}
+.menu-list{position:absolute;inset:58px 28px 28px;list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+.menu-list a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--display);font-size:2.1rem;font-style:italic;opacity:0}
+.menu-list a span{font-family:var(--sans);font-style:normal;font-size:.7rem;letter-spacing:.2em;color:var(--sun)}
+.hdr-l{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;display:none}
+@media(min-width:800px){.hdr-l{display:block}}
+
+/* ---------- HERO: sol de texto circular ---------- */
+.hero{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center;background:var(--ivory);isolation:isolate} /* fondo propio: el blend "difference" necesita backdrop dentro del pin */
+/* ventana circular: clip-path (paint) en vez de width/height (layout) */
+.sun{position:absolute;inset:0;overflow:hidden;z-index:1;clip-path:circle(min(31vmin,280px) at 50% 50%)}
+.sun img{width:100%;height:100%;object-fit:cover;transform:scale(1.25)}
+.sun-ring{position:absolute;width:min(80vmin,720px);aspect-ratio:1;z-index:2;pointer-events:none}
+.sun-ring text{font-family:var(--sans);font-size:5.2px;letter-spacing:2.6px;text-transform:uppercase;fill:var(--noir)}
+.h-word{position:absolute;z-index:3;font-family:var(--display);font-weight:400;font-size:clamp(4.2rem,17vw,17rem);line-height:.8;letter-spacing:-.04em;mix-blend-mode:difference;color:#fff}
+.h-left{left:clamp(12px,3vw,40px);top:18vh}
+.h-right{right:clamp(12px,3vw,40px);bottom:12vh;font-style:italic}
+.h-sub{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);z-index:3;text-align:center;color:var(--stone);white-space:nowrap}
+
+/* ---------- Manifiesto con barrido de luz ---------- */
+.manifesto{padding:22vh clamp(16px,6vw,90px);text-align:center}
+.manifesto p.big{font-family:var(--display);font-size:clamp(2rem,5.4vw,5.2rem);line-height:1.04;letter-spacing:-.02em;max-width:18ch;margin:22px auto 0}
+.manifesto p.big em{font-style:italic}
+
+/* ---------- Colecciones + preview que sigue al cursor ---------- */
+.cols{padding:10vh clamp(16px,4vw,44px) 18vh;position:relative}
+.cols-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;margin-bottom:6vh;gap:20px}
+.cols-head h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,7vw,6.5rem);line-height:.9}
+.col-row{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:16px;padding:3.2vh 0;border-top:1px solid rgba(18,17,16,.18);position:relative;cursor:pointer}
+.col-row:last-child{border-bottom:1px solid rgba(18,17,16,.18)}
+.col-row h3{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5.6vw,5.4rem);line-height:1;transition:letter-spacing .6s cubic-bezier(.2,.8,.2,1),color .4s}
+.col-row:hover h3{letter-spacing:.04em;font-style:italic;color:var(--gold)}
+.col-row .meta{text-align:right;font-size:.85rem;color:var(--stone)}
+.col-row .mob-img{display:none}
+.cursor-img{position:fixed;left:0;top:0;width:280px;height:360px;pointer-events:none;z-index:40;overflow:hidden;border-radius:140px 140px 4px 4px;opacity:0;transform:scale(.6)}
+.cursor-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.cursor-img img.on{opacity:1}
+@media (hover:none),(max-width:799px){
+  .cursor-img{display:none}
+  .col-row{grid-template-columns:1fr}
+  .col-row .n{display:none}
+  .col-row .meta{text-align:left}
+  .col-row .mob-img{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:120px 120px 4px 4px;margin-top:10px}
+  .col-row .mob-img img{width:100%;height:100%;object-fit:cover}
+}
+
+/* ---------- El taller: cartas que giran en 3D (pin) ---------- */
+.taller{background:var(--noir);color:var(--ivory);height:100svh;display:grid;grid-template-columns:1fr;align-items:center;overflow:hidden;position:relative}
+.steps{position:absolute;left:clamp(16px,4vw,44px);top:14vh;z-index:3;max-width:360px}
+.steps h2{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,5vw,4.6rem);line-height:.95}
+.step-txt{position:relative;height:9.5em;margin-top:4vh;overflow:hidden}
+.step-txt div{position:absolute;inset:0;opacity:0}
+.step-txt b{display:block;font-family:var(--display);font-style:italic;font-weight:400;font-size:1.8rem;color:var(--sun);margin-bottom:8px}
+.step-txt p{color:rgba(245,239,228,.7);line-height:1.6}
+.stage{perspective:1600px;position:absolute;inset:0;display:grid;place-items:center}
+.card{position:absolute;width:min(70vw,380px);aspect-ratio:3/4;border-radius:200px 200px 6px 6px;overflow:hidden;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card figcaption{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.counter{position:absolute;right:clamp(16px,4vw,44px);bottom:6vh;font-family:var(--display);font-size:clamp(4rem,10vw,9rem);line-height:1;color:rgba(245,239,228,.12)}
+@media(min-width:900px){.stage{left:30%}}
+
+/* ---------- Piezas: grilla con tilt 3D ---------- */
+.pieces{padding:18vh clamp(16px,4vw,44px)}
+.pieces h2{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,7vw,6.5rem);line-height:.9;margin-bottom:8vh}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(12px,2.4vw,32px)}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.grid .p:nth-child(3n+2){margin-top:12vh}}
+.p{perspective:900px}
+.p-in{transform-style:preserve-3d;will-change:transform}
+.p-img{aspect-ratio:4/5;overflow:hidden;background:var(--paper);position:relative}
+.p-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.p:hover .p-img img{transform:scale(1.07)}
+.p-glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,244,207,.45),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:soft-light}
+.p:hover .p-glare{opacity:1}
+.p-info{display:flex;justify-content:space-between;margin-top:14px;font-size:.92rem}
+.p-info h3{font-family:var(--display);font-weight:400;font-size:1.25rem}
+.p-info span{color:var(--stone)}
+
+/* ---------- Citas ---------- */
+.citas{background:var(--noir);color:var(--ivory);min-height:100svh;padding:16vh clamp(16px,4vw,44px) 28px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.citas h2{font-family:var(--display);font-weight:400;font-size:clamp(3rem,11vw,10rem);line-height:.84;letter-spacing:-.035em}
+.citas h2 em{font-style:italic}
+.btn-sun{display:inline-grid;place-items:center;width:clamp(140px,16vw,190px);aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--noir);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;margin-top:6vh}
+.c-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-top:8vh;font-size:.95rem}
+.c-info dt{color:var(--sun);margin-bottom:6px}
+.glow{position:absolute;right:-20vmax;top:-20vmax;width:60vmax;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(228,180,76,.35),transparent 60%);pointer-events:none}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:10vh;border-top:1px solid rgba(245,239,228,.2);padding-top:18px;font-size:.78rem;color:rgba(245,239,228,.55)}
+
+@media (prefers-reduced-motion: reduce){ .pre{display:none} *{transition:none!important} }
+</style>
+</head>
+<body class="lock">
+
+<!-- ================= PRELOADER ================= -->
+<div class="pre" aria-hidden="true">
+  <svg viewBox="-60 -60 120 120">
+    <g class="rays"></g>
+    <circle class="core" r="22" />
+  </svg>
+  <p class="pre-txt cap">Fundiendo el oro</p>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr">
+  <a href="#piezas" class="hdr-l">Piezas únicas</a>
+  <a href="#top" class="logo">Atelier <i>Sol</i></a>
+  <div class="menu-wrap">
+    <div class="menu-pill" data-pill>
+      <button class="menu-btn" aria-expanded="false" data-menu>Menú <b></b></button>
+      <ul class="menu-list">
+        <li><a href="#manifiesto">Manifiesto <span>01</span></a></li>
+        <li><a href="#colecciones">Colecciones <span>02</span></a></li>
+        <li><a href="#taller">El taller <span>03</span></a></li>
+        <li><a href="#piezas">Piezas <span>04</span></a></li>
+        <li><a href="#citas">Citas <span>05</span></a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="sun">
+    <img src="https://images.unsplash.com/photo-1673131158657-4404fd1f041a?auto=format&fit=crop&w=1800&q=85" alt="Anillos y collar de oro apoyados sobre una piedra" width="1800" height="1800" fetchpriority="high" />
+  </div>
+  <svg class="sun-ring" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0" /></defs>
+    <text><textPath href="#circ" textLength="548" lengthAdjust="spacing">Joyería de autor · Hecho a mano en Salta · Oro reciclado · Plata 950 · Piedras del norte ·</textPath></text>
+  </svg>
+  <h1 class="h-word h-left">Atelier</h1>
+  <p class="h-word h-right" aria-hidden="true">Sol</p>
+  <p class="h-sub cap">Est. 2011 · Salta, Argentina</p>
+</section>
+
+<!-- ================= MANIFIESTO ================= -->
+<section class="manifesto" id="manifiesto">
+  <p class="cap" style="color:var(--gold)">Manifiesto</p>
+  <p class="big gold sweep">Cada pieza se funde una sola vez. No hay moldes que se repitan, ni <em>dos soles</em> iguales.</p>
+</section>
+
+<!-- ================= COLECCIONES ================= -->
+<section class="cols" id="colecciones">
+  <div class="cols-head">
+    <h2 class="split">Colecciones</h2>
+    <p class="cap" style="color:var(--stone)">04 series vivas</p>
+  </div>
+  <div class="col-list">
+    <article class="col-row" data-img="0"><span class="n cap">01</span><h3>Solsticio</h3><p class="meta">Oro 18k · anillos y aros</p><div class="mob-img"><img src="https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?auto=format&fit=crop&w=1000&q=80" alt="Dos alianzas de oro entrelazadas" loading="lazy" width="1000" height="625" /></div></article>
+    <article class="col-row" data-img="1"><span class="n cap">02</span><h3>Eclipse</h3><p class="meta">Oro y ónix · edición limitada</p><div class="mob-img"><img src="https://images.unsplash.com/photo-1784822041171-13e87aebc1bf?auto=format&fit=crop&w=1000&q=80" alt="Dos anillos de oro sobre superficie oscura reflectante" loading="lazy" width="1000" height="625" /></div></article>
+    <article class="col-row" data-img="2"><span class="n cap">03</span><h3>Raíz</h3><p class="meta">Cadenas forjadas a mano</p><div class="mob-img"><img src="https://images.unsplash.com/photo-1611107683227-e9060eccd846?auto=format&fit=crop&w=1000&q=80" alt="Cadena de oro sobre superficie blanca" loading="lazy" width="1000" height="625" /></div></article>
+    <article class="col-row" data-img="3"><span class="n cap">04</span><h3>Altiplano</h3><p class="meta">Plata 950 · piedras del norte</p><div class="mob-img"><img src="https://images.unsplash.com/photo-1603561596973-8166e9e089d1?auto=format&fit=crop&w=1000&q=80" alt="Anillo de oro con piedra violeta" loading="lazy" width="1000" height="625" /></div></article>
+  </div>
+  <div class="cursor-img" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1622398925373-3f91b1e275f5?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" />
+    <img src="https://images.unsplash.com/photo-1784822041171-13e87aebc1bf?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" />
+    <img src="https://images.unsplash.com/photo-1611107683227-e9060eccd846?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" />
+    <img src="https://images.unsplash.com/photo-1603561596973-8166e9e089d1?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy" />
+  </div>
+</section>
+
+<!-- ================= EL TALLER (pin + flip 3D) ================= -->
+<section class="taller" id="taller">
+  <div class="steps">
+    <p class="cap" style="color:var(--sun)">El taller</p>
+    <h2>Tres gestos,<br/><em>cero atajos.</em></h2>
+    <div class="step-txt">
+      <div><b>I · Calado</b><p>Serrucho de joyero, hoja de 0,2 mm. Cada curva se corta a pulso sobre la bigornia.</p></div>
+      <div><b>II · Engarce</b><p>La piedra se asienta a mano, garra por garra, bajo la lupa frontal.</p></div>
+      <div><b>III · Pulido</b><p>Doce pasadas, de la lija al fieltro. El brillo final lleva una tarde entera.</p></div>
+    </div>
+  </div>
+  <div class="stage">
+    <figure class="card"><img src="https://images.unsplash.com/photo-1786840320410-a7bec09c393c?auto=format&fit=crop&w=900&q=80" alt="Joyero cortando un anillo con serrucho en el banco de trabajo" loading="lazy" width="900" height="1200" /><figcaption class="cap">Calado</figcaption></figure>
+    <figure class="card"><img src="https://images.unsplash.com/photo-1772470091578-534d72103823?auto=format&fit=crop&w=900&q=80" alt="Artesano ajustando su lupa frontal en el taller" loading="lazy" width="900" height="1200" /><figcaption class="cap">Engarce</figcaption></figure>
+    <figure class="card"><img src="https://images.unsplash.com/photo-1772442125267-7640b4b5f2fe?auto=format&fit=crop&w=900&q=80" alt="Mujer trabajando una joya en el banco de joyero" loading="lazy" width="900" height="1200" /><figcaption class="cap">Pulido</figcaption></figure>
+  </div>
+  <p class="counter"><span class="cnt">I</span>/III</p>
+</section>
+
+<!-- ================= PIEZAS ================= -->
+<section class="pieces" id="piezas">
+  <h2 class="split">Piezas<br/><em>disponibles</em></h2>
+  <div class="grid">
+    <article class="p"><div class="p-in"><div class="p-img"><img src="https://images.unsplash.com/photo-1598560917807-1bae44bd2be8?auto=format&fit=crop&w=900&q=80" alt="Anillo de oro sobre superficie blanca" loading="lazy" width="900" height="1125" /><span class="p-glare"></span></div><div class="p-info"><h3>Anillo Mediodía</h3><span>USD 620</span></div></div></article>
+    <article class="p"><div class="p-in"><div class="p-img"><img src="https://images.unsplash.com/photo-1611955167811-4711904bb9f8?auto=format&fit=crop&w=900&q=80" alt="Anillo de oro con diamantes sobre textil blanco" loading="lazy" width="900" height="1125" /><span class="p-glare"></span></div><div class="p-info"><h3>Anillo Cenit</h3><span>USD 1.480</span></div></div></article>
+    <article class="p"><div class="p-in"><div class="p-img"><img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?auto=format&fit=crop&w=900&q=80" alt="Collar con dije dorado y plateado" loading="lazy" width="900" height="1125" /><span class="p-glare"></span></div><div class="p-info"><h3>Dije Ocaso</h3><span>USD 540</span></div></div></article>
+    <article class="p"><div class="p-in"><div class="p-img"><img src="https://images.unsplash.com/photo-1631982690223-8aa4be0a2497?auto=format&fit=crop&w=900&q=80" alt="Tres anillos de oro en una caja blanca" loading="lazy" width="900" height="1125" /><span class="p-glare"></span></div><div class="p-info"><h3>Trío Alba</h3><span>USD 890</span></div></div></article>
+    <article class="p"><div class="p-in"><div class="p-img"><img src="https://images.unsplash.com/photo-1626784215021-2e39ccf971cd?auto=format&fit=crop&w=900&q=80" alt="Anillos de oro y plata sobre superficie negra" loading="lazy" width="900" height="1125" /><span class="p-glare"></span></div><div class="p-info"><h3>Par Equinoccio</h3><span>USD 760</span></div></div></article>
+    <article class="p"><div class="p-in"><div class="p-img"><img src="https://images.unsplash.com/photo-1585960622850-ed33c41d6418?auto=format&fit=crop&w=900&q=80" alt="Mujer con remera blanca usando un collar de oro" loading="lazy" width="900" height="1125" /><span class="p-glare"></span></div><div class="p-info"><h3>Cadena Luz</h3><span>USD 410</span></div></div></article>
+  </div>
+</section>
+
+<!-- ================= CITAS ================= -->
+<section class="citas" id="citas">
+  <span class="glow"></span>
+  <div>
+    <p class="cap" style="color:var(--sun)">Citas privadas</p>
+    <h2 class="split">Diseñemos<br/>tu <em>pieza</em>.</h2>
+    <a href="https://wa.me/5493764148342?text=Hola%20Mariano%2C%20vi%20el%20sitio%20de%20muestra%20%C2%ABAtelier%20Sol%C2%BB%20y%20quiero%20uno%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn-sun" data-magnet>Pedir cita</a>
+  </div>
+  <div>
+    <dl class="c-info">
+      <div><dt>Taller</dt><dd>Caseros 820, Salta capital</dd></div>
+      <div><dt>Horario</dt><dd>Mar a Sáb · 10 a 19 h, con cita</dd></div>
+      <div><dt>Encargos</dt><dd>Alianzas y piezas a medida: 4–6 semanas</dd></div>
+    </dl>
+    <footer class="foot"><span>© Atelier Sol</span><span>Fotos: Unsplash</span></footer>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@14.11.1/dist/motion.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
+const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const { animate } = Motion; // Motion vanilla: menú y preview con física de resorte
+
+// Rayos del sol del preloader (generados)
+const rays = $(".pre .rays");
+for (let i = 0; i < 24; i++) {
+  const a = (i / 24) * Math.PI * 2, l = i % 2 ? 34 : 44;
+  rays.insertAdjacentHTML("beforeend", `<line x1="${Math.cos(a) * 28}" y1="${Math.sin(a) * 28}" x2="${Math.cos(a) * l}" y2="${Math.sin(a) * l}"/>`);
+}
+
+let lenis = null;
+let booted = false; // matchMedia re-ejecuta al cruzar breakpoints: scroll suave y preloader sólo una vez
+gsap.matchMedia().add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 900px)" }, (ctx) => {
+  const { motion, desktop } = ctx.conditions;
+  if (!motion) { $(".pre")?.remove(); document.body.classList.remove("lock"); gsap.set(".step-txt div:first-child", { opacity: 1 }); return; }
+  const first = !booted; booted = true;
+
+  if (first) {
+  lenis = new Lenis({ lerp: 0.085, anchors: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+  }
+
+  if (first) {
+  // ---------- 1. PRELOADER: el sol se dibuja, gira y se vuelve el hero ----------
+  gsap.timeline({ onComplete: () => { $(".pre")?.remove(); document.body.classList.remove("lock"); lenis.start(); ScrollTrigger.refresh(); } })
+    .from(".pre .core", { drawSVG: "0%", duration: 1.3, ease: "power2.inOut" })
+    .from(".pre .rays line", { drawSVG: "0%", duration: .6, stagger: { each: .03, from: "random" }, ease: "power2.out" }, .4)
+    .to(".pre .rays", { rotation: 180, transformOrigin: "50% 50%", duration: 2.4, ease: "power2.inOut" }, .4)
+    .to(".pre-txt", { autoAlpha: 0, duration: .3 }, 2.2)
+    .to(".pre .rays line", { drawSVG: "100% 100%", duration: .5, stagger: .01 }, 2.3)
+    .to(".pre .core", { scale: 30, transformOrigin: "50% 50%", fill: "#e4b44c", duration: 1, ease: "expo.in" }, 2.5)
+    .to(".pre", { autoAlpha: 0, duration: .5 }, 3.3)
+    .from(".sun", { clipPath: "circle(0px at 50% 50%)", duration: 1.6, ease: "expo.out" }, 3.3)
+    .from(".sun img", { scale: 2, duration: 2, ease: "expo.out" }, 3.3)
+    .from(".sun-ring", { rotation: -120, scale: .6, autoAlpha: 0, duration: 1.8, ease: "expo.out" }, 3.4)
+    .from(".h-left", { xPercent: -60, autoAlpha: 0, duration: 1.4, ease: "expo.out" }, 3.6)
+    .from(".h-right", { xPercent: 60, autoAlpha: 0, duration: 1.4, ease: "expo.out" }, 3.6)
+    .from(".h-sub", { autoAlpha: 0, y: 14, duration: .8 }, 4.1);
+
+  }
+  // anillo de texto: giro perpetuo + giro extra por scroll
+  const spin = gsap.to(".sun-ring", { rotation: "+=360", duration: 40, ease: "none", repeat: -1 });
+
+  // ---------- 2. HERO: pin; el sol se abre como ventana a pantalla completa ----------
+  gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=180%", pin: true, scrub: 1, onUpdate: (s) => spin.timeScale(1 + s.getVelocity() / 300) } })
+    // fromTo + immediateRender:false → el scroll no hereda los estados iniciales del intro
+    .fromTo(".sun", { clipPath: "circle(min(31vmin,280px) at 50% 50%)" }, { clipPath: "circle(75% at 50% 50%)", ease: "power2.inOut", immediateRender: false }, 0)
+    .fromTo(".sun img", { scale: 1.25 }, { scale: 1, ease: "power2.inOut", immediateRender: false }, 0)
+    .fromTo(".sun-ring", { scale: 1, autoAlpha: 1 }, { scale: 2.6, autoAlpha: 0, ease: "power2.in", immediateRender: false }, 0)
+    .fromTo(".h-left", { xPercent: 0, autoAlpha: 1 }, { xPercent: -120, ease: "power2.in", immediateRender: false }, 0)
+    .fromTo(".h-right", { xPercent: 0, autoAlpha: 1 }, { xPercent: 120, ease: "power2.in", immediateRender: false }, 0)
+    .fromTo(".h-sub", { autoAlpha: 1 }, { autoAlpha: 0, duration: .2, immediateRender: false }, 0);
+
+  // ---------- 3. MANIFIESTO: barrido de luz sobre el oro (scrub) ----------
+  gsap.fromTo(".sweep", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", ease: "none", scrollTrigger: { trigger: ".manifesto", start: "top 75%", end: "bottom 35%", scrub: true } });
+  gsap.from(".sweep", { y: 60, autoAlpha: 0, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".manifesto", start: "top 70%" } });
+
+  // ---------- 4. Titulares y filas con entrada escalonada ----------
+  $$(".split").forEach((h) => {
+    const s = SplitText.create(h, { type: "lines,words,chars", mask: "lines" }); // words: evita cortar palabras al medio
+    gsap.from(s.chars, { yPercent: 105, stagger: .025, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%" } });
+  });
+  gsap.from(".col-row", { y: 80, autoAlpha: 0, stagger: .1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".col-list", start: "top 80%" } });
+
+  // ---------- 5. EL TALLER: cartas que voltean en 3D, una por paso ----------
+  const cards = $$(".card"), txt = $$(".step-txt div"), roman = ["I", "II", "III"];
+  gsap.set(cards, { rotationY: -180, z: -200, autoAlpha: 0 });
+  gsap.set(txt, { yPercent: 100 });
+  const tt = gsap.timeline({ scrollTrigger: { trigger: ".taller", start: "top top", end: desktop ? "+=260%" : "+=220%", pin: true, scrub: 1 } });
+  cards.forEach((c, i) => {
+    tt.to(c, { rotationY: 0, z: 0, autoAlpha: 1, rotationZ: (i - 1) * 4, duration: 1, ease: "power3.out" }, i * 1.2)
+      .to(txt[i], { yPercent: 0, opacity: 1, duration: .5 }, i * 1.2 + .2)
+      .call(() => ($(".cnt").textContent = roman[i]), null, i * 1.2 + .3);
+    if (i > 0) {
+      tt.to(cards[i - 1], { x: desktop ? -60 * i : -18 * i, scale: .9, filter: "brightness(.5)", duration: 1 }, i * 1.2)
+        .to(txt[i - 1], { yPercent: -100, opacity: 0, duration: .5 }, i * 1.2);
+    }
+  });
+
+  // ---------- 6. PIEZAS: entrada + tilt 3D con brillo (pointer) ----------
+  gsap.from(".p", { y: 120, autoAlpha: 0, rotationX: 25, transformPerspective: 900, stagger: { each: .1, grid: "auto" }, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: ".grid", start: "top 80%" } });
+  $$(".p").forEach((p) => {
+    const inner = $(".p-in", p);
+    const rx = gsap.quickTo(inner, "rotationX", { duration: .6, ease: "power3" }), ry = gsap.quickTo(inner, "rotationY", { duration: .6, ease: "power3" });
+    p.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      ry((x - .5) * 16); rx((.5 - y) * 12);
+      p.style.setProperty("--gx", x * 100 + "%"); p.style.setProperty("--gy", y * 100 + "%");
+    });
+    p.addEventListener("pointerleave", () => { rx(0); ry(0); });
+  });
+
+  // ---------- 7. CITAS ----------
+  gsap.fromTo(".glow", { scale: .4 }, { scale: 1.4, ease: "none", scrollTrigger: { trigger: ".citas", start: "top bottom", end: "bottom bottom", scrub: true } });
+  $$("[data-magnet]").forEach((el) => {
+    const xTo = gsap.quickTo(el, "x", { duration: .8, ease: "elastic.out(1,.35)" }), yTo = gsap.quickTo(el, "y", { duration: .8, ease: "elastic.out(1,.35)" });
+    el.addEventListener("pointermove", (e) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .4); yTo((e.clientY - r.top - r.height / 2) * .4); });
+    el.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
+  });
+});
+
+// ---------- PREVIEW que sigue al cursor (Motion springs) ----------
+const prev = $(".cursor-img"), prevImgs = $$(".cursor-img img");
+if (matchMedia("(hover:hover) and (min-width:800px)").matches) {
+  let px = 0, py = 0;
+  addEventListener("pointermove", (e) => {
+    px = e.clientX - 140; py = e.clientY - 180;
+    animate(prev, { x: px, y: py }, { type: "spring", stiffness: 160, damping: 20 });
+  });
+  $$(".col-row").forEach((row) => {
+    row.addEventListener("pointerenter", () => {
+      prevImgs.forEach((im, i) => im.classList.toggle("on", i === +row.dataset.img));
+      animate(prev, { opacity: 1, scale: 1, rotate: (Math.random() - .5) * 10 }, { type: "spring", stiffness: 260, damping: 18 });
+    });
+    row.addEventListener("pointerleave", () => animate(prev, { opacity: 0, scale: .6 }, { duration: .25 }));
+  });
+}
+
+// ---------- MENÚ "pill" que se expande (Motion) ----------
+const pill = $("[data-pill]"), btn = $("[data-menu]"), links = $$(".menu-list a");
+let open = false;
+const toggle = (state) => {
+  open = state ?? !open;
+  btn.setAttribute("aria-expanded", open);
+  const w = Math.min(innerWidth - 32, 380);
+  animate(pill, open ? { width: w, height: 420, borderRadius: 18 } : { width: 118, height: 46, borderRadius: 26 }, { type: "spring", stiffness: 210, damping: 24 });
+  links.forEach((a, i) => animate(a, open ? { opacity: 1, y: [20, 0] } : { opacity: 0 }, { delay: open ? .15 + i * .05 : 0, duration: .4 }));
+  btn.firstChild.textContent = open ? "Cerrar " : "Menú ";
+  lenis && (open ? lenis.stop() : lenis.start());
+};
+btn.addEventListener("click", () => toggle());
+links.forEach((a) => a.addEventListener("click", () => toggle(false)));
+addEventListener("keydown", (e) => e.key === "Escape" && open && toggle(false));
+</script>
+
+<style>
+#jmc-pill{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:9999;display:flex;gap:10px;align-items:center;white-space:nowrap;background:#16110e;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 7px 7px 14px;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .3s}
+#jmc-pill b{background:#FF6B2C;color:#fff;border-radius:99px;padding:7px 11px;font-weight:700}
+#jmc-pill:hover b{background:#ff8a55}
+#jmc-pill i{font-style:normal}
+@media(max-width:520px){#jmc-pill i{display:none}}
+@media print{#jmc-pill{display:none}}
+</style>
+<a id="jmc-pill" href="../../index.html#sitios" aria-label="Sitio de muestra con negocio ficticio, hecho por Mariano Campuzano. Volver al portfolio y pedir uno así."><span><i>Sitio de muestra · </i>negocio ficticio<i> · por Mariano Campuzano</i></span><b>Quiero uno así →</b></a>
+</body>
+</html>

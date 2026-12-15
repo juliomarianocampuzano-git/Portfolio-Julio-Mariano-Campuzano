@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<meta name="author" content="Julio Mariano Campuzano" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<title>Estudio Bruma — Fotografía de paisaje</title>
+<meta name="description" content="Fotografía de paisaje en el límite de la visibilidad. Series de niebla, cumbres y lagos. Copias de autor en papel de algodón." />
+<meta name="theme-color" content="#dfe4e6" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@5.0.1/dist/locomotive-scroll.css" />
+<style>
+/* =========================================================
+   ESTUDIO BRUMA — gris niebla, pizarra y un verde liquen.
+   Firma: la niebla se DISIPA con el scroll (blur → nítido),
+   masonry con parallax por columna (Locomotive) y lightbox Flip.
+   ========================================================= */
+:root{
+  --mist:#dfe4e6; --fog:#f3f4f2; --slate:#263035; --stone:#7c878b; --lichen:#9fae8a;
+  --serif:"Newsreader",Georgia,serif; --sans:"Geist",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--mist);color:var(--slate);font-family:var(--sans);font-weight:300;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--slate);color:var(--fog)}
+:focus-visible{outline:1px solid var(--slate);outline-offset:4px}
+.s{font-family:var(--serif)}
+.lab{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--stone)}
+.lock{overflow:hidden}
+
+/* ---------- Niebla procedural (capas de gradientes que derivan) ---------- */
+.mist{position:absolute;inset:-20%;pointer-events:none;background:
+  radial-gradient(40% 30% at 20% 60%,rgba(243,244,242,.85),transparent 70%),
+  radial-gradient(35% 25% at 75% 40%,rgba(243,244,242,.7),transparent 70%),
+  radial-gradient(50% 30% at 50% 85%,rgba(243,244,242,.9),transparent 70%);
+  animation:drift 22s ease-in-out infinite alternate;will-change:transform}
+.mist.b{animation-duration:31s;animation-direction:alternate-reverse;opacity:.8}
+@keyframes drift{from{transform:translate3d(-6%,0,0)}to{transform:translate3d(6%,-3%,0)}}
+
+/* ---------- Preloader: hoja de contactos ---------- */
+.pre{position:fixed;inset:0;z-index:100;background:var(--fog);display:grid;place-items:center}
+.pre-stack{position:relative;width:min(38vw,220px);aspect-ratio:3/4}
+.pre-stack figure{position:absolute;inset:0;overflow:hidden;box-shadow:0 18px 40px rgba(38,48,53,.25);background:#cfd6d8}
+.pre-stack img{width:100%;height:100%;object-fit:cover}
+.pre-count{position:absolute;bottom:7vh;font-family:var(--serif);font-style:italic;font-size:1.1rem}
+
+/* ---------- Navegación: lateral vertical (desktop) ---------- */
+.side{position:fixed;left:0;top:0;bottom:0;width:64px;z-index:60;display:none;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 0;border-right:1px solid rgba(38,48,53,.14);background:rgba(223,228,230,.55);backdrop-filter:blur(12px)}
+.side .logo{font-family:var(--serif);font-style:italic;font-size:1.15rem;writing-mode:vertical-rl;transform:rotate(180deg)}
+.side nav{display:flex;flex-direction:column;gap:26px}
+.side nav a{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;position:relative;opacity:.55;transition:opacity .3s}
+.side nav a.on,.side nav a:hover{opacity:1}
+.side nav a.on::before{content:"";position:absolute;right:-12px;top:0;bottom:0;width:1px;background:var(--slate)}
+.side .yr{font-size:.65rem;letter-spacing:.2em;writing-mode:vertical-rl}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px;background:rgba(223,228,230,.6);backdrop-filter:blur(12px)}
+.topbar .logo{font-family:var(--serif);font-style:italic;font-size:1.25rem}
+.fogmenu{position:fixed;inset:0;z-index:70;background:rgba(243,244,242,.72);backdrop-filter:blur(26px);display:flex;flex-direction:column;justify-content:center;padding:24px;visibility:hidden;opacity:0}
+.fogmenu a{font-family:var(--serif);font-size:3.2rem;line-height:1.15;display:block;filter:blur(8px);opacity:0}
+.fogmenu .x{position:absolute;top:16px;right:16px}
+@media(min-width:900px){.side{display:flex}.topbar,.fogmenu{display:none}main{padding-left:64px}}
+
+/* ---------- HERO: niebla que se disipa ---------- */
+.hero{position:relative;height:100svh;overflow:hidden;background:var(--slate)}
+.hero-img{position:absolute;inset:0;will-change:filter,transform}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero h1{position:absolute;left:0;right:0;bottom:6vh;text-align:center;font-family:var(--serif);font-weight:300;font-size:clamp(5rem,22vw,22rem);line-height:.8;letter-spacing:-.05em;color:var(--fog);mix-blend-mode:overlay;z-index:2}
+.hero h1 span{display:inline-block;will-change:filter,transform}
+.hero .tag{position:absolute;top:calc(14px + 4vh);left:clamp(16px,4vw,48px);right:clamp(16px,4vw,48px);display:flex;justify-content:space-between;color:var(--fog);z-index:3;font-size:.8rem}
+.vis{position:absolute;right:clamp(16px,4vw,48px);bottom:4vh;z-index:3;color:var(--fog);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+
+/* ---------- Intro con parallax por línea (Locomotive) ---------- */
+.intro{padding:24vh clamp(16px,6vw,96px) 18vh;display:grid;gap:5vh}
+.intro p.big{font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,5.4vw,5.6rem);line-height:1;letter-spacing:-.025em;max-width:16ch}
+.intro p.big em{font-style:italic;color:var(--stone)}
+.intro .row{display:grid;gap:22px;max-width:980px}
+@media(min-width:900px){.intro .row{grid-template-columns:1fr 1fr;margin-left:auto}}
+.intro .row p{line-height:1.7;color:#4a565b}
+
+/* ---------- Masonry: 3 columnas a velocidades distintas ---------- */
+.gallery{padding:6vh clamp(12px,3vw,40px) 30vh}
+.gallery-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8vh;padding:0 4px}
+.gallery-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,7vw,7rem);line-height:.9}
+.masonry{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,2vw,28px);align-items:start}
+.col{display:grid;gap:clamp(10px,2vw,28px)}
+.col:nth-child(3){display:none}
+@media(min-width:900px){.masonry{grid-template-columns:repeat(3,1fr)}.col:nth-child(3){display:grid}.col:nth-child(2){margin-top:18vh}}
+.shot{position:relative;cursor:zoom-in;overflow:hidden}
+.shot .frame{overflow:hidden;background:#cdd4d6}
+.shot img{width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .8s}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption{display:flex;justify-content:space-between;padding-top:10px;font-size:.78rem;color:var(--stone)}
+.shot figcaption b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1rem;color:var(--slate)}
+.t-portrait img{aspect-ratio:3/4;object-fit:cover}
+.t-land img{aspect-ratio:4/3;object-fit:cover}
+.t-tall img{aspect-ratio:2/3;object-fit:cover}
+
+/* Lightbox (Flip mueve la <img> real adentro) */
+.lb{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:clamp(16px,5vw,70px);pointer-events:none}
+.lb-bg{position:absolute;inset:0;background:rgba(20,26,29,.94);opacity:0}
+.lb-slot{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.lb-slot img{max-width:100%;max-height:82vh;width:auto;height:auto;object-fit:contain;aspect-ratio:auto!important}
+.lb-cap{position:absolute;left:clamp(16px,5vw,70px);bottom:24px;color:var(--fog);opacity:0;font-family:var(--serif);font-style:italic;font-size:1.3rem}
+.lb-x{position:absolute;top:20px;right:24px;color:var(--fog);opacity:0;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.lb.open{pointer-events:auto}
+
+/* ---------- Series: el fondo cambia con blur ---------- */
+.series{position:relative;min-height:100svh;color:var(--fog);overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:14vh clamp(16px,5vw,72px)}
+.series-bg{position:absolute;inset:0;z-index:-1;background:var(--slate)}
+.series-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:blur(18px) brightness(.55);transform:scale(1.1);transition:opacity 1s,filter 1.2s,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.series-bg img.on{opacity:1;filter:blur(0) brightness(.55);transform:scale(1)}
+.series ul{list-style:none}
+.series li{border-top:1px solid rgba(243,244,242,.25)}
+.series li:last-child{border-bottom:1px solid rgba(243,244,242,.25)}
+.series a{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:3.2vh 0;gap:10px}
+.series a h3{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,8vw,7.6rem);line-height:.95;transition:font-style .3s,padding .6s cubic-bezier(.2,.8,.2,1)}
+.series a:hover h3,.series a.on h3{font-style:italic;padding-left:.3em}
+.series a span{font-size:.8rem;letter-spacing:.14em}
+
+/* ---------- Copias / tienda ---------- */
+.prints{padding:20vh clamp(16px,5vw,72px);display:grid;gap:8vh}
+@media(min-width:900px){.prints{grid-template-columns:1fr 1.4fr;align-items:start}.prints-sticky{position:sticky;top:18vh}}
+.prints h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.6rem,6vw,6rem);line-height:.92}
+.prints h2 em{font-style:italic}
+.price{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:3.5vh 0;border-top:1px solid rgba(38,48,53,.2)}
+.price b{font-family:var(--serif);font-weight:400;font-size:1.6rem}
+.price small{grid-column:1;color:var(--stone)}
+.price strong{grid-row:1/3;grid-column:2;align-self:center;font-weight:400;font-size:1.2rem}
+
+/* ---------- Cierre: el nombre vuelve a la niebla ---------- */
+.end{position:relative;overflow:hidden;padding:18vh clamp(16px,5vw,72px) 24px;background:var(--fog)}
+.end-name{font-family:var(--serif);font-weight:300;font-size:clamp(3rem,12.5vw,13rem);line-height:.82;letter-spacing:-.05em;white-space:nowrap}
+.end-name span{display:inline-block}
+.end-grid{display:grid;gap:24px;margin:8vh 0;font-size:.95rem}
+@media(min-width:900px){.end-grid{grid-template-columns:repeat(3,1fr)}}
+.end-grid a{border-bottom:1px solid currentColor}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(38,48,53,.2);padding-top:16px;font-size:.75rem;color:var(--stone)}
+
+@media (prefers-reduced-motion: reduce){.pre{display:none}.mist{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body class="lock">
+
+<!-- ================= PRELOADER: hoja de contactos ================= -->
+<div class="pre" aria-hidden="true">
+  <div class="pre-stack">
+    <figure><img src="https://images.unsplash.com/photo-1530569673472-307dc017a82d?auto=format&fit=crop&w=500&q=70" alt="" /></figure>
+    <figure><img src="https://images.unsplash.com/photo-1506385131333-6cd291d2501a?auto=format&fit=crop&w=500&q=70" alt="" /></figure>
+    <figure><img src="https://images.unsplash.com/photo-1486707471592-8e7eb7e36f78?auto=format&fit=crop&w=500&q=70" alt="" /></figure>
+    <figure><img src="https://images.unsplash.com/photo-1552394459-917cbbffbc84?auto=format&fit=crop&w=500&q=70" alt="" /></figure>
+    <figure><img src="https://images.unsplash.com/photo-1504252060324-1c76e2e09939?auto=format&fit=crop&w=500&q=70" alt="" /></figure>
+  </div>
+  <p class="pre-count">Revelando <span class="pre-n">01</span>/05</p>
+</div>
+
+<!-- ================= NAVEGACIÓN ================= -->
+<aside class="side">
+  <a href="#top" class="logo">Estudio Bruma</a>
+  <nav aria-label="Principal">
+    <a href="#obra" data-nav>Obra</a>
+    <a href="#series" data-nav>Series</a>
+    <a href="#copias" data-nav>Copias</a>
+    <a href="#contacto" data-nav>Contacto</a>
+  </nav>
+  <span class="yr">2014—2026</span>
+</aside>
+<header class="topbar">
+  <a href="#top" class="logo">Estudio Bruma</a>
+  <button class="lab" data-menu aria-expanded="false" style="color:var(--slate)">Menú</button>
+</header>
+<div class="fogmenu" aria-hidden="true">
+  <button class="x lab" data-close style="color:var(--slate)">Cerrar</button>
+  <a href="#obra" data-mlink>Obra</a><a href="#series" data-mlink>Series</a><a href="#copias" data-mlink>Copias</a><a href="#contacto" data-mlink>Contacto</a>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-img"><img src="https://images.unsplash.com/photo-1504252060324-1c76e2e09939?auto=format&fit=crop&w=2400&q=85" alt="Montaña rodeada de niebla" width="2400" height="1600" fetchpriority="high" /></div>
+  <div class="mist"></div><div class="mist b"></div>
+  <div class="tag"><span class="lab" style="color:inherit">Fotografía de paisaje</span><span class="lab" style="color:inherit">Andes · Patagonia · Litoral</span></div>
+  <h1 aria-label="Bruma"><span>B</span><span>r</span><span>u</span><span>m</span><span>a</span></h1>
+  <p class="vis">Visibilidad <span class="vis-n">40</span> m</p>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="intro" id="obra">
+  <p class="lab">(01) Obra</p>
+  <p class="big" data-scroll data-scroll-speed="0.06">Fotografío lo que <em>casi</em> no se ve: el minuto en que la niebla decide si mostrar la montaña.</p>
+  <div class="row" data-scroll data-scroll-speed="-0.04">
+    <p>Doce años subiendo antes del amanecer con una cámara de placas y mucha paciencia. Cada serie se hace en un solo lugar, durante una sola estación, hasta que el paisaje deja de posar.</p>
+    <p>Las copias se imprimen en papel de algodón Hahnemühle, numeradas y firmadas, en ediciones de quince. No hay reimpresiones.</p>
+  </div>
+</section>
+
+<!-- ================= GALERÍA MASONRY ================= -->
+<section class="gallery">
+  <div class="gallery-head"><h2 class="split">Obra reciente</h2><span class="lab">Tocá una foto</span></div>
+  <div class="masonry">
+    <div class="col" data-scroll data-scroll-speed="0.04">
+      <figure class="shot t-portrait" data-cap="Bosque gris · Tierra del Fuego"><div class="frame"><img src="https://images.unsplash.com/photo-1486707471592-8e7eb7e36f78?auto=format&fit=crop&w=1400&q=80" alt="Bosque gris cubierto de niebla" loading="lazy" width="1400" height="1867" /></div><figcaption><b>Bosque gris</b><span>2025</span></figcaption></figure>
+      <figure class="shot t-land" data-cap="Lago en calma · Neuquén"><div class="frame"><img src="https://images.unsplash.com/photo-1506385131333-6cd291d2501a?auto=format&fit=crop&w=1400&q=80" alt="Lago en calma con bruma" loading="lazy" width="1400" height="1050" /></div><figcaption><b>Lago en calma</b><span>2024</span></figcaption></figure>
+      <figure class="shot t-tall" data-cap="Nubes bajas · Tafí del Valle"><div class="frame"><img src="https://images.unsplash.com/photo-1718668691088-ad203aff1f3e?auto=format&fit=crop&w=1400&q=80" alt="Montaña cubierta de niebla y nubes bajas" loading="lazy" width="1400" height="2100" /></div><figcaption><b>Nubes bajas</b><span>2023</span></figcaption></figure>
+    </div>
+    <div class="col" data-scroll data-scroll-speed="-0.08">
+      <figure class="shot t-tall" data-cap="La espera · Bariloche"><div class="frame"><img src="https://images.unsplash.com/photo-1699645257408-70f18e50991f?auto=format&fit=crop&w=1400&q=80" alt="Lago con niebla y un bote en primer plano" loading="lazy" width="1400" height="2100" /></div><figcaption><b>La espera</b><span>2025</span></figcaption></figure>
+      <figure class="shot t-portrait" data-cap="Cordón · Mendoza"><div class="frame"><img src="https://images.unsplash.com/photo-1552394459-917cbbffbc84?auto=format&fit=crop&w=1400&q=80" alt="Siluetas de cordones montañosos" loading="lazy" width="1400" height="1867" /></div><figcaption><b>Cordón</b><span>2022</span></figcaption></figure>
+      <figure class="shot t-land" data-cap="Orilla · Esteros del Iberá"><div class="frame"><img src="https://images.unsplash.com/photo-1643299340054-99bccf7a2db3?auto=format&fit=crop&w=1400&q=80" alt="Espejo de agua rodeado de árboles y niebla" loading="lazy" width="1400" height="1050" /></div><figcaption><b>Orilla</b><span>2024</span></figcaption></figure>
+    </div>
+    <div class="col" data-scroll data-scroll-speed="0.12">
+      <figure class="shot t-land" data-cap="Cumbre velada · Jujuy"><div class="frame"><img src="https://images.unsplash.com/photo-1546421959-04f4f1c6ae94?auto=format&fit=crop&w=1400&q=80" alt="Montaña con niebla" loading="lazy" width="1400" height="1050" /></div><figcaption><b>Cumbre velada</b><span>2023</span></figcaption></figure>
+      <figure class="shot t-tall" data-cap="Pinos · Villa La Angostura"><div class="frame"><img src="https://images.unsplash.com/photo-1560996025-95b43d543770?auto=format&fit=crop&w=1400&q=80" alt="Lago con niebla y árboles en la costa" loading="lazy" width="1400" height="2100" /></div><figcaption><b>Pinos</b><span>2025</span></figcaption></figure>
+      <figure class="shot t-portrait" data-cap="Ladera · Salta"><div class="frame"><img src="https://images.unsplash.com/photo-1623173812274-f6d4eb7e43ae?auto=format&fit=crop&w=1400&q=80" alt="Montaña cubierta de nubes y árboles en un día nublado" loading="lazy" width="1400" height="1867" /></div><figcaption><b>Ladera</b><span>2022</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="lb" aria-hidden="true">
+  <div class="lb-bg" data-lbclose></div>
+  <div class="lb-slot"></div>
+  <p class="lb-cap"></p>
+  <button class="lb-x" data-lbclose>Cerrar ✕</button>
+</div>
+
+<!-- ================= SERIES ================= -->
+<section class="series" id="series">
+  <div class="series-bg">
+    <img class="on" src="https://images.unsplash.com/photo-1675652202189-d33f7fa075f0?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy" />
+    <img src="https://images.unsplash.com/photo-1533083301437-4251664d2cb7?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy" />
+    <img src="https://images.unsplash.com/photo-1699645257408-70f18e50991f?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy" />
+  </div>
+  <p class="lab" style="color:var(--fog);margin-bottom:5vh">(02) Series</p>
+  <ul>
+    <li><a href="#copias" class="on" data-s="0"><h3>Niebla</h3><span>24 fotografías</span></a></li>
+    <li><a href="#copias" data-s="1"><h3>Cumbres</h3><span>18 fotografías</span></a></li>
+    <li><a href="#copias" data-s="2"><h3>Lagos</h3><span>31 fotografías</span></a></li>
+  </ul>
+</section>
+
+<!-- ================= COPIAS ================= -->
+<section class="prints" id="copias">
+  <div class="prints-sticky">
+    <p class="lab">(03) Copias de autor</p>
+    <h2 class="split">Papel de algodón,<br/><em>edición de quince.</em></h2>
+  </div>
+  <div>
+    <div class="price"><b>Pequeña · 30 × 40 cm</b><small>Montada en passe-partout, sin marco</small><strong>USD 180</strong></div>
+    <div class="price"><b>Mediana · 60 × 80 cm</b><small>Marco de lenga natural, vidrio museo</small><strong>USD 520</strong></div>
+    <div class="price"><b>Grande · 100 × 133 cm</b><small>Marco flotante, envío asegurado</small><strong>USD 1.150</strong></div>
+    <div class="price"><b>Encargo</b><small>Fotografía de un lugar elegido por vos. Hasta 3 salidas.</small><strong>A cotizar</strong></div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="end" id="contacto">
+  <p class="lab">(04) Contacto</p>
+  <p class="end-name" aria-label="Estudio Bruma"><span>Estudio</span> <span><em>Bruma</em></span></p>
+  <div class="end-grid">
+    <p>Taller y sala de exhibición<br/>Mitre 1.420, San Carlos de Bariloche</p>
+    <p><a href="https://wa.me/5493764148342?text=Hola%20Mariano%2C%20vi%20el%20sitio%20de%20muestra%20%C2%ABEstudio%20Bruma%C2%BB%20y%20quiero%20uno%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">hola@estudiobruma.com</a><br/>Visitas con cita previa</p>
+    <p>Talleres de fotografía en niebla<br/>Otoño e invierno · cupos de 6</p>
+  </div>
+  <footer class="foot"><span>© Estudio Bruma</span><span>Fotos: Unsplash</span></footer>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<!-- El UMD de Locomotive v5 espera Lenis en el global "lenis" -->
+<script>window.lenis = window.Lenis;</script>
+<script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@5.0.1/dist/locomotive-scroll.umd.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
+const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+let loco = null;
+
+let booted = false; // matchMedia re-ejecuta al cruzar breakpoints: scroll suave y preloader sólo una vez
+gsap.matchMedia().add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 900px)" }, (ctx) => {
+  const { motion, desktop } = ctx.conditions;
+  if (!motion) { $(".pre")?.remove(); document.body.classList.remove("lock"); return; }
+  const first = !booted; booted = true;
+
+  // ---------- Locomotive v5 (scroll nativo vía Lenis) en el ticker de GSAP ----------
+  if (first) {
+  const LS = window.locomotiveScroll.default || window.locomotiveScroll;
+  loco = new LS({
+    lenisOptions: { lerp: 0.07, anchors: true },
+    scrollCallback: () => ScrollTrigger.update(),
+    initCustomTicker: (r) => gsap.ticker.add(r),
+    destroyCustomTicker: (r) => gsap.ticker.remove(r),
+  });
+  gsap.ticker.lagSmoothing(0);
+  loco.stop?.();
+  }
+
+  if (first) {
+  // ---------- 1. PRELOADER: hoja de contactos que se abanica ----------
+  const cards = $$(".pre-stack figure");
+  gsap.set(cards, { rotation: () => gsap.utils.random(-8, 8), y: 40, autoAlpha: 0 });
+  const pre = gsap.timeline({ onComplete: () => { $(".pre")?.remove(); document.body.classList.remove("lock"); loco.start?.(); ScrollTrigger.refresh(); } });
+  cards.forEach((c, i) => pre.to(c, { autoAlpha: 1, y: 0, duration: .5, ease: "power3.out", onStart: () => ($(".pre-n").textContent = String(i + 1).padStart(2, "0")) }, i * .32));
+  pre.to(cards, { x: (i) => (i - 2) * (desktop ? 230 : 70), rotation: (i) => (i - 2) * 6, duration: 1, ease: "expo.inOut" }, "+=.2")
+     .to(".pre-count", { autoAlpha: 0, duration: .3 }, "<")
+     .to(cards.slice(0, 4), { y: -60, autoAlpha: 0, stagger: .05, duration: .5, ease: "power2.in" }, "+=.15")
+     // la última copia crece hasta ser el hero (escala a pantalla completa)
+     .to(cards[4], { x: 0, rotation: 0, scale: () => Math.max(innerWidth / cards[4].offsetWidth, innerHeight / cards[4].offsetHeight) * 1.05, duration: 1.2, ease: "expo.inOut" }, "<.2")
+     .to(".pre", { autoAlpha: 0, duration: .4 }, "-=.2")
+     .from(".hero h1 span", { yPercent: 60, filter: "blur(30px)", autoAlpha: 0, stagger: .08, duration: 1.4, ease: "expo.out" }, "-=.3")
+     .from(".hero .tag, .vis", { autoAlpha: 0, duration: .8 }, "<.4");
+
+  }
+  // ---------- 2. HERO: la niebla se disipa con el scroll (pin + scrub) ----------
+  const vis = { v: 40 };
+  gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=200%", pin: true, scrub: 1.4 } })
+    .fromTo(".hero-img", { filter: "blur(22px) grayscale(1) brightness(1.15)", scale: 1.25 }, { filter: "blur(0px) grayscale(0) brightness(1)", scale: 1, ease: "power1.inOut", duration: 1 }, 0)
+    .to(".mist", { xPercent: (i) => (i ? 45 : -45), autoAlpha: 0, ease: "power1.in", duration: .8 }, 0)
+    .fromTo(".hero h1 span", { yPercent: 0, x: 0, filter: "blur(0px)", autoAlpha: 1 }, { yPercent: (i) => -40 - i * 12, x: (i) => (i - 2) * 60, filter: "blur(14px)", autoAlpha: 0, stagger: .03, ease: "power2.in", duration: .6, immediateRender: false }, .35)
+    .to(vis, { v: 12000, duration: 1, ease: "power2.in", onUpdate: () => ($(".vis-n").textContent = Math.round(vis.v).toLocaleString("es-AR")) }, 0);
+
+  // ---------- 3. Titulares: aparecen desde la bruma (blur → nítido) ----------
+  $$(".split").forEach((h) => {
+    const s = SplitText.create(h, { type: "words" });
+    gsap.from(s.words, { filter: "blur(16px)", autoAlpha: 0, y: 30, stagger: .08, duration: 1.4, ease: "power3.out", scrollTrigger: { trigger: h, start: "top 85%" } });
+  });
+  gsap.from(".intro .big", { filter: "blur(18px)", autoAlpha: 0, duration: 1.8, ease: "power2.out", scrollTrigger: { trigger: ".intro", start: "top 75%" } });
+
+  // ---------- 4. Galería: cada foto "revela" (blur + clip desde abajo) ----------
+  $$(".shot .frame").forEach((f) => {
+    gsap.fromTo(f, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: f, start: "top 90%" } });
+    gsap.fromTo(f.querySelector("img"), { filter: "blur(14px)", scale: 1.3 }, { filter: "blur(0px)", scale: 1, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: f, start: "top 90%" } });
+  });
+
+  // ---------- 5. Cierre: el nombre vuelve a la niebla (scrub) ----------
+  gsap.fromTo(".end-name span", { filter: "blur(0px)", letterSpacing: "-0.05em" }, { filter: "blur(10px)", letterSpacing: "0.04em", autoAlpha: .35, ease: "none", stagger: .2, scrollTrigger: { trigger: ".end", start: "top 30%", end: "bottom bottom", scrub: true } });
+});
+
+// ---------- Nav lateral: link activo por sección ----------
+$$("[data-nav]").forEach((a) => {
+  const sec = $(a.getAttribute("href"));
+  ScrollTrigger.create({ trigger: sec, start: "top 50%", end: "bottom 50%", onToggle: (s) => a.classList.toggle("on", s.isActive) });
+});
+
+// ---------- SERIES: fondo full-bleed con transición de foco ----------
+const sImgs = $$(".series-bg img");
+$$(".series a").forEach((a) => {
+  const go = () => { $$(".series a").forEach((x) => x.classList.toggle("on", x === a)); sImgs.forEach((im, i) => im.classList.toggle("on", i === +a.dataset.s)); };
+  a.addEventListener("pointerenter", go); a.addEventListener("focus", go);
+});
+
+// ---------- LIGHTBOX con GSAP Flip: la <img> real viaja a pantalla completa ----------
+const lb = $(".lb"), slot = $(".lb-slot");
+let active = null;
+const openLB = (fig) => {
+  const img = fig.querySelector("img");
+  const state = Flip.getState(img);
+  active = { fig, img, frame: fig.querySelector(".frame") };
+  img.src = img.src.replace(/w=\d+/, "w=2400");
+  slot.appendChild(img);
+  $(".lb-cap").textContent = fig.dataset.cap;
+  lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+  loco?.stop?.();
+  Flip.from(state, { duration: .9, ease: "expo.inOut", absolute: true, scale: true });
+  gsap.to(".lb-bg", { opacity: 1, duration: .6 });
+  gsap.to(".lb-cap, .lb-x", { opacity: 1, delay: .5, duration: .4 });
+};
+const closeLB = () => {
+  if (!active) return;
+  const { img, frame } = active;
+  const state = Flip.getState(img);
+  frame.appendChild(img);
+  Flip.from(state, { duration: .8, ease: "expo.inOut", absolute: true, scale: true, onComplete: () => gsap.set(img, { clearProps: "all" }) });
+  gsap.to(".lb-bg, .lb-cap, .lb-x", { opacity: 0, duration: .4 });
+  lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
+  loco?.start?.(); active = null;
+};
+$$(".shot").forEach((f) => { f.tabIndex = 0; f.setAttribute("role", "button"); f.addEventListener("click", () => openLB(f)); f.addEventListener("keydown", (e) => e.key === "Enter" && openLB(f)); });
+$$("[data-lbclose]").forEach((b) => b.addEventListener("click", closeLB));
+
+// ---------- Menú mobile: links que aparecen desde la niebla ----------
+const fm = $(".fogmenu");
+const fmTl = gsap.timeline({ paused: true }).to(fm, { autoAlpha: 1, duration: .5 }).to(".fogmenu a", { filter: "blur(0px)", opacity: 1, stagger: .08, duration: .7, ease: "power3.out" }, .15);
+const menu = (o) => { o ? fmTl.play() : fmTl.reverse(); $("[data-menu]").setAttribute("aria-expanded", o); fm.setAttribute("aria-hidden", !o); };
+$("[data-menu]").addEventListener("click", () => menu(true));
+$("[data-close]").addEventListener("click", () => menu(false));
+$$("[data-mlink]").forEach((a) => a.addEventListener("click", () => menu(false)));
+addEventListener("keydown", (e) => { if (e.key === "Escape") { closeLB(); menu(false); } });
+</script>
+
+<style>
+#jmc-pill{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:9999;display:flex;gap:10px;align-items:center;white-space:nowrap;background:#16110e;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 7px 7px 14px;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .3s}
+#jmc-pill b{background:#FF6B2C;color:#fff;border-radius:99px;padding:7px 11px;font-weight:700}
+#jmc-pill:hover b{background:#ff8a55}
+#jmc-pill i{font-style:normal}
+@media(max-width:520px){#jmc-pill i{display:none}}
+@media print{#jmc-pill{display:none}}
+</style>
+<a id="jmc-pill" href="../../index.html#sitios" aria-label="Sitio de muestra con negocio ficticio, hecho por Mariano Campuzano. Volver al portfolio y pedir uno así."><span><i>Sitio de muestra · </i>negocio ficticio<i> · por Mariano Campuzano</i></span><b>Quiero uno así →</b></a>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<meta name="author" content="Julio Mariano Campuzano" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<title>Fuego y Sal — Parrilla contemporánea</title>
+<meta name="description" content="Parrilla contemporánea en Palermo. Leña de quebracho, cortes madurados 28 días y sal de Salinas Grandes." />
+<meta name="theme-color" content="#0f0d0c" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css" />
+<style>
+/* =========================================================
+   FUEGO Y SAL — carbón, brasa y sal. Bricolage Grotesque
+   condensada al extremo (eje wdth). Firma: brasas en Canvas 2D,
+   zoom A TRAVÉS de la palabra FUEGO y mazo de cortes en abanico.
+   ========================================================= */
+:root{
+  --coal:#0f0d0c; --ash:#221d1a; --ember:#ff5a1f; --flame:#ffb347; --salt:#f2ede4; --smoke:#8b817a;
+  --f:"Bricolage Grotesque",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--coal);color:var(--salt);font-family:var(--f);font-variation-settings:"wdth" 100;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--ember);color:var(--coal)}
+:focus-visible{outline:2px solid var(--flame);outline-offset:3px}
+.lock{overflow:hidden}
+.k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.cond{font-stretch:75%;font-variation-settings:"wdth" 75}
+
+/* ---------- Preloader: encendido ---------- */
+.pre{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center}
+.pre h2{font-weight:800;font-size:clamp(3rem,13vw,12rem);line-height:.85;letter-spacing:-.03em;text-transform:uppercase;font-variation-settings:"wdth" 75;color:var(--ember);text-shadow:0 0 40px rgba(255,90,31,.7)}
+.pre h2 span{display:inline-block;opacity:0}
+.pre-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,var(--flame),var(--ember) 40%,#000 75%);opacity:0}
+
+/* ---------- Header ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,40px);transition:background .4s,backdrop-filter .4s}
+.hdr.solid{background:rgba(15,13,12,.7);backdrop-filter:blur(10px)}
+.hdr .logo{font-weight:800;font-size:1.3rem;text-transform:uppercase;font-variation-settings:"wdth" 75;letter-spacing:-.01em}
+.hdr .logo b{color:var(--ember)}
+.hdr nav{display:none;gap:30px}
+.hdr nav a{position:relative;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.hdr nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--ember);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.hdr nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hdr .r{display:flex;gap:10px;align-items:center}
+.btn-res{background:var(--ember);color:var(--coal);padding:11px 18px;border-radius:2px;font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.burger{width:44px;height:44px;display:grid;place-content:center;gap:6px}
+.burger i{display:block;width:24px;height:2px;background:var(--salt)}
+@media(min-width:900px){.hdr nav{display:flex}.burger{display:none}}
+.mnav{position:fixed;inset:0;z-index:70;background:var(--ember);color:var(--coal);display:flex;flex-direction:column;justify-content:center;padding:24px;clip-path:inset(100% 0 0 0)}
+.mnav a{display:block;font-weight:800;text-transform:uppercase;font-variation-settings:"wdth" 75;font-size:16vw;line-height:.9;overflow:hidden}
+.mnav a span{display:block}
+.mnav .x{position:absolute;top:18px;right:18px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+
+/* ---------- HERO: foto + brasas en canvas ---------- */
+.hero{position:relative;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.hero-bg{position:absolute;inset:-6%;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(1.2) contrast(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--coal) 2%,transparent 45%),radial-gradient(ellipse at 50% 100%,rgba(255,90,31,.25),transparent 60%);z-index:1}
+#embers{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero-txt{position:relative;z-index:3;width:100%;padding:0 clamp(16px,3vw,40px) clamp(24px,5vh,56px)}
+.hero h1{font-weight:800;text-transform:uppercase;font-variation-settings:"wdth" 75;font-size:clamp(4.4rem,20vw,21rem);line-height:.78;letter-spacing:-.035em}
+.hero h1 .y{color:var(--ember);font-weight:300;font-variation-settings:"wdth" 100}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:18px;margin-top:22px;border-top:1px solid rgba(242,237,228,.25);padding-top:16px}
+.hero-row p{max-width:40ch;color:rgba(242,237,228,.8);font-size:1rem;line-height:1.5}
+
+/* ---------- Zoom a través de FUEGO ---------- */
+.through{position:relative;height:100svh;overflow:hidden}
+.through .behind{position:absolute;inset:0}
+.through .behind img{width:100%;height:100%;object-fit:cover;filter:saturate(1.15)}
+.through .behind .cap{position:absolute;left:clamp(16px,3vw,40px);bottom:5vh;max-width:30ch;z-index:2;font-size:clamp(1.3rem,2.6vw,2.4rem);font-weight:600;line-height:1.05;text-shadow:0 2px 20px rgba(0,0,0,.6);opacity:0}
+.through svg{position:absolute;inset:0;width:100%;height:100%;z-index:3;will-change:transform}
+.through svg text{font-family:var(--f);font-weight:800;font-variation-settings:"wdth" 75;text-transform:uppercase;letter-spacing:-.04em}
+.through .hint{position:absolute;top:14vh;left:0;right:0;text-align:center;z-index:4;color:var(--smoke)}
+
+/* ---------- Mazo de cortes ---------- */
+.deck{position:relative;height:100svh;overflow:hidden;background:var(--ash)}
+.deck-head{position:absolute;top:13vh;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;z-index:5}
+.deck-head h2{font-weight:800;text-transform:uppercase;font-variation-settings:"wdth" 75;font-size:clamp(3rem,9vw,8rem);line-height:.85}
+.deck-head p{max-width:30ch;color:rgba(242,237,228,.7)}
+.cut{position:absolute;left:50%;top:58%;width:min(62vw,300px);aspect-ratio:3/4;margin-left:calc(min(62vw,300px)/-2);margin-top:calc(min(62vw,300px)*-0.666);background:var(--coal);border:1px solid rgba(242,237,228,.15);border-radius:6px;overflow:hidden;transform-origin:50% 140%;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.cut img{width:100%;height:68%;object-fit:cover}
+.cut div{padding:14px 16px}
+.cut h3{font-weight:700;text-transform:uppercase;font-variation-settings:"wdth" 75;font-size:1.8rem;line-height:.95}
+.cut p{font-size:.85rem;color:var(--smoke);margin-top:4px;display:flex;justify-content:space-between}
+.cut p b{color:var(--flame);font-weight:600}
+
+/* ---------- La sal (heat haze SVG) ---------- */
+.salt{padding:22vh clamp(16px,5vw,80px);position:relative}
+.salt p.big{font-weight:700;font-size:clamp(2.4rem,6.4vw,6.4rem);line-height:.98;letter-spacing:-.025em;max-width:17ch;filter:url(#haze)}
+.salt .row{display:grid;gap:24px;margin-top:10vh;max-width:1000px}
+@media(min-width:900px){.salt .row{grid-template-columns:repeat(3,1fr)}}
+.salt .row b{display:block;font-size:2.8rem;font-weight:800;color:var(--ember);font-variation-settings:"wdth" 75}
+.salt .row span{color:rgba(242,237,228,.7)}
+
+/* ---------- Carta ---------- */
+.carta{padding:12vh clamp(16px,3vw,40px) 20vh;display:grid;gap:8vh}
+.carta h2{font-weight:800;text-transform:uppercase;font-variation-settings:"wdth" 75;font-size:clamp(3.2rem,12vw,12rem);line-height:.8;letter-spacing:-.02em}
+.carta-cols{display:grid;gap:7vh}
+@media(min-width:900px){.carta-cols{grid-template-columns:repeat(3,1fr);gap:4vw}}
+.carta h4{color:var(--ember);margin-bottom:14px}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-top:1px solid rgba(242,237,228,.14);transition:padding .4s,color .3s}
+.item:hover{padding-left:10px;color:var(--flame)}
+.item b{font-weight:600;font-size:1.15rem}
+.item small{grid-column:1;color:var(--smoke);font-size:.85rem}
+.item i{font-style:normal;grid-row:1/3;grid-column:2;font-weight:500}
+
+/* ---------- Reserva ---------- */
+.res{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(16px,3vw,40px) 26px}
+.res-bg{position:absolute;inset:0;z-index:-1}
+.res-bg img{width:100%;height:120%;object-fit:cover;filter:brightness(.4)}
+.res h2{font-weight:800;text-transform:uppercase;font-variation-settings:"wdth" 75;font-size:clamp(3.4rem,14vw,14rem);line-height:.8;letter-spacing:-.03em}
+.res h2 span{display:block}
+.res .big-btn{display:inline-flex;align-items:center;gap:14px;margin-top:5vh;background:var(--salt);color:var(--coal);padding:22px 30px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.9rem;border-radius:2px}
+.res .big-btn:hover{background:var(--ember)}
+.res dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin:8vh 0 6vh;font-size:.95rem}
+.res dt{color:var(--flame);margin-bottom:4px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(242,237,228,.2);padding-top:14px;font-size:.75rem;color:var(--smoke)}
+
+@media (prefers-reduced-motion: reduce){.pre{display:none}*{transition:none!important}}
+</style>
+</head>
+<body class="lock">
+
+<!-- Filtro "calor": turbulencia que ondula el texto (animado por GSAP) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="haze"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="2" seed="3" /><feDisplacementMap in="SourceGraphic" scale="0" id="disp" /></filter>
+</svg>
+
+<!-- ================= PRELOADER ================= -->
+<div class="pre" aria-hidden="true">
+  <h2>Encendiendo</h2>
+  <div class="pre-flash"></div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr">
+  <a href="#top" class="logo">Fuego <b>&</b> Sal</a>
+  <nav aria-label="Principal"><a href="#cortes">Cortes</a><a href="#sal">La sal</a><a href="#carta">Carta</a><a href="#reserva">Reserva</a></nav>
+  <div class="r"><a href="#reserva" class="btn-res">Reservar</a><button class="burger" aria-label="Abrir menú" aria-expanded="false" data-open><i></i><i></i></button></div>
+</header>
+<nav class="mnav" aria-hidden="true">
+  <button class="x" data-close>Cerrar ✕</button>
+  <a href="#cortes" data-ml><span>Cortes</span></a><a href="#sal" data-ml><span>La sal</span></a><a href="#carta" data-ml><span>Carta</span></a><a href="#reserva" data-ml><span>Reserva</span></a>
+</nav>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1749429600130-d799b74f0a72?auto=format&fit=crop&w=2400&q=80" alt="Carne asándose sobre brasas encendidas" width="2400" height="1600" fetchpriority="high" /></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="hero-txt">
+    <h1><span class="w1">Fuego</span> <span class="y">y</span> <span class="w2">Sal</span></h1>
+    <div class="hero-row">
+      <p>Parrilla contemporánea. Leña de quebracho colorado, cortes madurados 28 días y sal de Salinas Grandes. Nada más.</p>
+      <span class="k" style="color:var(--flame)">Palermo · Buenos Aires</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZOOM A TRAVÉS DE "FUEGO" ================= -->
+<section class="through" aria-label="El fuego">
+  <div class="behind">
+    <img src="https://images.unsplash.com/photo-1508615263227-c5d58c1e5821?auto=format&fit=crop&w=2400&q=80" alt="Pinza de metal y carne a la parrilla con fuego" loading="lazy" width="2400" height="1600" />
+    <p class="cap">Doce horas de leña antes del primer corte. La brasa manda, nosotros obedecemos.</p>
+  </div>
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <mask id="m-fuego" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+        <rect width="1600" height="900" fill="#fff" />
+        <text id="fuego-txt" x="800" y="590" text-anchor="middle" font-size="430" fill="#000">FUEGO</text>
+      </mask>
+    </defs>
+    <rect class="fuego-veil" width="1600" height="900" fill="#0f0d0c" mask="url(#m-fuego)" />
+    <!-- copia invisible para medir la "O": el contenido de <mask> no tiene geometría consultable -->
+    <text id="fuego-measure" x="800" y="590" text-anchor="middle" font-size="430" fill-opacity="0">FUEGO</text>
+  </svg>
+  <p class="hint k">Seguí bajando</p>
+</section>
+
+<!-- ================= CORTES: mazo en abanico ================= -->
+<section class="deck" id="cortes">
+  <div class="deck-head">
+    <h2>Cinco cortes,<br/>cero apuros.</h2>
+    <p>Madurados en cámara propia. Se sirven cuando están, no cuando se piden.</p>
+  </div>
+  <article class="cut"><img src="https://images.unsplash.com/photo-1529694157872-4e0c0f3b238b?auto=format&fit=crop&w=800&q=80" alt="Carne jugosa a punto cortada sobre tabla de madera" loading="lazy" width="800" height="600" /><div><h3>Ojo de bife</h3><p>500 g · 28 días <b>$ 34.000</b></p></div></article>
+  <article class="cut"><img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?auto=format&fit=crop&w=800&q=80" alt="Carne asada en plato de cerámica negra" loading="lazy" width="800" height="600" /><div><h3>Entraña</h3><p>400 g · a la leña <b>$ 26.500</b></p></div></article>
+  <article class="cut"><img src="https://images.unsplash.com/photo-1562625964-ffe9b2f617fc?auto=format&fit=crop&w=800&q=80" alt="Primer plano de carne asada" loading="lazy" width="800" height="600" /><div><h3>Vacío</h3><p>600 g · 6 horas <b>$ 29.000</b></p></div></article>
+  <article class="cut"><img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80" alt="Persona cortando carne sobre tabla de madera" loading="lazy" width="800" height="600" /><div><h3>Tomahawk</h3><p>1,2 kg · para dos <b>$ 68.000</b></p></div></article>
+  <article class="cut"><img src="https://images.unsplash.com/photo-1633309343061-29cdc618d5e9?auto=format&fit=crop&w=800&q=80" alt="Parrilla con variedad de carnes" loading="lazy" width="800" height="600" /><div><h3>Parrillada</h3><p>Achuras + 3 cortes <b>$ 54.000</b></p></div></article>
+</section>
+
+<!-- ================= LA SAL ================= -->
+<section class="salt" id="sal">
+  <p class="k" style="color:var(--ember);margin-bottom:4vh">La sal</p>
+  <p class="big sal-txt">Usamos un solo condimento: sal gruesa de Salinas Grandes, molida a mano antes de cada servicio.</p>
+  <div class="row">
+    <div><b class="ct" data-to="28">0</b><span>días de maduración en seco</span></div>
+    <div><b class="ct" data-to="12">0</b><span>horas de leña antes de abrir</span></div>
+    <div><b class="ct" data-to="1">0</b><span>condimento. Nunca más de uno.</span></div>
+  </div>
+</section>
+
+<!-- ================= CARTA ================= -->
+<section class="carta" id="carta">
+  <h2 class="tilt">La carta</h2>
+  <div class="carta-cols">
+    <div><h4 class="k">Para empezar</h4>
+      <div class="item"><b>Provoleta de cabra</b><small>Orégano fresco, miel de caña</small><i>$ 12.000</i></div>
+      <div class="item"><b>Mollejas al limón</b><small>Crocantes, gremolata</small><i>$ 18.500</i></div>
+      <div class="item"><b>Chorizo de la casa</b><small>Cerdo de campo, chimichurri</small><i>$ 9.000</i></div>
+    </div>
+    <div><h4 class="k">Del fuego</h4>
+      <div class="item"><b>Ojo de bife</b><small>500 g, madurado 28 días</small><i>$ 34.000</i></div>
+      <div class="item"><b>Entraña fina</b><small>400 g, a la leña</small><i>$ 26.500</i></div>
+      <div class="item"><b>Pesca a la chapa</b><small>Según mercado</small><i>$ 24.000</i></div>
+    </div>
+    <div><h4 class="k">Al costado</h4>
+      <div class="item"><b>Papas rotas</b><small>Grasa vacuna y romero</small><i>$ 8.000</i></div>
+      <div class="item"><b>Verduras al rescoldo</b><small>Enterradas en ceniza</small><i>$ 9.500</i></div>
+      <div class="item"><b>Ensalada de huerta</b><small>Hojas del día, limón</small><i>$ 7.000</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESERVA ================= -->
+<section class="res" id="reserva">
+  <div class="res-bg"><img src="https://images.unsplash.com/photo-1627947063935-55577ec3c2e1?auto=format&fit=crop&w=2200&q=80" alt="Persona cocinando en una parrilla con fuego" loading="lazy" width="2200" height="1467" /></div>
+  <h2><span>Prendemos</span><span style="color:var(--ember)">a las 19.</span></h2>
+  <div><a href="https://wa.me/5493764148342?text=Hola%20Mariano%2C%20vi%20el%20sitio%20de%20muestra%20%C2%ABFuego%20y%20Sal%C2%BB%20y%20quiero%20uno%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" class="big-btn" data-magnet>Reservar mesa →</a></div>
+  <dl>
+    <div><dt>Dónde</dt><dd>Gorriti 5.100, Palermo</dd></div>
+    <div><dt>Horario</dt><dd>Mar a Dom · 19 a 01 h</dd></div>
+    <div><dt>Almuerzos</dt><dd>Sáb y Dom · 12 a 16 h</dd></div>
+  </dl>
+  <footer class="foot"><span>© Fuego y Sal</span><span>Fotos: Unsplash</span></footer>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText);
+const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* =========================================================
+   BRASAS en Canvas 2D: partículas con mezcla aditiva,
+   viento según el movimiento del mouse, loop sólo si visible.
+   ========================================================= */
+(() => {
+  const cv = $("#embers"), ctx = cv.getContext("2d");
+  let W, H, dpr, parts = [], wind = 0, lastX = null, running = false, raf;
+  const N = () => Math.round(Math.min(innerWidth, 1600) / (innerWidth < 700 ? 9 : 6));
+  const spawn = (p = {}) => Object.assign(p, {
+    x: Math.random() * W, y: H + Math.random() * H * .4, r: (Math.random() * 1.8 + .6) * dpr,
+    vy: -(Math.random() * 1.4 + .5) * dpr, vx: (Math.random() - .5) * .4 * dpr,
+    life: 0, max: 220 + Math.random() * 260, hue: 18 + Math.random() * 22, flick: Math.random() * 6.28,
+  });
+  const resize = () => { dpr = Math.min(devicePixelRatio, 1.5); W = cv.width = cv.clientWidth * dpr; H = cv.height = cv.clientHeight * dpr; parts = Array.from({ length: N() }, () => { const p = spawn(); p.y = Math.random() * H; return p; }); };
+  const tick = () => {
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    wind *= .96;
+    for (const p of parts) {
+      p.life++; p.flick += .2;
+      p.vx += (Math.sin(p.life * .03 + p.flick) * .02 + wind * .002) * dpr;
+      p.x += p.vx; p.y += p.vy;
+      const t = p.life / p.max, a = Math.max(0, (1 - t)) * (.6 + Math.sin(p.flick) * .4);
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+      g.addColorStop(0, `hsla(${p.hue + 20},100%,75%,${a})`);
+      g.addColorStop(.4, `hsla(${p.hue},100%,55%,${a * .6})`);
+      g.addColorStop(1, "hsla(10,100%,40%,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.283); ctx.fill();
+      if (p.life > p.max || p.y < -20) spawn(p);
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  addEventListener("pointermove", (e) => { if (lastX !== null) wind += (e.clientX - lastX) * .6; lastX = e.clientX; }, { passive: true });
+  new ResizeObserver(resize).observe(cv); resize();
+  if (reduce) { tick(); cancelAnimationFrame(raf); return; }
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !running) { running = true; tick(); }
+    else if (!e.isIntersecting && running) { running = false; cancelAnimationFrame(raf); }
+  }).observe(cv);
+})();
+
+/* =========================================================
+   COREOGRAFÍA GSAP
+   ========================================================= */
+let lenis = null;
+let booted = false; // matchMedia re-ejecuta al cruzar breakpoints: scroll suave y preloader sólo una vez
+gsap.matchMedia().add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 900px)" }, (ctx) => {
+  const { motion, desktop } = ctx.conditions;
+  if (!motion) { $(".pre")?.remove(); document.body.classList.remove("lock"); gsap.set(".through .cap", { opacity: 1 }); $$(".ct").forEach((c) => (c.textContent = c.dataset.to)); return; }
+  const first = !booted; booted = true;
+
+  // Lenis por DURACIÓN (no lerp): frenado exponencial, se siente "pesado y caliente"
+  if (first) {
+  lenis = new Lenis({ duration: 1.35, easing: (t) => 1 - Math.pow(1 - t, 4), anchors: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+  }
+
+  if (first) {
+  // ---------- 1. PRELOADER: letras que titilan como fósforos + destello ----------
+  const pre = SplitText.create(".pre h2", { type: "chars" });
+  const flick = gsap.timeline({ onComplete: () => { $(".pre")?.remove(); document.body.classList.remove("lock"); lenis.start(); ScrollTrigger.refresh(); } });
+  pre.chars.forEach((c, i) => {
+    flick.to(c, { keyframes: [{ opacity: 1, duration: .05 }, { opacity: .1, duration: .06 }, { opacity: 1, duration: .04 }, { opacity: .3, duration: .05 }, { opacity: 1, duration: .1 }], ease: "steps(1)" }, Math.random() * 1.1);
+  });
+  flick.to(".pre-flash", { opacity: 1, scale: 1.4, duration: .35, ease: "power2.in" }, 1.7)
+    .to(".pre h2", { scale: 1.3, autoAlpha: 0, duration: .35 }, 1.7)
+    .to(".pre", { autoAlpha: 0, duration: .6 }, 2.1)
+    .from(".hero-bg", { scale: 1.3, filter: "brightness(3)", duration: 1.8, ease: "expo.out" }, 2.1)
+    .from(".hero h1 > span", { yPercent: 100, autoAlpha: 0, stagger: .1, duration: 1.2, ease: "expo.out" }, 2.3)
+    .from(".hero-row", { autoAlpha: 0, y: 30, duration: .9 }, 2.7);
+
+  }
+  // Hero: parallax del fondo y titular que se comprime (eje wdth variable)
+  gsap.to(".hero-bg", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.fromTo(".hero h1", { fontVariationSettings: '"wdth" 75' }, { fontVariationSettings: '"wdth" 100', letterSpacing: "-0.06em", yPercent: -20, ease: "none", immediateRender: false, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  ScrollTrigger.create({ start: 80, onUpdate: (s) => $(".hdr").classList.toggle("solid", s.scroll() > 80) });
+
+  // ---------- 2. ZOOM A TRAVÉS DE "FUEGO": escala la máscara hasta abrir la O ----------
+  const txt = $("#fuego-txt");
+    const zoom = () => {
+    let ext;
+    try { ext = $("#fuego-measure").getExtentOfChar(4); } catch { return "1230px 430px"; } // la "O"
+    const cx = ext.x + ext.width / 2, cy = ext.y + ext.height / 2;
+    return `${cx}px ${cy}px`;
+  };
+  gsap.timeline({ scrollTrigger: { trigger: ".through", start: "top top", end: desktop ? "+=230%" : "+=180%", pin: true, scrub: 1, invalidateOnRefresh: true } })
+    // escala máx 14: a 60× el glifo mide ~26.000 px y Chrome deja de rasterizar la máscara
+    .fromTo(txt, { scale: .82, svgOrigin: () => zoom().replace(/px/g, "") }, { scale: 14, ease: "power3.in", duration: 1 })
+    .to(".fuego-veil", { opacity: 0, ease: "power1.in", duration: .25 }, .75)
+    .to(".through .hint", { autoAlpha: 0, duration: .15 }, 0)
+    .fromTo(".through .behind img", { scale: 1.35 }, { scale: 1, ease: "power2.out", duration: 1 }, 0)
+    .to(".through .cap", { opacity: 1, y: -10, duration: .2 }, .85);
+
+  // ---------- 3. CORTES: el mazo se abre en abanico con scrub ----------
+  const cuts = $$(".cut"), n = cuts.length;
+  gsap.set(cuts, { y: 80, rotation: (i) => (i - 2) * 1.5 });
+  gsap.timeline({ scrollTrigger: { trigger: ".deck", start: "top top", end: "+=200%", pin: true, scrub: 1 } })
+    .from(".deck-head > *", { y: 60, autoAlpha: 0, stagger: .1, duration: .3 })
+    .to(cuts, {
+      x: (i) => (i - (n - 1) / 2) * (desktop ? 190 : 46),
+      y: (i) => Math.abs(i - (n - 1) / 2) * (desktop ? 34 : 18),
+      rotation: (i) => (i - (n - 1) / 2) * (desktop ? 9 : 7),
+      ease: "power3.inOut", duration: 1, stagger: .04,
+    }, .15)
+    .to(cuts[2], { scale: 1.08, zIndex: 10, duration: .3 }, .9);
+  cuts.forEach((c) => {
+    c.addEventListener("pointerenter", () => gsap.to(c, { yPercent: -10, scale: 1.06, zIndex: 20, duration: .4, ease: "power3.out" }));
+    c.addEventListener("pointerleave", () => gsap.to(c, { yPercent: 0, scale: 1, zIndex: 1, duration: .4 }));
+  });
+
+  // ---------- 4. LA SAL: calor que ondula el texto + palabras que se encienden ----------
+  const salt = SplitText.create(".sal-txt", { type: "words" });
+  gsap.fromTo(salt.words, { color: "#4a403a" }, { color: "#f2ede4", stagger: .1, ease: "none", scrollTrigger: { trigger: ".salt", start: "top 70%", end: "center 45%", scrub: true } });
+  gsap.timeline({ scrollTrigger: { trigger: ".salt", start: "top bottom", end: "bottom top", scrub: true } })
+    .to("#disp", { attr: { scale: 22 }, ease: "sine.inOut", duration: .5 })
+    .to("#disp", { attr: { scale: 0 }, ease: "sine.inOut", duration: .5 });
+  gsap.to("#turb", { attr: { baseFrequency: "0.016 0.07" }, duration: 3, repeat: -1, yoyo: true, ease: "sine.inOut" });
+  $$(".ct").forEach((c) => gsap.from(c, { textContent: 0, duration: 1.6, ease: "power2.out", snap: { textContent: 1 }, scrollTrigger: { trigger: c, start: "top 85%" } }));
+
+  // ---------- 5. CARTA: título con eje wdth animado + ítems escalonados ----------
+  gsap.fromTo(".tilt", { fontVariationSettings: '"wdth" 75', letterSpacing: "0.04em" }, { fontVariationSettings: '"wdth" 100', letterSpacing: "-0.04em", ease: "none", scrollTrigger: { trigger: ".carta", start: "top bottom", end: "top 20%", scrub: true } });
+  gsap.from(".item", { y: 40, autoAlpha: 0, stagger: .05, duration: .8, ease: "power3.out", scrollTrigger: { trigger: ".carta-cols", start: "top 80%" } });
+
+  // ---------- 6. RESERVA ----------
+  gsap.fromTo(".res-bg img", { yPercent: -15 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".res", start: "top bottom", end: "bottom bottom", scrub: true } });
+  gsap.from(".res h2 span", { xPercent: (i) => (i ? 40 : -40), autoAlpha: 0, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: ".res", start: "top 55%" } });
+  $$("[data-magnet]").forEach((el) => {
+    const xTo = gsap.quickTo(el, "x", { duration: .6, ease: "elastic.out(1,.4)" }), yTo = gsap.quickTo(el, "y", { duration: .6, ease: "elastic.out(1,.4)" });
+    el.addEventListener("pointermove", (e) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .3); yTo((e.clientY - r.top - r.height / 2) * .3); });
+    el.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
+  });
+});
+
+// ---------- MENÚ mobile: telón de brasa desde abajo ----------
+const mnav = $(".mnav");
+const mTl = gsap.timeline({ paused: true }).to(mnav, { clipPath: "inset(0% 0 0 0)", duration: .8, ease: "expo.inOut" }).from(".mnav a span", { yPercent: 100, stagger: .06, duration: .7, ease: "expo.out" }, .35);
+const menu = (o) => { o ? mTl.play() : mTl.reverse(); $("[data-open]").setAttribute("aria-expanded", o); mnav.setAttribute("aria-hidden", !o); lenis && (o ? lenis.stop() : lenis.start()); };
+$("[data-open]").addEventListener("click", () => menu(true));
+$("[data-close]").addEventListener("click", () => menu(false));
+$$("[data-ml]").forEach((a) => a.addEventListener("click", () => menu(false)));
+addEventListener("keydown", (e) => e.key === "Escape" && menu(false));
+</script>
+
+<style>
+#jmc-pill{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:9999;display:flex;gap:10px;align-items:center;white-space:nowrap;background:#16110e;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 7px 7px 14px;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .3s}
+#jmc-pill b{background:#FF6B2C;color:#fff;border-radius:99px;padding:7px 11px;font-weight:700}
+#jmc-pill:hover b{background:#ff8a55}
+#jmc-pill i{font-style:normal}
+@media(max-width:520px){#jmc-pill i{display:none}}
+@media print{#jmc-pill{display:none}}
+</style>
+<a id="jmc-pill" href="../../index.html#sitios" aria-label="Sitio de muestra con negocio ficticio, hecho por Mariano Campuzano. Volver al portfolio y pedir uno así."><span><i>Sitio de muestra · </i>negocio ficticio<i> · por Mariano Campuzano</i></span><b>Quiero uno así →</b></a>
+</body>
+</html>

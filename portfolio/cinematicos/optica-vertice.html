@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<meta name="author" content="Julio Mariano Campuzano" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<title>Óptica Vértice — Óptica premium</title>
+<meta name="description" content="Óptica premium en Rosario. Armazones de autor, examen visual computarizado y lentes progresivos de última generación." />
+<meta name="theme-color" content="#f7f7f5" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css" />
+<style>
+/* =========================================================
+   ÓPTICA VÉRTICE — blanco óptico, negro y azul cobalto.
+   Syne (ancha, técnica) + Outfit. Firma: lupa que sigue al
+   cursor, cartilla que ENFOCA con scrub, revelado tipo iris y
+   colección arrastrable con inercia (Draggable + Inertia).
+   ========================================================= */
+:root{
+  --white:#f7f7f5; --black:#0a0a0a; --cobalt:#2340ff; --tint:#e6eaff; --grey:#8a8a86;
+  --d:"Syne",system-ui,sans-serif; --b:"Outfit",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--white);color:var(--black);font-family:var(--b);font-weight:300;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--cobalt);color:#fff}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+.lock{overflow:hidden}
+.mono{font-family:var(--d);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+
+/* ---------- Preloader: dos lentes que se unen y parpadean ---------- */
+.pre{position:fixed;inset:0;z-index:100;background:var(--black);display:grid;place-items:center}
+.pre svg{width:min(70vw,520px);overflow:visible}
+.pre circle{fill:none;stroke:#fff;stroke-width:2}
+.pre path{fill:none;stroke:#fff;stroke-width:2}
+.pre .pupil{fill:var(--cobalt);stroke:none}
+.pre p{position:absolute;bottom:8vh;color:var(--grey)}
+
+/* ---------- Header + panel (Motion) ---------- */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,40px);mix-blend-mode:difference;color:#fff}
+.logo{font-family:var(--d);font-weight:800;font-size:1.3rem;letter-spacing:.02em}
+.logo sup{font-size:.55em;color:var(--cobalt)}
+.hdr nav{display:none;gap:28px}
+.hdr nav a{font-size:.85rem;position:relative}
+.hdr nav a::before{content:"";position:absolute;left:-12px;top:50%;width:6px;height:6px;border-radius:50%;background:currentColor;transform:translateY(-50%) scale(0);transition:transform .3s}
+.hdr nav a:hover::before{transform:translateY(-50%) scale(1)}
+.menu-b{font-family:var(--d);font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;border:1px solid currentColor;border-radius:99px}
+@media(min-width:900px){.hdr nav{display:flex}}
+.panel{position:fixed;top:10px;right:10px;bottom:10px;width:min(440px,calc(100vw - 20px));z-index:70;background:var(--cobalt);color:#fff;border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(110%)}
+.panel ul{list-style:none}
+.panel li a{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--d);font-weight:800;font-size:2.6rem;line-height:1.15;border-bottom:1px solid rgba(255,255,255,.25);padding:6px 0}
+.panel li a small{font-family:var(--b);font-weight:300;font-size:.8rem}
+.panel .close{align-self:flex-end;font-family:var(--d);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.scrim{position:fixed;inset:0;z-index:65;background:rgba(10,10,10,.4);opacity:0;pointer-events:none}
+
+/* ---------- HERO con lupa ---------- */
+.hero{position:relative;height:100svh;overflow:hidden;background:var(--black);color:#fff;clip-path:circle(0% at 50% 50%)}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;opacity:.88}
+.lens{position:absolute;left:0;top:0;width:clamp(150px,18vw,240px);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:3;
+  background-repeat:no-repeat;box-shadow:0 0 0 2px rgba(255,255,255,.9),0 0 0 9px rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.5),inset 0 0 40px rgba(35,64,255,.35);opacity:0}
+.lens::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 35%)}
+.hero-txt{position:absolute;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:clamp(24px,6vh,60px);z-index:2;pointer-events:none}
+.hero h1{font-family:var(--d);font-weight:800;font-size:clamp(3.4rem,12vw,12rem);line-height:.85;letter-spacing:-.04em}
+.hero h1 em{font-style:normal;color:var(--cobalt);-webkit-text-stroke:0}
+.hero-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:20px;font-size:.95rem;color:rgba(255,255,255,.8)}
+
+/* ---------- Cartilla que enfoca ---------- */
+.chart{position:relative;height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--white)}
+.chart-box{text-align:center;font-family:var(--d);font-weight:700;line-height:1.05;letter-spacing:.18em}
+.chart-box div{will-change:filter}
+.chart-meta{position:absolute;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);top:14vh;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.chart-meta h2{font-family:var(--d);font-weight:800;font-size:clamp(1.8rem,4vw,3.4rem);line-height:.95;max-width:12ch;letter-spacing:-.02em}
+.dio{font-family:var(--d);font-weight:800;font-size:clamp(2.4rem,6vw,5rem);color:var(--cobalt);text-align:right;line-height:1}
+.dio small{display:block;font-family:var(--b);font-weight:300;font-size:.8rem;color:var(--grey);letter-spacing:.1em;text-transform:uppercase}
+.chart-foot{position:absolute;bottom:6vh;left:0;right:0;text-align:center;color:var(--grey)}
+
+/* ---------- Colección arrastrable (iris de entrada) ---------- */
+.coll{position:relative;background:var(--black);color:#fff;padding:16vh 0 14vh;overflow:hidden;clip-path:circle(0% at 50% 0%)}
+.coll-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 clamp(16px,3vw,40px);margin-bottom:7vh;flex-wrap:wrap}
+.coll-head h2{font-family:var(--d);font-weight:800;font-size:clamp(2.8rem,8vw,7.5rem);line-height:.86;letter-spacing:-.04em}
+.coll-head p{max-width:32ch;color:rgba(255,255,255,.65)}
+.rail{overflow:visible;padding:0 clamp(16px,3vw,40px);cursor:grab}
+.rail:active{cursor:grabbing}
+.track{display:flex;gap:clamp(12px,1.6vw,22px);width:max-content;touch-action:pan-y}
+.frame{width:clamp(250px,30vw,420px);flex-shrink:0;user-select:none}
+.frame .im{aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:#1b1b1b}
+.frame img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.frame:hover img{transform:scale(1.05)}
+.frame .info{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
+.frame h3{font-family:var(--d);font-weight:700;font-size:1.3rem}
+.frame span{color:rgba(255,255,255,.6);font-size:.9rem}
+.prog{margin:6vh clamp(16px,3vw,40px) 0;height:2px;background:rgba(255,255,255,.15);position:relative}
+.prog b{position:absolute;inset:0;background:var(--cobalt);transform-origin:left;transform:scaleX(0)}
+.drag-hint{display:inline-flex;align-items:center;gap:10px}
+.drag-hint i{width:38px;height:38px;border:1px solid rgba(255,255,255,.4);border-radius:50%;display:grid;place-items:center;font-style:normal}
+
+/* ---------- Servicios ---------- */
+.serv{padding:18vh clamp(16px,3vw,40px)}
+.serv h2{font-family:var(--d);font-weight:800;font-size:clamp(2.6rem,7vw,6.5rem);line-height:.9;letter-spacing:-.04em;margin-bottom:8vh}
+.serv-grid{display:grid;gap:clamp(12px,2vw,24px)}
+@media(min-width:900px){.serv-grid{grid-template-columns:1.2fr 1fr 1fr}}
+.card{position:relative;border-radius:18px;overflow:hidden;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:#fff;isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.85),transparent 60%);z-index:-1}
+.card.solid{background:var(--cobalt)}
+.card.solid::before{display:none}
+.card h3{font-family:var(--d);font-weight:700;font-size:1.6rem;line-height:1.05}
+.card p{margin-top:8px;color:rgba(255,255,255,.78);font-size:.95rem;max-width:34ch}
+@media(min-width:900px){.card.big{grid-row:span 2;min-height:640px}}
+
+/* ---------- Turnos ---------- */
+.turnos{display:grid;min-height:100svh;background:var(--tint)}
+@media(min-width:900px){.turnos{grid-template-columns:1fr 1fr}}
+.turnos .ph{position:relative;overflow:hidden;min-height:50svh}
+.turnos .ph img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover}
+.turnos .tx{padding:14vh clamp(16px,4vw,56px) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:8vh}
+.turnos h2{font-family:var(--d);font-weight:800;font-size:clamp(2.8rem,6.5vw,6rem);line-height:.88;letter-spacing:-.04em}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--black);color:#fff;border-radius:99px;padding:18px 28px;font-family:var(--d);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-top:5vh}
+.btn:hover{background:var(--cobalt)}
+.turnos dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;font-size:.95rem}
+.turnos dt{color:var(--cobalt);font-weight:500;margin-bottom:4px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(10,10,10,.15);padding-top:14px;font-size:.75rem;color:var(--grey)}
+
+@media (prefers-reduced-motion: reduce){.pre{display:none}.hero,.coll{clip-path:none!important}*{transition:none!important}}
+</style>
+</head>
+<body class="lock">
+
+<!-- ================= PRELOADER ================= -->
+<div class="pre" aria-hidden="true">
+  <svg viewBox="-160 -60 320 120">
+    <g class="l-left"><circle cx="-62" cy="0" r="48" /><circle class="pupil" cx="-62" cy="0" r="9" /></g>
+    <g class="l-right"><circle cx="62" cy="0" r="48" /><circle class="pupil" cx="62" cy="0" r="9" /></g>
+    <path class="bridge" d="M-14 -6 Q0 -18 14 -6" />
+  </svg>
+  <p class="mono">Calibrando</p>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr">
+  <a href="#top" class="logo">VÉRTICE<sup>●</sup></a>
+  <nav aria-label="Principal"><a href="#graduacion">Graduación</a><a href="#coleccion">Colección</a><a href="#servicios">Servicios</a><a href="#turnos">Turnos</a></nav>
+  <button class="menu-b" data-open aria-expanded="false">Menú</button>
+</header>
+<div class="scrim" data-close></div>
+<nav class="panel" aria-label="Menú" aria-hidden="true">
+  <button class="close" data-close>Cerrar ✕</button>
+  <ul>
+    <li><a href="#graduacion" data-pl>Graduación <small>01</small></a></li>
+    <li><a href="#coleccion" data-pl>Colección <small>02</small></a></li>
+    <li><a href="#servicios" data-pl>Servicios <small>03</small></a></li>
+    <li><a href="#turnos" data-pl>Turnos <small>04</small></a></li>
+  </ul>
+  <p class="mono">Bv. Oroño 1.850 · Rosario</p>
+</nav>
+
+<main>
+<!-- ================= HERO + LUPA ================= -->
+<section class="hero" id="top">
+  <div class="hero-img"><img id="hero-src" src="https://images.unsplash.com/photo-1758552322632-ba288778c770?auto=format&fit=crop&w=2400&q=85" alt="Tres armazones modernos sobre fondo oscuro" width="2400" height="1600" fetchpriority="high" /></div>
+  <div class="lens" aria-hidden="true"></div>
+  <div class="hero-txt">
+    <p class="mono" style="color:var(--cobalt)">Óptica premium · Rosario</p>
+    <h1>Ver bien<br/>es un <em>lujo</em>.</h1>
+    <div class="hero-row"><span>Armazones de autor · lentes de precisión</span><span class="mono">Mové el cursor ↗</span></div>
+  </div>
+</section>
+
+<!-- ================= CARTILLA QUE ENFOCA ================= -->
+<section class="chart" id="graduacion">
+  <div class="chart-meta">
+    <h2>Tu graduación, al milímetro.</h2>
+    <p class="dio"><small>Corrección</small><span class="dio-n">-3.00</span></p>
+  </div>
+  <div class="chart-box" aria-label="Cartilla de agudeza visual">
+    <div style="font-size:clamp(4rem,11vw,9rem)">E</div>
+    <div style="font-size:clamp(2.6rem,6.5vw,5.5rem)">F P</div>
+    <div style="font-size:clamp(2rem,4.8vw,4rem)">T O Z</div>
+    <div style="font-size:clamp(1.5rem,3.4vw,2.9rem)">L P E D</div>
+    <div style="font-size:clamp(1.15rem,2.5vw,2.1rem)">P E C F D</div>
+    <div style="font-size:clamp(.9rem,1.8vw,1.5rem)">E D F C Z P</div>
+    <div style="font-size:clamp(.75rem,1.3vw,1.1rem)">F E L O P Z D</div>
+  </div>
+  <p class="chart-foot mono">Examen visual computarizado · 40 minutos</p>
+</section>
+
+<!-- ================= COLECCIÓN (iris + drag) ================= -->
+<section class="coll" id="coleccion">
+  <div class="coll-head">
+    <h2>Colección<br/>otoño 26</h2>
+    <div><p>Acetato italiano, titanio japonés y madera de guayubira. Series cortas, numeradas.</p><p class="drag-hint mono" style="margin-top:18px"><i>↔</i>Arrastrá</p></div>
+  </div>
+  <div class="rail">
+    <div class="track">
+      <article class="frame"><div class="im"><img src="https://images.unsplash.com/photo-1614715838608-dd527c46231d?auto=format&fit=crop&w=900&q=80" alt="Anteojos con marco plateado sobre mesa blanca" loading="lazy" width="900" height="1125" /></div><div class="info"><h3>Lumbre 01</h3><span>Titanio · USD 340</span></div></article>
+      <article class="frame"><div class="im"><img src="https://images.unsplash.com/photo-1556306510-31ca015374b0?auto=format&fit=crop&w=900&q=80" alt="Anteojos de marco negro" loading="lazy" width="900" height="1125" /></div><div class="info"><h3>Noche 04</h3><span>Acetato · USD 290</span></div></article>
+      <article class="frame"><div class="im"><img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=900&q=80" alt="Anteojos de marco negro sobre mesa de madera" loading="lazy" width="900" height="1125" /></div><div class="info"><h3>Taller 02</h3><span>Acetato · USD 270</span></div></article>
+      <article class="frame"><div class="im"><img src="https://images.unsplash.com/photo-1603578119639-798b8413d8d7?auto=format&fit=crop&w=900&q=80" alt="Anteojos con marco negro y marrón" loading="lazy" width="900" height="1125" /></div><div class="info"><h3>Carey 07</h3><span>Acetato · USD 310</span></div></article>
+      <article class="frame"><div class="im"><img src="https://images.unsplash.com/photo-1769414017326-6ea5d70f7884?auto=format&fit=crop&w=900&q=80" alt="Anteojos negros y transparentes flotando" loading="lazy" width="900" height="1125" /></div><div class="info"><h3>Cristal 03</h3><span>Bicolor · USD 320</span></div></article>
+      <article class="frame"><div class="im"><img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=900&q=80" alt="Anteojos transparentes sobre un libro" loading="lazy" width="900" height="1125" /></div><div class="info"><h3>Página 05</h3><span>Transparente · USD 260</span></div></article>
+      <article class="frame"><div class="im"><img src="https://images.unsplash.com/photo-1646084081219-1090f72a531c?auto=format&fit=crop&w=900&q=80" alt="Par de anteojos sobre superficie blanca" loading="lazy" width="900" height="1125" /></div><div class="info"><h3>Blanco 06</h3><span>Titanio · USD 360</span></div></article>
+    </div>
+  </div>
+  <div class="prog"><b></b></div>
+</section>
+
+<!-- ================= SERVICIOS ================= -->
+<section class="serv" id="servicios">
+  <h2 class="sh">Servicios</h2>
+  <div class="serv-grid">
+    <article class="card big"><img src="https://images.unsplash.com/photo-1576210117723-cd06449a467d?auto=format&fit=crop&w=1200&q=80" alt="Examen médico de la vista" loading="lazy" width="1200" height="1500" /><h3>Examen visual computarizado</h3><p>Autorrefractómetro, tonometría y topografía corneal. Resultados en el momento.</p></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1539036776273-021ec1d78bec?auto=format&fit=crop&w=1000&q=80" alt="Equipo blanco para examen de la vista" loading="lazy" width="1000" height="800" /><h3>Lentes progresivos</h3><p>Tallado digital libre de distorsión, centrado con medición 3D.</p></article>
+    <article class="card solid"><h3>Ajuste de por vida</h3><p>Limpieza ultrasónica, plaquetas y tornillería sin cargo mientras uses tus anteojos.</p></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1486250944723-86bca2b15b06?auto=format&fit=crop&w=1000&q=80" alt="Anteojos de colores ordenados en un exhibidor" loading="lazy" width="1000" height="800" /><h3>Asesoría de rostro</h3><p>Elegimos el armazón por proporciones, piel y uso diario.</p></article>
+    <article class="card"><img src="https://images.unsplash.com/photo-1743183988213-d5e24edf3dc8?auto=format&fit=crop&w=1000&q=80" alt="Anteojos apoyados sobre una cartilla visual" loading="lazy" width="1000" height="800" /><h3>Contactología</h3><p>Lentes de contacto blandas, rígidas y para queratocono.</p></article>
+  </div>
+</section>
+
+<!-- ================= TURNOS ================= -->
+<section class="turnos" id="turnos">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1604781099561-c70393a38a6d?auto=format&fit=crop&w=1400&q=80" alt="Mujer con campera de jean usando anteojos" loading="lazy" width="1400" height="1750" /></div>
+  <div class="tx">
+    <div>
+      <p class="mono" style="color:var(--cobalt)">Turnos</p>
+      <h2 class="sh">Reservá tu examen. Salí viendo distinto.</h2>
+      <a href="https://wa.me/5493764148342?text=Hola%20Mariano%2C%20vi%20el%20sitio%20de%20muestra%20%C2%AB%C3%93ptica%20V%C3%A9rtice%C2%BB%20y%20quiero%20uno%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn" data-magnet>Pedir turno →</a>
+    </div>
+    <div>
+      <dl>
+        <div><dt>Dirección</dt><dd>Bv. Oroño 1.850, Rosario</dd></div>
+        <div><dt>Horario</dt><dd>Lun a Sáb · 9:30 a 19:30</dd></div>
+        <div><dt>Obras sociales</dt><dd>Consultá convenios vigentes</dd></div>
+      </dl>
+      <footer class="foot" style="margin-top:6vh"><span>© Óptica Vértice</span><span>Fotos: Unsplash</span></footer>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/InertiaPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@14.11.1/dist/motion.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, Draggable, InertiaPlugin);
+const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const { animate, stagger: mStagger } = Motion;
+
+/* ---------- LUPA: el círculo muestra la misma foto ampliada 2.2× ---------- */
+const lens = $(".lens"), hero = $(".hero"), heroImg = $("#hero-src");
+const ZOOM = 2.2;
+lens.style.backgroundImage = `url("${heroImg.currentSrc || heroImg.src}")`;
+const lx = gsap.quickTo(lens, "x", { duration: .45, ease: "power3" }), ly = gsap.quickTo(lens, "y", { duration: .45, ease: "power3" });
+const placeLens = (cx, cy) => {
+  const r = hero.getBoundingClientRect(), s = lens.offsetWidth;
+  const x = cx - r.left, y = cy - r.top;
+  lx(x - s / 2); ly(y - s / 2);
+  // object-fit: cover → calcular el tamaño real dibujado de la imagen
+  const ir = heroImg.naturalWidth / heroImg.naturalHeight || 1.5, hr = r.width / r.height;
+  const dw = ir > hr ? r.height * ir : r.width, dh = ir > hr ? r.height : r.width / ir;
+  const ox = (r.width - dw) / 2, oy = (r.height - dh) / 2;
+  lens.style.backgroundSize = `${dw * ZOOM}px ${dh * ZOOM}px`;
+  lens.style.backgroundPosition = `${-((x - ox) * ZOOM - s / 2)}px ${-((y - oy) * ZOOM - s / 2)}px`;
+};
+hero.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { placeLens(e.clientX, e.clientY); gsap.to(lens, { opacity: 1, duration: .3 }); } });
+hero.addEventListener("pointerleave", () => gsap.to(lens, { opacity: 0, duration: .3 }));
+
+let lenis = null;
+let booted = false; // matchMedia re-ejecuta al cruzar breakpoints: scroll suave y preloader sólo una vez
+gsap.matchMedia().add({ motion: "(prefers-reduced-motion: no-preference)", desktop: "(min-width: 900px)", touch: "(hover: none)" }, (ctx) => {
+  const { motion, desktop, touch } = ctx.conditions;
+  if (!motion) { $(".pre")?.remove(); document.body.classList.remove("lock"); return; }
+  const first = !booted; booted = true;
+
+  if (first) {
+  lenis = new Lenis({ lerp: 0.1, anchors: true });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+  }
+
+  if (first) {
+  // ---------- 1. PRELOADER: lentes que se encuentran, parpadeo, iris que abre ----------
+  const h1 = SplitText.create(".hero h1", { type: "lines,words", mask: "lines" });
+  gsap.timeline({ onComplete: () => { $(".pre")?.remove(); document.body.classList.remove("lock"); lenis.start(); ScrollTrigger.refresh(); } })
+    .from(".pre circle:not(.pupil)", { drawSVG: "0%", duration: 1.1, ease: "power2.inOut", stagger: .15 })
+    .from(".l-left", { x: -70, duration: 1.1, ease: "expo.out" }, .2)
+    .from(".l-right", { x: 70, duration: 1.1, ease: "expo.out" }, .2)
+    .from(".bridge", { drawSVG: "50% 50%", duration: .5 }, .9)
+    .from(".pupil", { scale: 0, transformOrigin: "50% 50%", duration: .4, ease: "back.out(3)" }, 1.1)
+    .to(".pupil", { x: 14, duration: .35, ease: "power2.inOut", yoyo: true, repeat: 1 }, 1.5)
+    .to(".pre svg", { scaleY: .04, duration: .09, yoyo: true, repeat: 1, transformOrigin: "50% 50%" }, 2.25)  // parpadeo
+    .to(".pre p", { autoAlpha: 0, duration: .2 }, 2.4)
+    .to(".pre svg", { scale: 9, autoAlpha: 0, duration: .9, ease: "expo.in" }, 2.5)
+    .to(".hero", { clipPath: "circle(150% at 50% 50%)", duration: 1.3, ease: "expo.inOut" }, 2.9)
+    .set(".pre", { autoAlpha: 0 }, 3.2)
+    .from(".hero-img img", { scale: 1.4, duration: 2, ease: "expo.out" }, 2.9)
+    .from(h1.lines, { yPercent: 110, stagger: .1, duration: 1.2, ease: "expo.out" }, 3.4)
+    .from(".hero-row, .hero-txt > .mono", { autoAlpha: 0, y: 14, duration: .8 }, 3.8);
+
+  }
+  // Mobile: la lupa recorre la foto sola (MotionPath sobre una elipse simple)
+  if (touch) {
+    gsap.set(lens, { opacity: 1 });
+    const p = { a: 0 };
+    gsap.to(p, { a: Math.PI * 2, duration: 9, repeat: -1, ease: "none", onUpdate: () => {
+      const r = hero.getBoundingClientRect();
+      placeLens(r.left + r.width * (.5 + Math.cos(p.a) * .28), r.top + r.height * (.38 + Math.sin(p.a) * .14));
+    } });
+  }
+
+  // Hero: al salir, la foto se desenfoca (pierde foco = transición a la cartilla)
+  gsap.to(".hero-img", { filter: "blur(16px)", scale: 1.1, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+
+  // ---------- 2. CARTILLA: cada renglón enfoca en secuencia (pin + scrub) ----------
+  const rows = $$(".chart-box div");
+  gsap.set(rows, { filter: "blur(14px)", opacity: .35 });
+  const dio = { v: -3 };
+  const chart = gsap.timeline({ scrollTrigger: { trigger: ".chart", start: "top top", end: desktop ? "+=200%" : "+=160%", pin: true, scrub: .8 } });
+  rows.forEach((r, i) => chart.to(r, { filter: "blur(0px)", opacity: 1, duration: .5, ease: "power2.out" }, i * .35));
+  chart.to(dio, { v: 0, ease: "none", duration: rows.length * .35 + .15, onUpdate: () => ($(".dio-n").textContent = (dio.v === 0 ? "0.00" : dio.v.toFixed(2))) }, 0)
+       .to(".chart-box", { scale: 1.08, ease: "none", duration: rows.length * .35 }, 0)
+       .to(".dio", { color: "#0a0a0a", duration: .2 });
+
+  // ---------- 3. IRIS: la colección se abre desde arriba como una pupila ----------
+  gsap.to(".coll", { clipPath: "circle(150% at 50% 0%)", ease: "power2.inOut", scrollTrigger: { trigger: ".coll", start: "top 95%", end: "top 15%", scrub: 1 } });
+  gsap.from(".coll-head h2", { yPercent: 40, autoAlpha: 0, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".coll", start: "top 50%" } });
+
+  // ---------- 4. Titulares y servicios ----------
+  $$(".sh").forEach((h) => {
+    const s = SplitText.create(h, { type: "lines,words,chars", mask: "lines" });
+    gsap.from(s.chars, { yPercent: 100, stagger: .018, duration: 1, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%" } });
+  });
+  gsap.from(".card", { y: 100, scale: .92, filter: "blur(10px)", autoAlpha: 0, stagger: .1, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".serv-grid", start: "top 80%" } });
+  gsap.fromTo(".turnos .ph img", { yPercent: -15 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".turnos", start: "top bottom", end: "bottom bottom", scrub: true } });
+  $$("[data-magnet]").forEach((el) => {
+    const xTo = gsap.quickTo(el, "x", { duration: .6, ease: "elastic.out(1,.4)" }), yTo = gsap.quickTo(el, "y", { duration: .6, ease: "elastic.out(1,.4)" });
+    el.addEventListener("pointermove", (e) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * .35); yTo((e.clientY - r.top - r.height / 2) * .35); });
+    el.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
+  });
+});
+
+/* ---------- COLECCIÓN: Draggable + Inertia, con barra de progreso ---------- */
+const track = $(".track"), rail = $(".rail");
+const bounds = () => ({ minX: Math.min(0, rail.clientWidth - track.scrollWidth - parseFloat(getComputedStyle(rail).paddingLeft) * 2), maxX: 0 });
+const prog = gsap.quickSetter(".prog b", "scaleX");
+const [drag] = Draggable.create(track, {
+  type: "x", inertia: true, bounds: bounds(), edgeResistance: .85, allowNativeTouchScrolling: true,
+  onDrag() { prog(this.x / this.minX || 0); gsap.to(".frame", { skewX: gsap.utils.clamp(-8, 8, this.deltaX * -.4), duration: .3, overwrite: true }); },
+  onThrowUpdate() { prog(this.x / this.minX || 0); },
+  onRelease() { gsap.to(".frame", { skewX: 0, duration: .8, ease: "elastic.out(1,.4)" }); },
+});
+addEventListener("resize", () => drag.applyBounds(bounds()));
+
+/* ---------- MENÚ: panel cobalto con resorte (Motion) ---------- */
+const panel = $(".panel"), scrim = $(".scrim");
+const setMenu = (o) => {
+  animate(panel, { x: o ? "0%" : "110%" }, { type: "spring", stiffness: o ? 180 : 300, damping: o ? 22 : 30 });
+  animate(scrim, { opacity: o ? 1 : 0 }, { duration: .3 });
+  scrim.style.pointerEvents = o ? "auto" : "none";
+  if (o) animate(".panel li", { opacity: [0, 1], x: [40, 0] }, { delay: mStagger(.06, { startDelay: .15 }), duration: .5 });
+  $("[data-open]").setAttribute("aria-expanded", o); panel.setAttribute("aria-hidden", !o);
+  lenis && (o ? lenis.stop() : lenis.start());
+};
+$("[data-open]").addEventListener("click", () => setMenu(true));
+$$("[data-close]").forEach((b) => b.addEventListener("click", () => setMenu(false)));
+$$("[data-pl]").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+</script>
+
+<style>
+#jmc-pill{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));translate:-50% 0;z-index:9999;display:flex;gap:10px;align-items:center;white-space:nowrap;background:#16110e;color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 7px 7px 14px;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .3s}
+#jmc-pill b{background:#FF6B2C;color:#fff;border-radius:99px;padding:7px 11px;font-weight:700}
+#jmc-pill:hover b{background:#ff8a55}
+#jmc-pill i{font-style:normal}
+@media(max-width:520px){#jmc-pill i{display:none}}
+@media print{#jmc-pill{display:none}}
+</style>
+<a id="jmc-pill" href="../../index.html#sitios" aria-label="Sitio de muestra con negocio ficticio, hecho por Mariano Campuzano. Volver al portfolio y pedir uno así."><span><i>Sitio de muestra · </i>negocio ficticio<i> · por Mariano Campuzano</i></span><b>Quiero uno así →</b></a>
+</body>
+</html>
