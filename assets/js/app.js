@@ -242,7 +242,7 @@ if(G&&ST&&!RM){
 (function(){
   var f=$('#rango');if(!f)return;
   var res=$('#result'),txt=$('#rango-text'),cta=$('#rango-cta'),state={rubro:'',need:'',x:[]},busy=0;
-  var LAB={web1:'Una web de una página',web2:'Un sitio de varias secciones',tienda:'Una tienda o catálogo',bot:'Un asistente de WhatsApp',voz:'Recepción IA / Voz 24/7',app:'Automatizar procesos o un panel',nose:'Todavía no sé'};
+  var LAB={web1:'Una web de una página',web2:'Un sitio de varias secciones',tienda:'Una tienda o catálogo',bot:'Un asistente de WhatsApp',voz:'Recepción y turnos 24/7',app:'Automatizar procesos o un panel',nose:'Todavía no sé'};
   var XL={extraBot:'Asistente de WhatsApp',extraCatalogo:'Catálogo con carrito',extraAnim:'Animaciones a medida',mant:'Mantenimiento mensual'};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function rules(){

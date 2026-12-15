@@ -1,5 +1,20 @@
 [
   {
+    "slug": "autojobhunter-v2",
+    "titulo": "AutoJobHunter v2",
+    "tag": "Herramienta",
+    "lead": "App de escritorio para buscar empleo remoto internacional con doble ciudadanía italiana y argentina: encuentra ofertas recientes, adapta el CV a cada una y deja la postulación lista para revisar.",
+    "desafio": "Postularse a ofertas remotas en Europa, EE. UU. y LATAM implica revisar muchas bolsas a mano, descartar las que piden ciudadanía estadounidense o presencialidad y reescribir el CV y la carta para cada aviso, sin pagar APIs de IA.",
+    "incluye": "Carga del CV (PDF, DOCX o TXT) y perfil editable; búsqueda en 7 bolsas gratuitas filtrada a los últimos 1 a 7 días, con descarte de avisos 'US only' u 'on-site' y clasificación UE / LATAM / Global; puntaje ATS con keywords coincidentes y faltantes; CV ATS en PDF y carta de hasta 170 palabras generados con la sesión de ChatGPT Plus o Claude Pro del usuario, con control que avisa si aparecen datos que no están en el CV original; links de búsqueda para LinkedIn, Wellfound, Indeed, Glassdoor y otras redes; pre-llenado de formularios Greenhouse, Lever, Ashby y Workable sin enviarlos; envío opcional por Gmail y tablero de seguimiento exportable a CSV.",
+    "herramientas": "Python, Streamlit, Playwright, SQLite (WAL), fpdf2, pypdf, python-docx, APIs públicas y RSS de empleo",
+    "estado": "Funcional en uso local (Windows). Suite de validación automática con 10 de 10 pruebas en verde. La integración con ChatGPT y Claude se probó contra páginas simuladas: depende de que el usuario inicie sesión y de que esas webs no cambien su interfaz (tiene modo manual de respaldo).",
+    "url": null,
+    "texto_boton": "Ver el código",
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/autojobhunter-v2",
+    "fecha": "2026-12-15"
+  },
+  {
     "slug": "iglesia-el-faro-sitio-web-con-pagina-de-la-fundacion",
     "titulo": "Iglesia El Faro, sitio web con página de la Fundación",
     "tag": "Proyecto para cliente",
@@ -18,7 +33,7 @@
   },
   {
     "slug": "m3dina-studio-3d",
-    "titulo": "M3DINA Studio 3D AI",
+    "titulo": "M3DINA Taller 3D",
     "tag": "Proyecto para cliente",
     "lead": "Estudio de escritorio para un emprendimiento de impresión 3D: crear o traer una pieza, arreglarla, cotizarla y prepararla para imprimir en las dos impresoras del taller.",
     "desafio": "Pasar de una idea a una pieza lista para imprimir implicaba saltar entre varios programas. La dueña necesitaba un solo lugar, en español y sin depender de internet para lo básico.",
@@ -31,11 +46,12 @@
     "repo_url": null,
     "fecha": "2026-12-02",
     "img_web": "assets/img/proyectos/m3dina-studio-3d-web.jpg",
-    "img_movil": "assets/img/proyectos/m3dina-studio-3d-movil.jpg"
+    "img_movil": "assets/img/proyectos/m3dina-studio-3d-movil.jpg",
+    "barra": "M3DINA Taller 3D"
   },
   {
     "slug": "polizaflow",
-    "titulo": "PólizaFlow, renovación de pólizas",
+    "titulo": "Portal de Renovación de Pólizas",
     "tag": "Demo",
     "lead": "Demo comercial de un portal para renovar pólizas de un convenio odontológico: del primer recordatorio a la póliza pagada y conciliada, con asistente virtual en italiano.",
     "desafio": "Cuando todas las pólizas vencen el mismo día, el seguimiento de a una por mail o llamada se vuelve inmanejable. Quería mostrar en cinco minutos cómo se ordena todo ese flujo.",
@@ -48,7 +64,8 @@
     "repo_url": null,
     "fecha": "2026-12-02",
     "img_web": "assets/img/proyectos/polizaflow-web.jpg",
-    "img_movil": "assets/img/proyectos/polizaflow-movil.jpg"
+    "img_movil": "assets/img/proyectos/polizaflow-movil.jpg",
+    "barra": "demo · renovación de pólizas"
   },
   {
     "slug": "misfacturas",
@@ -142,7 +159,7 @@
   },
   {
     "slug": "flowforge",
-    "titulo": "FlowForge · automatizaciones con control",
+    "titulo": "Control de Flujos · automatizaciones paso a paso",
     "tag": "Proyecto estrella",
     "lead": "Armás flujos que conectan tus sistemas (validar datos, clasificar mensajes, calcular, registrar en el ERP, avisar al equipo) y mirás cada ejecución paso a paso: qué pasó, cuánto tardó y dónde se cortó.",
     "desafio": "Automatizaciones que fallan en silencio y nadie sabe por qué.",
@@ -158,7 +175,7 @@
     "img_movil": "assets/img/proyectos/flowforge-movil.jpg",
     "img_video": "assets/img/proyectos/flowforge-demo.mp4",
     "con_webm": true,
-    "barra": "demo · flowforge"
+    "barra": "demo · control de flujos"
   },
   {
     "slug": "atendia",
@@ -242,9 +259,9 @@
   },
   {
     "slug": "clara-recepcion-24-7",
-    "titulo": "Clara · Recepción y recuperación de pacientes 24/7",
+    "titulo": "Recepción y recuperación de pacientes 24/7",
     "tag": "Solución sectorial",
-    "lead": "Recepcionista inteligente para clínicas dentales y estéticas que atiende consultas fuera de horario o cuando recepción está ocupada, recupera llamadas perdidas por WhatsApp oficial y protege el presupuesto con topes claros.",
+    "lead": "Recepción automatizada para clínicas dentales y estéticas que atiende consultas fuera de horario o cuando el mostrador está ocupado, recupera llamadas perdidas por WhatsApp oficial y cuida el presupuesto con topes claros.",
     "desafio": "Muchas clínicas pierden un cuarto de sus llamadas en horarios pico y temen automatizar por miedo a citas inventadas, consejos médicos indebidos o facturas telefónicas impredecibles.",
     "incluye": "Atención 24/7 con aviso transparente de IA, confirmación de turnos solo contra disponibilidad verificada, derivación inmediata ante urgencias clínicas, recuperación automática de llamadas perdidas, panel de control para la clínica y topes mensuales de uso.",
     "herramientas": "Aplicación privada y orquestación con canales oficiales (arquitectura y código reservados).",
@@ -254,13 +271,13 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · clara recepción 24/7",
+    "barra": "demo · recepción de pacientes 24/7",
     "img_web": "assets/img/proyectos/clara-recepcion-24-7-web.jpg",
     "img_movil": "assets/img/proyectos/clara-recepcion-24-7-movil.jpg"
   },
   {
     "slug": "whatsapp-doctor",
-    "titulo": "WhatsApp Doctor · Salud de cuenta y control de costos",
+    "titulo": "Auditoría y control de gasto en WhatsApp Business",
     "tag": "Solución sectorial",
     "lead": "Diagnóstico y remediación para negocios con WhatsApp Business API activo que sufren plantillas rechazadas, calidad en riesgo o costos mensuales fuera de control.",
     "desafio": "Plantillas mal categorizadas, flujos duplicados y herramientas no oficiales disparan los costos de mensajería o ponen en riesgo el número principal del negocio.",
@@ -272,13 +289,13 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · whatsapp doctor",
+    "barra": "demo · control de WhatsApp Business",
     "img_web": "assets/img/proyectos/whatsapp-doctor-web.jpg",
     "img_movil": "assets/img/proyectos/whatsapp-doctor-movil.jpg"
   },
   {
     "slug": "multisede-inbox-ia",
-    "titulo": "MultiSede Inbox · Atención WhatsApp multi-sucursal",
+    "titulo": "Bandeja central de WhatsApp para sucursales",
     "tag": "Solución sectorial",
     "lead": "Bandeja centralizada con asistencia de IA para cadenas de clínicas, centros de estética o comercios con varias sedes, manteniendo los datos de cada sucursal estrictamente separados.",
     "desafio": "Cuando cada local atiende desde un teléfono distinto, dirección pierde visibilidad, se escapan consultas y cualquier error de permisos puede mezclar clientes entre sedes.",
@@ -290,13 +307,13 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · multisede inbox",
+    "barra": "demo · bandeja multi-sucursal",
     "img_web": "assets/img/proyectos/multisede-inbox-ia-web.jpg",
     "img_movil": "assets/img/proyectos/multisede-inbox-ia-movil.jpg"
   },
   {
     "slug": "clinicaflow-os",
-    "titulo": "ClínicaFlow OS · Agenda, confirmaciones y rescate de citas",
+    "titulo": "Gestión de citas y recordatorios para clínicas",
     "tag": "Solución sectorial",
     "lead": "Sistema operativo sin voz para clínicas chicas y medianas: seguimiento ordenado de pacientes, confirmaciones por WhatsApp oficial, señas online y rescate respetuoso de ausencias.",
     "desafio": "Los ausentismos sin aviso y el seguimiento manual quitan horas cada semana, mientras que las automatizaciones mal armadas terminan enviando mensajes a quien ya reservó o pidió la baja.",
@@ -308,13 +325,13 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · clinicaflow os",
+    "barra": "demo · gestión de citas clínicas",
     "img_web": "assets/img/proyectos/clinicaflow-os-web.jpg",
     "img_movil": "assets/img/proyectos/clinicaflow-os-movil.jpg"
   },
   {
     "slug": "sofia-legal-intake",
-    "titulo": "Sofía Legal Intake · Recepción y triaje para estudios jurídicos",
+    "titulo": "Recepción y clasificación de consultas jurídicas",
     "tag": "Solución sectorial",
     "lead": "Asistente de recepción y calificación inicial para estudios de abogados en español, inglés e italiano, diseñado para ordenar consultas fuera de horario sin emitir jamás opinión legal.",
     "desafio": "Las consultas urgentes fuera de horario se pierden en el buzón de voz, pero cualquier asistente genérico que opine sobre un caso expone al estudio a sanciones profesionales.",
@@ -326,13 +343,13 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · sofía legal intake",
+    "barra": "demo · recepción jurídica",
     "img_web": "assets/img/proyectos/sofia-legal-intake-web.jpg",
     "img_movil": "assets/img/proyectos/sofia-legal-intake-movil.jpg"
   },
   {
     "slug": "lexnotaria-iuris",
-    "titulo": "LexNotaria & Iuris · Gestión privada para escribanías y estudios",
+    "titulo": "Sistema privado para escribanías y estudios jurídicos",
     "tag": "Producto privado",
     "lead": "Plataforma privada pensada para ordenar la operación diaria de escribanías y estudios jurídicos: seguimiento de carpetas, agenda, documentación centralizada y apoyo en la preparación de escritos.",
     "desafio": "Reducir la carga administrativa y el seguimiento disperso en un entorno 100 % privado, sin exponer documentación sensible de clientes en servicios públicos.",
@@ -344,13 +361,13 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "lexnotaria & iuris · acceso privado",
+    "barra": "sistema privado · demo bajo solicitud",
     "img_web": "assets/img/proyectos/lexnotaria-iuris-web.jpg",
     "img_movil": "assets/img/proyectos/lexnotaria-iuris-movil.jpg"
   },
   {
     "slug": "mesaviva-multilocal",
-    "titulo": "MesaViva · Presencia digital y QR para restaurantes multi-local",
+    "titulo": "Carta QR y fidelización para restaurantes multi-local",
     "tag": "Solución sectorial",
     "lead": "Sistema de carta móvil, códigos QR permanentes por mesa, captación con consentimiento y seguimiento por sucursal para grupos gastronómicos de varios locales.",
     "desafio": "Muchos restaurantes pagan altas comisiones a plataformas externas, tienen webs que no generan base propia de clientes y reimprimen cartelería cada vez que cambia un enlace o un precio.",
@@ -362,13 +379,13 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · mesaviva multi-local",
+    "barra": "demo · restaurantes multi-local",
     "img_web": "assets/img/proyectos/mesaviva-multilocal-web.jpg",
     "img_movil": "assets/img/proyectos/mesaviva-multilocal-movil.jpg"
   },
   {
     "slug": "officeskill-studio",
-    "titulo": "OfficeSkill Studio · Procesos de oficina auditables",
+    "titulo": "Procesos administrativos auditables para estudios",
     "tag": "Solución sectorial",
     "lead": "Convierte tareas administrativas repetitivas de estudios contables y legales en procedimientos ejecutables paso a paso, con trazabilidad completa y protección previa de datos personales.",
     "desafio": "Los estudios pierden horas cada semana en controles repetitivos y dependen de la memoria de cada persona del equipo, con el riesgo extra de exponer datos confidenciales al automatizar.",
@@ -380,13 +397,13 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · officeskill studio",
+    "barra": "demo · procesos de estudio",
     "img_web": "assets/img/proyectos/officeskill-studio-web.jpg",
     "img_movil": "assets/img/proyectos/officeskill-studio-movil.jpg"
   },
   {
     "slug": "matias-media-buyer",
-    "titulo": "Matías · Copiloto de auditoría publicitaria (solo lectura)",
+    "titulo": "Auditoría semanal de campañas publicitarias",
     "tag": "Solución sectorial",
     "lead": "Audita campañas publicitarias a partir de exportaciones reales para detectar anuncios agotados o con gasto improductivo y proponer ajustes claros, sin tocar jamás el presupuesto sin aprobación humana.",
     "desafio": "Quienes invierten en pauta pierden presupuesto en anuncios que dejaron de rendir porque nadie revisa cuenta por cuenta todos los días, pero tampoco quieren que una IA mueva dinero sola.",
@@ -398,13 +415,13 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · matías auditoría ads",
+    "barra": "demo · auditoría publicitaria",
     "img_web": "assets/img/proyectos/matias-media-buyer-web.jpg",
     "img_movil": "assets/img/proyectos/matias-media-buyer-movil.jpg"
   },
   {
     "slug": "studiosintetico-ia",
-    "titulo": "StudioSintético · Producción creativa con transparencia IA",
+    "titulo": "Producción visual con aviso transparente para marcas",
     "tag": "Solución sectorial",
     "lead": "Flujo de producción de piezas visuales, guiones y landings promocionales con etiquetado transparente de contenido sintético y controles previos de cumplimiento para campañas digitales.",
     "desafio": "Las marcas necesitan producir material visual con agilidad sin exponerse a rechazos publicitarios, conflictos por marcas de terceros ni incumplimientos de transparencia en Europa y EE.UU.",
@@ -416,14 +433,14 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · studiosintético ia",
+    "barra": "demo · producción visual",
     "img_web": "assets/img/proyectos/studiosintetico-ia-web.jpg",
     "img_movil": "assets/img/proyectos/studiosintetico-ia-movil.jpg"
   },
   {
     "slug": "resilient-ai-router",
-    "titulo": "ResilientAI Router · Continuidad multi-API con control de gasto",
-    "tag": "Infraestructura IA",
+    "titulo": "Enrutador multi-proveedor con respaldo y tope de gasto",
+    "tag": "Infraestructura",
     "lead": "Capa de continuidad para asistentes y automatizaciones de empresas: combina múltiples proveedores oficiales de IA con conmutación automática ante caídas y límites estrictos de presupuesto.",
     "desafio": "Depender de un único proveedor de IA deja al negocio sin servicio cuando hay saturación o cortes, y sin límites claros una mala configuración puede generar facturas inesperadas.",
     "incluye": "Conmutación automática entre APIs oficiales ante saturación o fallos, protección de datos personales antes del envío, filtro de cumplimiento regional, topes diarios y mensuales de costo y reporte de disponibilidad.",
@@ -434,13 +451,13 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · resilientai router",
+    "barra": "demo · enrutador multi-proveedor",
     "img_web": "assets/img/proyectos/resilient-ai-router-web.jpg",
     "img_movil": "assets/img/proyectos/resilient-ai-router-movil.jpg"
   },
   {
     "slug": "suite-asistentes-b2b",
-    "titulo": "Suite de 5 asistentes comerciales B2B",
+    "titulo": "Asistentes comerciales a medida para equipos B2B",
     "tag": "Solución sectorial",
     "lead": "Cinco asistentes especializados entrenados con el manual comercial de cada empresa para preparar reuniones, responder objeciones, redactar propuestas, dar seguimiento e investigar cuentas.",
     "desafio": "Cada vendedor responde distinto, pierde tiempo redactando propuestas desde cero y los chats genéricos inventan precios o casos que la empresa no aprobó.",
@@ -452,14 +469,14 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "suite comercial b2b",
+    "barra": "demo · asistentes comerciales B2B",
     "img_web": "assets/img/proyectos/suite-asistentes-b2b-web.jpg",
     "img_movil": "assets/img/proyectos/suite-asistentes-b2b-movil.jpg"
   },
   {
     "slug": "asistente-ejecutivo-ia",
-    "titulo": "Asistente Ejecutivo con control humano",
-    "tag": "Herramienta IA",
+    "titulo": "Resumen diario y borradores con aprobación humana",
+    "tag": "Herramienta operativa",
     "lead": "Resume el día, prioriza pendientes y prepara borradores de respuesta para directivos y dueños de negocio, manteniendo siempre la aprobación humana antes de enviar nada externo.",
     "desafio": "Bandejas de entrada desbordadas y seguimientos olvidados consumen las primeras horas de cada jornada, pero delegar envíos automáticos sin revisión genera errores costosos.",
     "incluye": "Resumen diario ordenado por prioridad, borradores editables con aprobación previa, registro claro de acciones y vista limpia para escritorio y celular.",
@@ -470,14 +487,14 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · asistente ejecutivo",
+    "barra": "demo · resumen diario ejecutivo",
     "img_web": "assets/img/proyectos/asistente-ejecutivo-ia-web.jpg",
     "img_movil": "assets/img/proyectos/asistente-ejecutivo-ia-movil.jpg"
   },
   {
     "slug": "bomberos-ia-soporte",
     "titulo": "Soporte de incidencias y alertas operativas",
-    "tag": "Infraestructura IA",
+    "tag": "Infraestructura",
     "lead": "Tablero de monitoreo y respuesta rápida para agencias y equipos con múltiples automatizaciones: detecta caídas temprano, clasifica severidad y guía la resolución ordenada.",
     "desafio": "Cuando una automatización crítica se corta en silencio, el cliente se entera antes que el equipo técnico y se pierden pedidos o consultas.",
     "incluye": "Clasificación de incidentes por prioridad, guías paso a paso de recuperación, control de tiempos de atención y trazabilidad por cuenta.",
@@ -512,7 +529,7 @@
   },
   {
     "slug": "sprint-cierre-comercial",
-    "titulo": "Sprint de diagnóstico y propuesta comercial",
+    "titulo": "Diagnóstico y armado de propuestas comerciales",
     "tag": "Herramienta comercial",
     "lead": "Entorno estructurado para transformar una reunión de descubrimiento en un diagnóstico claro, alcance definido por etapas y propuesta formal sin idas y vueltas.",
     "desafio": "Las oportunidades B2B se enfrían cuando pasar de la primera llamada a una propuesta clara y ordenada lleva días de trabajo manual.",
@@ -524,7 +541,7 @@
     "repo_url": null,
     "solo_vitrina": true,
     "fecha": "2026-12-15",
-    "barra": "demo · sprint comercial",
+    "barra": "demo · propuestas comerciales",
     "img_web": "assets/img/proyectos/sprint-cierre-comercial-web.jpg",
     "img_movil": "assets/img/proyectos/sprint-cierre-comercial-movil.jpg"
   },
@@ -548,7 +565,7 @@
   },
   {
     "slug": "auditoria-procesos-ia",
-    "titulo": "Auditoría y hoja de ruta de procesos con IA",
+    "titulo": "Auditoría y hoja de ruta de procesos administrativos",
     "tag": "Herramienta comercial",
     "lead": "Sistema guiado de diagnóstico para pymes de salud, estudios y servicios: releva un proceso crítico con evidencia real y arma un plan priorizado antes de programar una sola línea.",
     "desafio": "Muchas empresas compran herramientas de IA sin saber dónde está el verdadero cuello de botella ni cómo medir si la mejora valió la pena.",
@@ -626,7 +643,7 @@
   },
   {
     "slug": "glosario-clinica",
-    "titulo": "Glosario de IA para clínicas",
+    "titulo": "Guía práctica de automatización para clínicas",
     "tag": "Demo",
     "lead": "Glosario interactivo que traduce los términos de IA y automatización a la realidad de una clínica, con búsqueda.",
     "desafio": "Que dueños y encargados hablen el mismo idioma antes de decidir qué automatizar.",
@@ -642,7 +659,7 @@
     "img_movil": "assets/img/proyectos/glosario-clinica-movil.jpg",
     "img_video": "assets/img/proyectos/glosario-clinica-demo.mp4",
     "con_webm": true,
-    "barra": "demo · glosario"
+    "barra": "demo · guía para clínicas"
   },
   {
     "slug": "revisor-de-mensajes",
@@ -686,7 +703,7 @@
   },
   {
     "slug": "ai-goldrush-builder",
-    "titulo": "AI GoldRush Builder",
+    "titulo": "Generador de prototipos web y validación",
     "tag": "Proyecto propio",
     "lead": "Elegís un rubro y un problema, y te arma la propuesta comercial completa: instrucciones para la IA, el prototipo de la herramienta, la tabla de precios y el flujo de automatización.",
     "desafio": "Pasar de una idea de negocio a una propuesta lista para mostrar a un cliente sin empezar de cero.",
@@ -702,7 +719,7 @@
     "img_movil": "assets/img/proyectos/ai-goldrush-builder-movil.jpg",
     "img_video": "assets/img/proyectos/ai-goldrush-builder-demo.mp4",
     "con_webm": true,
-    "barra": "demo · ai goldrush builder"
+    "barra": "demo · prototipos y validación"
   },
   {
     "slug": "agenda-de-pacientes",
@@ -985,7 +1002,7 @@
   },
   {
     "slug": "ai-cyberguard-pro",
-    "titulo": "AI CyberGuard Pro",
+    "titulo": "Detector de anomalías en redes y servidores",
     "tag": "Proyecto propio",
     "lead": "Un detector de actividad rara en servidores y equipos. Aprende cómo es un día normal en la red y avisa cuando algo se sale de lo común y se sostiene en el tiempo, sin llenarte de falsas alarmas.",
     "desafio": "Las reglas fijas solas se quedan cortas y un modelo solo tira demasiados avisos. Necesitaba algo que combine las dos cosas y solo alerte cuando vale la pena mirar.",
@@ -999,7 +1016,7 @@
     "fecha": "2026-11-23",
     "img_web": "assets/img/proyectos/ai-cyberguard-pro-web.jpg",
     "img_movil": "assets/img/proyectos/ai-cyberguard-pro-movil.jpg",
-    "barra": "terminal · AI CyberGuard Pro",
+    "barra": "terminal · detector de anomalías",
     "img_video": "assets/img/proyectos/ai-cyberguard-pro-demo.mp4",
     "con_webm": true
   }
