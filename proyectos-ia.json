@@ -1,5 +1,22 @@
 [
   {
+    "slug": "pantalla-calle-amin",
+    "titulo": "Pantalla de la calle de Electrónica Amin",
+    "tag": "Proyecto para cliente",
+    "lead": "Vidriera digital para la pantalla LED gigante que Electrónica Amin tiene en la calle, en Encarnación (Paraguay). Pasa sola, todo el día, los productos del local con foto, precio y cuotas, para que se lean desde la vereda y desde los autos.",
+    "desafio": "La tienda ya tenía una vidriera así en su tótem vertical, pero la pantalla de la calle es horizontal (3×2) y al poner lo mismo la foto se cortaba. Hacía falta una versión pensada para esa pantalla, que no necesite a nadie al lado y que nunca muestre un precio viejo.",
+    "incluye": "Un producto por vez, con foto grande, marca, nombre, precio en guaraníes, 12 cuotas sin interés con tarjeta Sudameris y si hay stock en el local. Pasan todos los productos con foto y stock, primero las ofertas y después el resto en un orden que cambia cada día. Precios y stock se actualizan solos cada 15 minutos. Se adapta a cualquier resolución sin cortar nada. Si se corta internet, reintenta sola. Se ajusta el tiempo de cada producto desde la dirección. Franja fija con la web, el WhatsApp y la ciudad.",
+    "herramientas": "React y JavaScript, sobre la misma web y el mismo catálogo en vivo de www.amin.com.py. Cloudflare Pages. Hecho con Claude Code.",
+    "estado": "Publicado en www.amin.com.py/pantalla desde diciembre de 2026, listo para que la tienda lo ponga en su pantalla de la calle.",
+    "url": "https://www.amin.com.py/pantalla",
+    "texto_boton": "Ver la pantalla en vivo",
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/pantalla-calle-amin",
+    "fecha": "2026-12-17",
+    "img_web": "assets/img/proyectos/pantalla-calle-amin-web.jpg",
+    "img_movil": "assets/img/proyectos/pantalla-calle-amin-movil.jpg"
+  },
+  {
     "slug": "autojobhunter-v2",
     "titulo": "Buscador de Empleo Remoto Internacional",
     "tag": "Herramienta",
