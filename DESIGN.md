@@ -4,8 +4,8 @@ Documentación técnica del portfolio publicado en <https://juliomarianocampuzan
 
 ## Estructura general
 
-- `index.html`: página principal multilingüe (ES / EN / IT) con acceso rápido para reclutadores, perfil y CV, código abierto en GitHub, casos reales filtrables (33 proyectos), galería de 31 sitios de muestra, catálogo de 62 proyectos y servicios de automatización e IA.
-- `portfolio/`: catálogo navegable de 62 proyectos en español (`/portfolio/`) e inglés (`/portfolio/en/`), cada uno con ficha y demo interactiva en el navegador, además de los 20 sitios web por rubro (`portfolio/sitios/`), el panel de gestión (`portfolio/sitios/panel-alba/`) y 11 sitios cinematográficos (`portfolio/cinematicos/`).
+- `index.html`: página principal multilingüe (ES / EN / IT) con acceso rápido para reclutadores, perfil y CV, código abierto en GitHub, casos reales filtrables (58 casos), galería de 37 sitios de muestra, catálogo de 62 proyectos y servicios de automatización e IA.
+- `portfolio/`: catálogo navegable de 62 proyectos en español (`/portfolio/`) e inglés (`/portfolio/en/`), cada uno con ficha y demo interactiva en el navegador, además de los 20 sitios web por rubro (`portfolio/sitios/`), el panel de gestión (`portfolio/sitios/panel-alba/`) y 17 sitios cinematográficos (`portfolio/cinematicos/`).
 - `assets/`: estilos (`css/site.css`), tipografías locales SIL OFL (`Bricolage Grotesque` + `Schibsted Grotesk`), scripts (`app.js`, `fx.js`, `i18n.js`, `topo.js`, `botdemo.js`, `ahorro.js`) y librerías locales (`GSAP`, `Lenis`, `three.js`, `canvas-confetti`).
 
 ## Sistema visual

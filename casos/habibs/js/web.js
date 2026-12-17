@@ -58,7 +58,7 @@
     $$("[data-wa-link]").forEach(function (a) { a.href = wa; });
     $$("[data-wa]").forEach(function (a) { a.href = H.linkWhatsApp(a.getAttribute("data-wa")); });
     $$("[data-tel]").forEach(function (a) {
-      a.href = "tel:+" + m.whatsapp;
+      a.href = m.whatsapp ? "tel:+" + m.whatsapp : "#contacto";
       a.textContent = m.telefono;
     });
     $$("[data-ig]").forEach(function (a) { a.href = ig; });

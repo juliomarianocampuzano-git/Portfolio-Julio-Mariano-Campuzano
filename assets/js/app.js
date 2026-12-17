@@ -486,7 +486,7 @@ setTimeout(function(){root.classList.add('ready')},1500);
 /* ---------- enlaces con version en ingles (portfolio, evidencia) e impresion del CV ---------- */
 (function(){
   var D=document;
-  if((D.documentElement.lang||'es').slice(0,2)!=='es')[].forEach.call(D.querySelectorAll('[data-en]'),function(a){a.setAttribute('href',a.getAttribute('data-en'))});
+  if((D.documentElement.lang||'es').slice(0,2)!=='es')[].forEach.call(D.querySelectorAll('[data-en]'),function(a){var it=(D.documentElement.lang||'').slice(0,2)==='it'&&a.getAttribute('data-it');a.setAttribute('href',it||a.getAttribute('data-en'))});
   var b=D.querySelector('[data-print-cv]');if(!b)return;
   b.addEventListener('click',function(){D.body.classList.add('print-cv');window.print()});
   window.addEventListener('afterprint',function(){D.body.classList.remove('print-cv')});
@@ -495,7 +495,7 @@ setTimeout(function(){root.classList.add('ready')},1500);
 /* ---------- reclutadores: selector de puesto, copiar email y enlaces en ingles ---------- */
 (function(){
   var D=document,sec=D.getElementById('perfil');if(!sec)return;
-  if((D.documentElement.lang||'es').slice(0,2)!=='es')[].forEach.call(sec.querySelectorAll('[data-en]'),function(a){a.setAttribute('href',a.getAttribute('data-en'))});
+  if((D.documentElement.lang||'es').slice(0,2)!=='es')[].forEach.call(sec.querySelectorAll('[data-en]'),function(a){var it=(D.documentElement.lang||'').slice(0,2)==='it'&&a.getAttribute('data-it');a.setAttribute('href',it||a.getAttribute('data-en'))});
   var tabs=[].slice.call(sec.querySelectorAll('[role="tab"]'));
   function pick(t,focus){
     tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;

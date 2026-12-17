@@ -1341,8 +1341,8 @@ html.js .case.case--folded{display:none}
 .cv-list span{font-size:.875rem;color:#4A4163;line-height:1.45}
 .cv-list--row li{grid-template-columns:1fr auto;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:2px dashed rgba(28,20,51,.2)}
 .cv-actions{display:flex;flex-wrap:wrap;gap:12px;padding:clamp(18px,2.6vw,28px) clamp(22px,3.4vw,40px);border-top:3px solid #1C1433;background:#fff}
-html:lang(es) .cv-dl--en{display:none}
 html:not(:lang(es)) .cv-dl--es{display:none}
+html:lang(es) .cv-dl--en,html:lang(es) .cv-dl--it,html:lang(en) .cv-dl--it,html:lang(it) .cv-dl--en{display:none}
 @media (max-width:860px){.cv-hd,.cv-grid{grid-template-columns:1fr}.cv-side{border-left:0;border-top:3px solid #1C1433}.cv-sheet{box-shadow:6px 7px 0 rgba(28,20,51,.9)}}
 @media print{
   body.print-cv>*:not(main){display:none!important}

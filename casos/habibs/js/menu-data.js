@@ -16,8 +16,8 @@
     descriptor: "Lomitos árabes",
     ciudad: "Encarnación",
     instagram: "habibslomiteria",
-    whatsapp: "595983861560", // formato internacional para wa.me
-    telefono: "0983 861 560",
+    whatsapp: "", // versión de demostración: sin número real (en el sitio del cliente va el número del local, formato internacional)
+    telefono: "Teléfono del local",
     horario: {
       general: "Todos los días de 18:00 a 01:00",
       finde: "Viernes y sábado hasta las 02:00",
