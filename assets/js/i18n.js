@@ -702,7 +702,7 @@ var T={
 "Ventas y WhatsApp":["Sales & WhatsApp","Vendite e WhatsApp"],
 "Gastronomía y Comercio":["Hospitality & Retail","Ristorazione e Commercio"],
 "Sistemas principales":["Core systems","Sistemi principali"],
-"Ver todos (56)":["Show all (56)","Vedi tutti (56)"],
+"Ver todos (58)":["Show all (58)","Vedi tutti (58)"],
 "Mostrando 14 de 58 casos":["Showing 14 of 58 cases","Mostrati 14 di 58 casi"],
 "Ver los 58 casos completos":["Show all 58 case studies","Mostra tutti i 58 casi completi"],
 "Buscar por rubro o necesidad…":["Search by industry or need…","Cerca per settore o esigenza…"],
