@@ -483,6 +483,15 @@ setTimeout(function(){root.classList.add('ready')},1500);
   var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fit,120)});
 })();
 
+/* ---------- enlaces con version en ingles (portfolio, evidencia) e impresion del CV ---------- */
+(function(){
+  var D=document;
+  if((D.documentElement.lang||'es').slice(0,2)!=='es')[].forEach.call(D.querySelectorAll('[data-en]'),function(a){a.setAttribute('href',a.getAttribute('data-en'))});
+  var b=D.querySelector('[data-print-cv]');if(!b)return;
+  b.addEventListener('click',function(){D.body.classList.add('print-cv');window.print()});
+  window.addEventListener('afterprint',function(){D.body.classList.remove('print-cv')});
+})();
+
 /* ---------- reclutadores: selector de puesto, copiar email y enlaces en ingles ---------- */
 (function(){
   var D=document,sec=D.getElementById('perfil');if(!sec)return;

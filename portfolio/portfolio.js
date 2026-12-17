@@ -39,12 +39,12 @@ safe(()=>{
   const grid=$('#grid');if(!grid)return;
   const cards=$$('.p-card',grid),q=$('#search'),count=$('#count'),empty=$('#empty');
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-  let cat='',st='';
+  let cat='',st='',rub='',tipo='';
   function apply(animate){
     const words=norm(q.value).trim().split(/\s+/).filter(Boolean);
     const state=animate&&Flip&&!RM?Flip.getState(cards):null;
     let n=0;
-    cards.forEach(c=>{const ok=words.every(w=>norm(c.dataset.search).includes(w))&&(!cat||c.dataset.cat===cat)&&(!st||c.dataset.st===st);c.hidden=!ok;if(ok)n++});
+    cards.forEach(c=>{const ok=words.every(w=>norm(c.dataset.search).includes(w))&&(!cat||c.dataset.cat===cat)&&(!rub||c.dataset.rub===rub)&&(!tipo||c.dataset.tipo===tipo)&&(!st||c.dataset.st===st);c.hidden=!ok;if(ok)n++});
     count.textContent=n+' / '+cards.length+' '+t('proyectos','projects');
     empty.hidden=n>0;
     if(state)Flip.from(state,{duration:.6,ease:'expo.out',scale:true,absolute:true,stagger:.012,
@@ -54,13 +54,18 @@ safe(()=>{
   }
   function chips(sel,set){$$(sel+' button').forEach(b=>b.addEventListener('click',()=>{
     $$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));set(b.dataset.v);apply(true)}))}
-  chips('#cats',v=>cat=v);chips('#states',v=>st=v);
+  chips('#cats',v=>cat=v);chips('#rubros',v=>rub=v);chips('#tipos',v=>tipo=v);chips('#states',v=>st=v);
+  /* enlaces desde la portada: ?rubro=inmo o ?tipo=bot */
+  const qs=new URLSearchParams(location.search);
+  [['rubro','#rubros',v=>rub=v],['tipo','#tipos',v=>tipo=v]].forEach(([k,sel,set])=>{const v=qs.get(k);if(!v)return;
+    const b=$$(sel+' button').find(x=>x.dataset.v===v);if(!b)return;
+    $$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));set(v)});
   let deb;q.addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(()=>apply(true),140)});
-  $$('[data-clear]').forEach(b=>b.addEventListener('click',()=>{q.value='';cat='';st='';$$('.chips button').forEach(x=>x.setAttribute('aria-pressed',String(!x.dataset.v)));apply(true)}));
+  $$('[data-clear]').forEach(b=>b.addEventListener('click',()=>{q.value='';cat='';st='';rub='';tipo='';$$('.chips button').forEach(x=>x.setAttribute('aria-pressed',String(!x.dataset.v)));apply(true)}));
   apply(false);
   /* enlaces viejos tipo index.html#casa-amin: llevan a la tarjeta y la marcan */
   function openHash(){let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}const c=cards.find(x=>x.id===id);if(!c)return;
-    if(c.hidden){q.value='';cat='';st='';apply(false)}c.scrollIntoView({block:'center'});c.classList.add('pulse-highlight');setTimeout(()=>c.classList.remove('pulse-highlight'),3000)}
+    if(c.hidden){q.value='';cat='';st='';rub='';tipo='';apply(false)}c.scrollIntoView({block:'center'});c.classList.add('pulse-highlight');setTimeout(()=>c.classList.remove('pulse-highlight'),3000)}
   addEventListener('hashchange',openHash);openHash();
 });
 
