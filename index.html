@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=24">
+<link rel="stylesheet" href="assets/css/site.css?v=26">
 <script src="assets/js/boot.js?v=7"></script>
 
 <script type="application/json" id="config">
@@ -92,12 +92,20 @@
   <canvas class="topo" id="topo-hero" aria-hidden="true"></canvas>
   <div class="wrap hero-grid">
     <div>
-      <h1 id="t-hero" data-kinetic><span class="ln">Automatizá tu negocio</span><span class="ln">con IA.</span></h1>
-      <p class="lead">Soy Mariano, especialista en automatización con IA. Hago que WhatsApp, tus planillas y tus sistemas trabajen solos: respuestas, turnos, pedidos y reportes. Arrancamos con un diagnóstico gratis de tu negocio.</p>
+      <h1 id="t-hero" data-kinetic class="h1-dolor"><span class="ln">Tu negocio pierde tiempo</span><span class="ln">y plata en tareas que</span><span class="ln">se pueden hacer solas.</span></h1>
+      <p class="kwline">Automatización con IA · Bots de WhatsApp · Datos y reportes · Sistemas a medida</p>
+      <p class="lead">Soy Mariano. Hago que tu WhatsApp, tus planillas y tus sistemas trabajen solos: respuestas, pedidos, turnos, cobros y reportes. Para comercios, inmobiliarias y estudios contables de Argentina, Paraguay y Europa. Arrancamos con un diagnóstico gratis.</p>
       <div class="cta">
         <a class="btn" href="#diagnostico" data-mag data-cursor="Ir">Pedir mi diagnóstico gratis <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
         <a class="btn btn--soft" data-wa data-mag href="https://wa.me/5493764148342"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribirme por WhatsApp</a>
       </div>
+      <ul class="contact-row" aria-label="Contacto directo">
+        <li><a class="cr cr--wa" data-wa href="https://wa.me/5493764148342"><svg aria-hidden="true"><use href="#i-wa"/></svg><b>WhatsApp Argentina</b><span>+54 9 3764 148342</span></a></li>
+        <li><a class="cr cr--wa" href="https://wa.me/393281232515?text=Ciao%20Mariano%2C%20ho%20visto%20il%20tuo%20sito%20e%20vorrei%20informazioni." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-wa"/></svg><b>WhatsApp Italia</b><span>+39 328 1232515</span></a></li>
+        <li><a class="cr" href="https://www.linkedin.com/in/juliomcampuzano" target="_blank" rel="noopener me"><b>LinkedIn</b><span>in/juliomcampuzano</span></a></li>
+        <li><a class="cr" href="https://github.com/juliomarianocampuzano-git" target="_blank" rel="noopener me"><b>GitHub</b><span>juliomarianocampuzano-git</span></a></li>
+        <li><a class="cr" href="mailto:juliomarianocampuzano@gmail.com"><b>Email</b><span>juliomarianocampuzano@gmail.com</span></a></li>
+      </ul>
       <dl class="facts">
         <div><dt class="sr">Ubicación</dt><dd><b>Posadas, Misiones</b><span>Remoto · AR · ES · IT · US</span></dd></div>
         <div><dt class="sr">Idiomas</dt><dd><b>ES · IT · EN</b><span>Propuestas en USD · EUR · ARS</span></dd></div>
@@ -132,6 +140,22 @@
         </div>
         <p class="bot-cap"><span id="bot-stat">Probá escribirle: pedí, sacá un turno o preguntá por stock.</span> Negocios y datos de ejemplo.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== DOLORES =============== -->
+<section class="sec dolores" id="dolores" aria-labelledby="t-dol">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 class="h2 dl-h2" id="t-dol" data-fx="rise">¿Te suena alguno de estos dolores?</h2>
+      <p class="lead rv">Son los problemas que resuelvo. Debajo de cada uno, en gris, cómo se llama la solución técnica.</p>
+      <ul class="aud" aria-label="Para quién trabajo"><li>Comercios</li><li>Inmobiliarias</li><li>Estudios contables</li><li class="aud-sep" aria-hidden="true"></li><li>Argentina</li><li>Paraguay</li><li>Europa</li></ul>
+    </div>
+    <ul class="dl-grid"><li class="dl-card"><p class="dl-q">“Pierdo ventas porque no llego a contestar.”</p><p class="dl-a">Tu WhatsApp responde, cotiza y toma pedidos aunque estés ocupado o el local esté cerrado.</p><p class="dl-t">Bot de WhatsApp · IA · conectado a tu catálogo</p></li><li class="dl-card"><p class="dl-q">“Mis números están en mil planillas y no sé cuánto gano.”</p><p class="dl-a">Ventas, cobros y gastos juntos, en un tablero que se actualiza solo.</p><p class="dl-t">ETL · Power BI · Excel · PostgreSQL</p></li><li class="dl-card"><p class="dl-q">“Paso horas copiando datos a mano y me equivoco.”</p><p class="dl-a">Esas tareas repetidas se hacen solas y te avisan cuando algo no cierra.</p><p class="dl-t">Automatización · n8n · validación de datos</p></li><li class="dl-card"><p class="dl-q">“No encuentro nada en mis documentos.”</p><p class="dl-a">Preguntás con tus palabras y te responde, mostrando de qué archivo sale.</p><p class="dl-t">Búsqueda con IA · RAG · citas de la fuente</p></li><li class="dl-card"><p class="dl-q">“Mi web no me trae clientes ni cobra.”</p><p class="dl-a">Un sitio o tienda con pagos, pedidos por WhatsApp y seguimiento del pedido.</p><p class="dl-t">Web a medida · Mercado Pago · WhatsApp</p></li><li class="dl-card"><p class="dl-q">“Mi inmobiliaria pierde consultas y no les da seguimiento.”</p><p class="dl-a">Cada consulta se califica y se responde al instante, y cada propiedad tiene su ficha.</p><p class="dl-t">Bot inmobiliario · catálogo · calificación de leads</p></li><li class="dl-card"><p class="dl-q">“Mi estudio contable pierde horas cargando comprobantes.”</p><p class="dl-a">Extractos y comprobantes se ordenan y se concilian, listos para Excel.</p><p class="dl-t">Conciliación · ETL · Excel</p></li></ul>
+    <div class="cta dl-cta">
+      <a class="btn" data-wa data-mag href="https://wa.me/5493764148342" data-text="Hola Mariano, quiero contarte un problema de mi negocio."><svg aria-hidden="true"><use href="#i-wa"/></svg>Contame el tuyo por WhatsApp</a>
+      <a class="btn btn--soft" href="#diagnostico">Pedir mi diagnóstico gratis <svg aria-hidden="true"><use href="#i-ar"/></svg></a>
     </div>
   </div>
 </section>
@@ -1622,7 +1646,7 @@ Movida: #1 Revisar facturas (hoy)<u></u></code></div>
 <script src="assets/libs/ScrollTrigger.min.js" defer></script>
 <script src="assets/libs/lenis.min.js" defer></script>
 <script src="assets/js/topo.js?v=7" defer></script>
-<script src="assets/js/i18n.js?v=17" defer></script>
+<script src="assets/js/i18n.js?v=18" defer></script>
 <script src="assets/js/app.js?v=20" defer></script>
 <script src="assets/libs/confetti.min.js" defer></script>
 <script src="assets/js/fx.js?v=13" defer></script>

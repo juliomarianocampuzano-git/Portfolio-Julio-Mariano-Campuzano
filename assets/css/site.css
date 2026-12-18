@@ -1354,3 +1354,26 @@ html:lang(es) .cv-dl--en,html:lang(es) .cv-dl--it,html:lang(en) .cv-dl--it,html:
   body.print-cv .cv-hd,body.print-cv .cv-side{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.print-cv .cv-jobs li{break-inside:avoid}
 }
+
+/* ---------- portada: dolor + contacto + sección dolores ---------- */
+.hero h1.h1-dolor{font-size:clamp(1.55rem,7cqi,4.4rem);line-height:1.04}
+.kwline{margin-top:18px;font:600 .9375rem/1.45 var(--f-b);color:var(--muted);letter-spacing:.01em;max-width:none}
+.contact-row{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.contact-row .cr{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:10px 16px;border:2px solid var(--ink);border-radius:var(--r);background:#fff;color:var(--ink);text-decoration:none;min-height:48px}
+.contact-row .cr b{font:700 .9375rem/1.2 var(--f-d)}
+.contact-row .cr span{font-size:.8125rem;color:var(--muted)}
+.contact-row .cr svg{width:20px;height:20px;flex:none;color:#15803D}
+.contact-row .cr--wa{background:var(--mint-50)}
+@media (hover:hover){.contact-row .cr:hover{background:var(--sun-50)}}
+.dolores{padding-top:clamp(72px,10vw,140px);padding-bottom:clamp(72px,10vw,140px)}
+.dl-h2{max-width:20ch}
+.aud{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.aud li{padding:7px 16px;border:2px solid var(--ink);border-radius:var(--r-pill);background:#fff;font:600 .9375rem/1 var(--f-b);color:var(--ink)}
+.aud .aud-sep{padding:0;border:0;background:none;width:14px}
+.dl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.dl-card{display:flex;flex-direction:column;gap:10px;padding:22px;border:var(--bd);border-radius:var(--r);background:#fff;box-shadow:var(--pop)}
+.dl-card:nth-child(4n+1){background:var(--sun-50)}.dl-card:nth-child(4n+2){background:var(--mint-50)}.dl-card:nth-child(4n+3){background:var(--sky-50)}.dl-card:nth-child(4n+4){background:var(--pink-50)}
+.dl-q{font:700 1.1875rem/1.3 var(--f-d);letter-spacing:-.015em;color:var(--ink)}
+.dl-a{font-size:var(--t-b);color:var(--body)}
+.dl-t{margin-top:auto;padding-top:10px;border-top:1.5px dashed rgba(0,0,0,.25);font:600 .8125rem/1.4 var(--f-b);color:var(--muted);letter-spacing:.01em}
+.dl-cta{margin-top:40px}
