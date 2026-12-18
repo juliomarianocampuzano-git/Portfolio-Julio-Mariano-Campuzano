@@ -1377,3 +1377,16 @@ html:lang(es) .cv-dl--en,html:lang(es) .cv-dl--it,html:lang(en) .cv-dl--it,html:
 .dl-a{font-size:var(--t-b);color:var(--body)}
 .dl-t{margin-top:auto;padding-top:10px;border-top:1.5px dashed rgba(0,0,0,.25);font:600 .8125rem/1.4 var(--f-b);color:var(--muted);letter-spacing:.01em}
 .dl-cta{margin-top:40px}
+
+/* ---------- casos: problema → qué hice → cómo está hoy ---------- */
+.pqr-wrap{display:grid;gap:12px;min-width:0}
+.pqr div{border-left:5px solid var(--sun)}
+.pqr div:nth-child(2){border-left-color:var(--mint)}.pqr div:nth-child(3){border-left-color:var(--sky)}
+.tech{border:2px solid var(--ink);border-radius:var(--r);background:#fff}
+.tech>summary{cursor:pointer;list-style:none;padding:14px 18px;font:700 .9375rem/1.3 var(--f-d);color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+.tech>summary::-webkit-details-marker{display:none}
+.tech>summary::after{content:"+";font:700 1.25rem/1 var(--f-d);flex:none}
+.tech[open]>summary::after{content:"−"}
+.tech>.facts2{padding:0 12px 14px}
+.tech>.facts2 div{grid-template-columns:110px 1fr}
+@media (max-width:640px){.pqr div,.tech>.facts2 div{grid-template-columns:1fr;gap:6px}}
