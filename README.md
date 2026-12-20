@@ -30,9 +30,9 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Iglesia El Faro: sitio web, app y panel de la iglesia | [Ver](https://elfaropdas.netlify.app/) | Sitio web de Iglesia El Faro, en Itaembé Miní (Posadas), con página para la Fundación Reto a la Vida, una app que se instala en Android y iPhone y un panel para que la propia iglesia mantenga todo al día. |
 | Pantalla de la calle de Electrónica Amin | [Ver](https://www.amin.com.py/pantalla) | Vidriera digital para la pantalla LED gigante que Electrónica Amin tiene en la calle, en Encarnación (Paraguay). Pasa sola, todo el día, los productos del local con foto, precio y cuotas, para que se lean desde la vereda y desde los autos. |
 | Buscador de Empleo Remoto Internacional | - | App de escritorio para buscar empleo remoto internacional con doble ciudadanía italiana y argentina: encuentra ofertas recientes, adapta el CV a cada una y deja la postulación lista para revisar. |
-| Iglesia El Faro, sitio web con página de la Fundación | [Ver](https://elfaropdas.netlify.app/) | Sitio web de Iglesia El Faro, en Itaembé Miní (Posadas), con una segunda página para la Fundación Reto a la Vida. Pensado para que quien llega por primera vez entienda qué es la comunidad, cuándo ir y cómo sumarse o pedir ayuda. |
 | M3DINA Taller 3D | - | Estudio de escritorio para un emprendimiento de impresión 3D: crear o traer una pieza, arreglarla, cotizarla y prepararla para imprimir en las dos impresoras del taller. |
 | Portal de Renovación de Pólizas | - | Demo comercial de un portal para renovar pólizas de un convenio odontológico: del primer recordatorio a la póliza pagada y conciliada, con asistente virtual en italiano. |
 | MisFacturas | - | App para no olvidarte de pagar las facturas: cargás tus servicios, te avisa cuándo vencen y te lleva directo al sitio oficial o a tu billetera para pagar. |

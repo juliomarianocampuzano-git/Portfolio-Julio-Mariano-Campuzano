@@ -1,5 +1,22 @@
 [
   {
+    "slug": "iglesia-el-faro-sitio-web-con-pagina-de-la-fundacion",
+    "titulo": "Iglesia El Faro: sitio web, app y panel de la iglesia",
+    "tag": "Proyecto para cliente",
+    "lead": "Sitio web de Iglesia El Faro, en Itaembé Miní (Posadas), con página para la Fundación Reto a la Vida, una app que se instala en Android y iPhone y un panel para que la propia iglesia mantenga todo al día.",
+    "desafio": "Una comunidad con mucha vida (cultos, ministerios, un proyecto para chicos con autismo y una fundación que acompaña a personas con adicciones) que necesitaba contarse con calidez, estar cerca de su gente todos los días y poder actualizar su web sin depender de un programador.",
+    "incluye": "Diseño editorial en negro y dorado con una luz que sigue el cursor en la portada. App instalable desde la web con un versículo de la Biblia distinto cada mañana por notificación (Reina-Valera 1909). Panel con contraseña donde la iglesia edita cualquier texto o foto tocándolo, carga eventos que aparecen solos en el inicio hasta que pasan, sube fotos a la galería y configura su WhatsApp. Página de la Fundación con etapas del acompañamiento, sedes y orientación para pedir ayuda.",
+    "herramientas": "HTML, CSS y JavaScript con GSAP y Lenis; Netlify Functions, Edge Functions, Blobs y funciones programadas; Web Push con VAPID; PWA con service worker.",
+    "estado": "Publicado y en línea en Netlify. Falta que la iglesia cargue su WhatsApp oficial desde el panel.",
+    "url": "https://elfaropdas.netlify.app/",
+    "texto_boton": "Ver el sitio publicado",
+    "visibilidad": "private",
+    "repo_url": "https://github.com/juliomarianocampuzano-git/iglesia-el-faro-web",
+    "fecha": "2026-12-19",
+    "img_web": "assets/img/proyectos/iglesia-el-faro-sitio-web-con-pagina-de-la-fundacion-web.jpg",
+    "img_movil": "assets/img/proyectos/iglesia-el-faro-sitio-web-con-pagina-de-la-fundacion-movil.jpg"
+  },
+  {
     "slug": "pantalla-calle-amin",
     "titulo": "Pantalla de la calle de Electrónica Amin",
     "tag": "Proyecto para cliente",
@@ -34,23 +51,6 @@
     "solo_vitrina": true,
     "img_web": "assets/img/proyectos/autojobhunter-v2-web.jpg",
     "img_movil": "assets/img/proyectos/autojobhunter-v2-movil.jpg"
-  },
-  {
-    "slug": "iglesia-el-faro-sitio-web-con-pagina-de-la-fundacion",
-    "titulo": "Iglesia El Faro, sitio web con página de la Fundación",
-    "tag": "Proyecto para cliente",
-    "lead": "Sitio web de Iglesia El Faro, en Itaembé Miní (Posadas), con una segunda página para la Fundación Reto a la Vida. Pensado para que quien llega por primera vez entienda qué es la comunidad, cuándo ir y cómo sumarse o pedir ayuda.",
-    "desafio": "Una comunidad con mucha vida (cultos, ministerios, un proyecto para chicos con autismo y una fundación que acompaña a personas con adicciones) que necesitaba contarse con calidez y claridad, sin prometer lo que la iglesia todavía no confirmó.",
-    "incluye": "Página de la iglesia con cultos, ministerios, pastores, momentos compartidos y guía para la primera visita. Página de la Fundación con etapas del acompañamiento, sedes, historia y orientación para pedir ayuda. Formulario que prepara la consulta por WhatsApp. Animaciones suaves que se pueden reducir o apagar.",
-    "herramientas": "HTML, CSS y JavaScript, con GSAP y Lenis para el movimiento. Listo para subir a Netlify.",
-    "estado": "Publicado en línea en Netlify. Falta cargar el WhatsApp oficial de la iglesia y confirmar con ella los horarios de culto.",
-    "url": "https://elfaropdas.netlify.app/",
-    "texto_boton": "Ver el sitio publicado",
-    "visibilidad": "private",
-    "repo_url": null,
-    "fecha": "2026-12-09",
-    "img_web": "assets/img/proyectos/iglesia-el-faro-sitio-web-con-pagina-de-la-fundacion-web.jpg",
-    "img_movil": "assets/img/proyectos/iglesia-el-faro-sitio-web-con-pagina-de-la-fundacion-movil.jpg"
   },
   {
     "slug": "m3dina-studio-3d",
