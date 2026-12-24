@@ -30,6 +30,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 
 | Proyecto | En línea | Qué es |
 | --- | --- | --- |
+| Diagnóstico Pyme | - | Programa para Windows que revisa la PC de un comercio, le hace una entrevista corta y entrega un informe con lo que conviene mejorar: primero los riesgos, después las tareas que más horas consumen. |
 | Iglesia El Faro: sitio web, app y panel de la iglesia | [Ver](https://elfaropdas.netlify.app/) | Sitio web de Iglesia El Faro, en Itaembé Miní (Posadas), con página para la Fundación Reto a la Vida, una app que se instala en Android y iPhone y un panel para que la propia iglesia mantenga todo al día. |
 | Pantalla de la calle de Electrónica Amin | [Ver](https://www.amin.com.py/pantalla) | Vidriera digital para la pantalla LED gigante que Electrónica Amin tiene en la calle, en Encarnación (Paraguay). Pasa sola, todo el día, los productos del local con foto, precio y cuotas, para que se lean desde la vereda y desde los autos. |
 | Buscador de Empleo Remoto Internacional | - | App de escritorio para buscar empleo remoto internacional con doble ciudadanía italiana y argentina: encuentra ofertas recientes, adapta el CV a cada una y deja la postulación lista para revisar. |

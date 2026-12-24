@@ -1,5 +1,24 @@
 [
   {
+    "slug": "diagnostico-pyme",
+    "titulo": "Diagnóstico Pyme",
+    "tag": "Herramienta",
+    "lead": "Programa para Windows que revisa la PC de un comercio, le hace una entrevista corta y entrega un informe con lo que conviene mejorar: primero los riesgos, después las tareas que más horas consumen.",
+    "desafio": "Muchos comercios compran programas o automatizaciones sin saber dónde pierden el tiempo. Hacía falta un primer paso: entender cómo trabajan antes de proponerles una solución.",
+    "incluye": "Pantalla de permiso para la persona responsable, con lo que se lee y lo que no. Revisión de copias de seguridad, antivirus, programas, presupuestos, facturas, planillas con errores y archivos repetidos. Entrevista adaptada a 8 rubros, que sugiere respuestas con lo que encontró en la PC. Informe en PDF con mejoras ordenadas, plan de tres meses, y horas y dinero que se podrían recuperar. Todo ocurre en la PC del comercio: no envía nada por internet ni modifica archivos.",
+    "herramientas": "Aplicación de escritorio para Windows. Se abre desde un pendrive o se instala. Hecha con ayuda de Claude Code.",
+    "estado": "Funciona y está probada en Windows 11 con datos ficticios. Falta usarla en un comercio real. El video muestra una empresa inventada y los ahorros son estimaciones.",
+    "url": null,
+    "texto_boton": null,
+    "visibilidad": "private",
+    "repo_url": null,
+    "fecha": "2026-12-24",
+    "img_web": "assets/img/proyectos/diagnostico-pyme-web.jpg",
+    "img_video": "assets/img/proyectos/diagnostico-pyme-demo.mp4",
+    "con_webm": true,
+    "barra": "Diagnóstico Pyme · empresa ficticia"
+  },
+  {
     "slug": "iglesia-el-faro-sitio-web-con-pagina-de-la-fundacion",
     "titulo": "Iglesia El Faro: sitio web, app y panel de la iglesia",
     "tag": "Proyecto para cliente",
