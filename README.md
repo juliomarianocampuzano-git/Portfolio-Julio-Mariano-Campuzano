@@ -21,7 +21,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 | 🎯 | [**Página para reclutadores**](https://juliomarianocampuzano-git.github.io/Portfolio-Julio-Mariano-Campuzano/#perfil): elegí el puesto y mirá las pruebas ([English](https://juliomarianocampuzano-git.github.io/Portfolio-Julio-Mariano-Campuzano/?lang=en#perfil) · [Italiano](https://juliomarianocampuzano-git.github.io/Portfolio-Julio-Mariano-Campuzano/?lang=it#perfil)) |
 | 📄 | [CV en español](https://juliomarianocampuzano-git.github.io/Portfolio-Julio-Mariano-Campuzano/portfolio/CV_Julio_Campuzano_ES.pdf) · [Resume in English](https://juliomarianocampuzano-git.github.io/Portfolio-Julio-Mariano-Campuzano/portfolio/Resume_Julio_Campuzano_EN.pdf) |
 | 🤝 | [LinkedIn](https://www.linkedin.com/in/juliomcampuzano) · [juliomarianocampuzano@gmail.com](mailto:juliomarianocampuzano@gmail.com) |
-| 🟢 | En uso hoy: [Obercell](https://obercell.com.ar) · [asistente de ventas en Electrónica Amin](https://www.amin.com.py) · [M3DINA](https://med3d.netlify.app) |
+| 🟢 | En uso hoy: [Obercell](https://obercell.com.ar) · [asistente de ventas en Electrónica Amin](https://www.amin.com.py) · [M3DINA](https://med3d.pages.dev) |
 
 ![Galería de los 20 sitios web demo](docs/img/galeria.jpg)
 
@@ -39,7 +39,7 @@ Todo lo que está en este repo se ve y se usa bien en el celular.
 | MisFacturas | - | App para no olvidarte de pagar las facturas: cargás tus servicios, te avisa cuándo vencen y te lleva directo al sitio oficial o a tu billetera para pagar. |
 | OberMates, tienda de mates y grabado láser | [Ver](https://obermates.pages.dev) | Tienda web para un emprendimiento de mates de Oberá, Misiones. Catálogo completo con precio final, pago con Mercado Pago o pedido por WhatsApp, panel para que el dueño maneje todo y Mateo, un asistente con IA que ayuda a elegir. |
 | Diagnóstico Financiero PyME | - | App de escritorio para Windows que audita rendiciones, concilia extractos y prepara los datos para Power BI, sin internet y sin subir nada a la nube. |
-| M3DINA Impresiones · web con panel de administración | [Ver](https://med3d.netlify.app) | Sitio web para un emprendimiento de impresión 3D multicolor, con galería de trabajos, pedidos por WhatsApp y un panel para que la dueña cargue y edite sus productos sin tocar código. |
+| M3DINA Impresiones · web con panel de administración | [Ver](https://med3d.pages.dev) | Sitio web para un emprendimiento de impresión 3D multicolor, con galería de trabajos, pedidos por WhatsApp y un panel para que la dueña cargue y edite sus productos sin tocar código. |
 | ZEIN · el asistente integral del contador público | - | Una sola idea: ayudar al contador público en casi todo su trabajo. Lee los extractos del banco, prepara los asientos, concilia, lleva el IVA, ajusta por inflación, controla el cierre y arma los papeles de trabajo y los informes, siempre en borrador para que el profesional revise. |
 | Control de Flujos · automatizaciones paso a paso | - | Armás flujos que conectan tus sistemas (validar datos, clasificar mensajes, calcular, registrar en el ERP, avisar al equipo) y mirás cada ejecución paso a paso: qué pasó, cuánto tardó y dónde se cortó. |
 | Atendia · atención al cliente con derivación a personas | - | Un asistente que responde las consultas repetidas con la información de tu negocio, consulta el estado del pedido y pasa con una persona, con un resumen, cuando no está seguro o el cliente lo pide. |
